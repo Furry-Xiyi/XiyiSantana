@@ -2,6 +2,7 @@ import json, shutil, uuid, zipfile, math, struct, copy
 from pathlib import Path
 from santana_render_split import build_render
 from overlay_client_qa import build_overlay
+from spawn_badge import build_badge
 root=Path(__file__).resolve().parents[1]
 base=root/"addon"
 BP=base/"XiyiSantana_BP"
@@ -91,7 +92,7 @@ for pos in head_targets.values():seats.append({"position":pos,"min_rider_count":
 no_push={"presets":[{"push_mode":"none"}]}
 collider_rc="controller.render.xiyi_santana_invisible"; car_rc="controller.render.xiyi_santana"
 body={
- "description":{"identifier":ident("santana"),"is_spawnable":True,"is_summonable":True,"is_experimental":False,"properties":properties},
+ "description":{"identifier":ident("santana"),"is_spawnable":False,"is_summonable":True,"is_experimental":False,"properties":properties},
  "components":{
  "minecraft:type_family":{"family":["xiyi_vehicle","mob"]},
  "minecraft:health":{"value":8,"max":8},"minecraft:collision_box":{"width":2.08,"height":1.15},
@@ -286,8 +287,7 @@ smooth+=" v.wheel = math.mod(v.wheel + "+get("spin")+"*2995.82*q.delta_time, 360
 G=json.loads((root/"santana.geo.json").read_text(encoding="utf-8"))["minecraft:geometry"][0]["description"]["identifier"]
 desc={"identifier":ident("santana"),"materials":{"default":"entity_alphablend"},"textures":{"default":"textures/entity/xiyi_santana/santana"},"geometry":{"default":G},"render_controllers":[car_rc],
  "animations":{"drive":"animation.xiyi_santana.drive"},
- "scripts":{"initialize":["v."+x+"=0;" for x in props+["wheel"]],"pre_animation":[smooth],"animate":["drive"]},
- "spawn_egg":{"base_color":"#832821","overlay_color":"#303238"}}
+ "scripts":{"initialize":["v."+x+"=0;" for x in props+["wheel"]],"pre_animation":[smooth],"animate":["drive"]}}
 out(RP,"entity/santana.entity.json",{"format_version":"1.10.0","minecraft:client_entity":{"description":desc}})
 # Geometry X/Z pose angles need the opposite sign to the sampled pitch/roll.
 # Hub heights are direct positive-up translations, not chassis-relative offsets.
@@ -392,6 +392,7 @@ data=BP/"scripts/pack-data.js";data.write_text("export const IDS = "+json.dumps(
 cp(src/"AUDIO-CREDITS.md",RP,"AUDIO-CREDITS.md")
 build_render(RP,out,car_rc,collider_rc,hazard_button,head_controls)
 build_overlay(RP)
+build_badge(BP,RP,out)
 dest=root/"dist"/"XiyiSantana-1.0.0-International-NativeSeat-Drive-Fix.mcaddon";dest.parent.mkdir(exist_ok=True)
 # Write only the generated pack roots, never include original assets/scripts or caches.
 with zipfile.ZipFile(dest,"w",zipfile.ZIP_DEFLATED) as z:

@@ -43,7 +43,7 @@ def build_overlay(rp: Path, isolated=False):
   "third_party_server_screen@common.base_screen":{
    "$screen_content":"server_form.main_screen_content",
    "is_showing_menu":False,"absorbs_input":False,"force_render_below":True,
-   "render_game_behind":True,"render_only_when_topmost":True,"close_on_hurt":False,
+   "render_game_behind":True,"render_only_when_topmost":True,
    "$screen_animations":[],"$background_animations":[],
    "button_mappings":[{"from_button_id":"button.menu_cancel","to_button_id":"button.menu_exit","mapping_type":"global"}]},
   "main_screen_content":{
@@ -66,13 +66,10 @@ def build_overlay(rp: Path, isolated=False):
  else:
   # Reuse the client's original form definitions for any non-Santana title.
   # Only the namespaced long form gets the touch controls shown in the HUD.
-  filename="xiyi_santana_controls.json"
-  root=form["third_party_server_screen@common.base_screen"]
-  root["$screen_content"]="server_form.xiyi_santana_screen"
-  screen=form.pop("main_screen_content")
+  filename="server_form.json"
+  screen=form["main_screen_content"]
   factory=screen["controls"][0]["server_form_factory"]
   factory["control_ids"]["long_form"]="@server_form.xiyi_santana_route"
-  form["xiyi_santana_screen"]=screen
   form["xiyi_santana_overlay"]=form.pop("long_form")
   def title_gate(ours):
    predicate="(#xiyi_title = 'xiyi_santana:touch_controls')"
@@ -80,7 +77,8 @@ def build_overlay(rp: Path, isolated=False):
    return [{"binding_name":"#title_text","binding_name_override":"#xiyi_title"},
            {"binding_type":"view","source_property_name":predicate,"target_property_name":"#visible"}]
   form["xiyi_santana_route"]={"type":"panel","size":["100%","100%"],"controls":[
-   {"ordinary_action_form@server_form.long_form":{"bindings":title_gate(False),"absorbs_input":True}},
+   {"ordinary_action_form@server_form.long_form":{"bindings":title_gate(False)}},
    {"santana_touch_controls@server_form.xiyi_santana_overlay":{"bindings":title_gate(True)}}]}
+ (ui/"xiyi_santana_controls.json").unlink(missing_ok=True)
  (ui/filename).write_text(json.dumps(form,ensure_ascii=False,indent=2),encoding="utf8")
  (ui/"_ui_defs.json").write_text(json.dumps({"ui_defs":["ui/"+filename]}),encoding="utf8")

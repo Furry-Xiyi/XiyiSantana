@@ -488,7 +488,9 @@ for(const n of ["BP","RP"]){
  assert.equal(h.name,"pack.name");assert.equal(h.description,"pack.description");
  for(const lang of ["en_US","zh_CN"])assert.match(reads(pack+"/texts/"+lang+".lang"),/^pack\.name=.+$/m);
 }
-const dashboard=JSON.parse(reads("../addon/XiyiSantana_RP/ui/xiyi_santana_controls.json"));
+const dashboard=JSON.parse(reads("../addon/XiyiSantana_RP/ui/server_form.json"));
+assert.equal(dashboard.main_screen_content.controls[0].server_form_factory.control_ids.long_form,"@server_form.xiyi_santana_route");
+assert.equal(dashboard["third_party_server_screen@common.base_screen"].is_showing_menu,false);
 assert.equal(dashboard.xiyi_santana_overlay.anchor_to,"top_left");
 assert.ok(dashboard.xiyi_santana_route.controls[0]["ordinary_action_form@server_form.long_form"].bindings.some(b=>b.source_property_name?.includes("(not ")));
 console.log("PASS: automatic touch overlay, collapse/expand, toggle, shift, dismount and separate vanilla form routing");

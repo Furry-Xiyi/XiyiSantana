@@ -50,3 +50,4 @@ action.hint.exit.xiyi_santana:seat_rear_l=Volkswagen Santana 2000 Rear Left
 action.hint.exit.xiyi_santana:seat_rear_r=Volkswagen Santana 2000 Rear Right
 entity.xiyi_santana:shifter.name=Shift gear
 entity.xiyi_santana:hazard_switch.name=Hazard lights
+item.xiyi_santana:santana_badge.name=Spawn Volkswagen Santana 2000

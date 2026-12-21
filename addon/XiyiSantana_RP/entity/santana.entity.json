@@ -134,10 +134,6 @@
         "animate": [
           "drive"
         ]
-      },
-      "spawn_egg": {
-        "base_color": "#832821",
-        "overlay_color": "#303238"
       }
     }
   }

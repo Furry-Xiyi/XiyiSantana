@@ -1,8 +1,8 @@
 # 惜忆载具：大众·桑塔纳2000 | Xiyi Santana 2000
 
-适用于 Minecraft 基岩版的独立载具 Add-on。包含四席乘坐、车门和后备箱、前进／倒车、坡度悬挂、灯光，以及触屏主驾驶的可折叠车控浮层。行为包和资源包需要同时启用。
+适用于 Minecraft 基岩版的独立载具 Add-on。包含四席乘坐、车门和后备箱、前进／倒车、坡度悬挂、灯光，以及触屏主驾驶的可折叠车控浮层。行为包和资源包需要同时启用。 创造栏使用大众车标道具生成车辆。
 
-An independently authored Minecraft Bedrock vehicle add-on with four seats, working doors and trunk, suspension, lights, and a collapsible touch driving panel. Enable both packs together.
+An independently authored Minecraft Bedrock vehicle add-on with four seats, working doors and trunk, suspension, lights, and a collapsible touch driving panel. Enable both packs together. Use the VW-badge item in Creative to spawn the vehicle.
 
 ## Build / 构建
 

@@ -50,3 +50,4 @@ action.hint.exit.xiyi_santana:seat_rear_l=大众·桑塔纳2000 左后座
 action.hint.exit.xiyi_santana:seat_rear_r=大众·桑塔纳2000 右后座
 entity.xiyi_santana:shifter.name=换挡
 entity.xiyi_santana:hazard_switch.name=双闪
+item.xiyi_santana:santana_badge.name=生成大众·桑塔纳2000

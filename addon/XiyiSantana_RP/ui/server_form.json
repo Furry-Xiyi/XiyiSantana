@@ -1,13 +1,12 @@
 {
   "namespace": "server_form",
   "third_party_server_screen@common.base_screen": {
-    "$screen_content": "server_form.xiyi_santana_screen",
+    "$screen_content": "server_form.main_screen_content",
     "is_showing_menu": false,
     "absorbs_input": false,
     "force_render_below": true,
     "render_game_behind": true,
     "render_only_when_topmost": true,
-    "close_on_hurt": false,
     "$screen_animations": [],
     "$background_animations": [],
     "button_mappings": [
@@ -15,6 +14,24 @@
         "from_button_id": "button.menu_cancel",
         "to_button_id": "button.menu_exit",
         "mapping_type": "global"
+      }
+    ]
+  },
+  "main_screen_content": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "server_form_factory": {
+          "type": "factory",
+          "control_ids": {
+            "long_form": "@server_form.xiyi_santana_route",
+            "custom_form": "@server_form.custom_form"
+          }
+        }
       }
     ]
   },
@@ -155,24 +172,6 @@
       }
     ]
   },
-  "xiyi_santana_screen": {
-    "type": "panel",
-    "size": [
-      "100%",
-      "100%"
-    ],
-    "controls": [
-      {
-        "server_form_factory": {
-          "type": "factory",
-          "control_ids": {
-            "long_form": "@server_form.xiyi_santana_route",
-            "custom_form": "@server_form.custom_form"
-          }
-        }
-      }
-    ]
-  },
   "xiyi_santana_overlay": {
     "type": "panel",
     "anchor_from": "top_left",
@@ -210,8 +209,7 @@
               "source_property_name": "(not (#xiyi_title = 'xiyi_santana:touch_controls'))",
               "target_property_name": "#visible"
             }
-          ],
-          "absorbs_input": true
+          ]
         }
       },
       {

@@ -1,0 +1,7 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "santana_dash_turn",
+    "metalness_emissive_roughness": "santana_dash_turn_mer"
+  }
+}

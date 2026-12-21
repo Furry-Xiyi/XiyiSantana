@@ -1,0 +1,806 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "xiyi_santana:santana",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "xiyi_santana:door_front_l": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "xiyi_santana:door_front_r": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "xiyi_santana:door_rear_l": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "xiyi_santana:door_rear_r": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "xiyi_santana:trunk": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "xiyi_santana:brake_lamp": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "xiyi_santana:reverse_lamp": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "xiyi_santana:hazard_on": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "xiyi_santana:speed": {
+          "type": "float",
+          "range": [
+            0.0,
+            180.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:spin": {
+          "type": "float",
+          "range": [
+            -1.5,
+            1.5
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:rpm": {
+          "type": "float",
+          "range": [
+            0.0,
+            6500.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:throttle": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:steer": {
+          "type": "float",
+          "range": [
+            -1.0,
+            1.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:gear": {
+          "type": "int",
+          "range": [
+            -1,
+            5
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "xiyi_santana:brake_filament": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:tail_filament": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:reverse_filament": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:hazard_filament": {
+          "type": "float",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:headlights": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "xiyi_santana:body_pitch": {
+          "type": "float",
+          "range": [
+            -15.0,
+            15.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:body_roll": {
+          "type": "float",
+          "range": [
+            -10.0,
+            10.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:body_heave": {
+          "type": "float",
+          "range": [
+            -0.26171875,
+            0.33203125
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:travel_front_l": {
+          "type": "float",
+          "range": [
+            -0.421875,
+            1.125
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:camber_front_l": {
+          "type": "float",
+          "range": [
+            -3.0,
+            3.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:travel_front_r": {
+          "type": "float",
+          "range": [
+            -0.421875,
+            1.125
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:camber_front_r": {
+          "type": "float",
+          "range": [
+            -3.0,
+            3.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:travel_rear_l": {
+          "type": "float",
+          "range": [
+            -0.421875,
+            1.125
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:camber_rear_l": {
+          "type": "float",
+          "range": [
+            -3.0,
+            3.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:travel_rear_r": {
+          "type": "float",
+          "range": [
+            -0.421875,
+            1.125
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:camber_rear_r": {
+          "type": "float",
+          "range": [
+            -3.0,
+            3.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "xiyi_santana:brake_dive": {
+          "type": "float",
+          "range": [
+            -2.4,
+            3.25
+          ],
+          "default": 0.0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "xiyi_vehicle",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 8,
+        "max": 8
+      },
+      "minecraft:collision_box": {
+        "width": 2.08,
+        "height": 1.15
+      },
+      "minecraft:physics": {
+        "has_collision": true,
+        "has_gravity": true
+      },
+      "minecraft:pushable_by_entity": {
+        "presets": [
+          {
+            "push_mode": "none"
+          }
+        ]
+      },
+      "minecraft:friction_modifier": {
+        "value": 0.12
+      },
+      "minecraft:movement": {
+        "value": 1.2
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:rideable": {
+        "seat_count": 19,
+        "controlling_seat": 0,
+        "family_types": [
+          "xiyi_santana_support"
+        ],
+        "interact_text": "action.interact.xiyi_santana.use",
+        "crouching_skip_interact": false,
+        "rider_can_interact": true,
+        "pull_in_entities": false,
+        "seats": [
+          {
+            "position": [
+              0,
+              0.23,
+              2.03
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 19,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0.23,
+              1.23
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 19,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0.24,
+              -0.34
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 19,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              1.643,
+              -0.36
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 19,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0.23,
+              -1.35
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 19,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0.23,
+              -2.17
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 19,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              1.15,
+              0.72,
+              0.2
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              -1.15,
+              0.72,
+              0.2
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              1.15,
+              0.72,
+              -1.05
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              -1.15,
+              0.72,
+              -1.05
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0.72,
+              -2.78
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0.514,
+              0.554,
+              0.185
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 1
+          },
+          {
+            "position": [
+              -0.514,
+              0.554,
+              0.185
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 1
+          },
+          {
+            "position": [
+              0.493,
+              0.591,
+              -1.05
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 1
+          },
+          {
+            "position": [
+              -0.493,
+              0.591,
+              -1.05
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 1
+          },
+          {
+            "position": [
+              0,
+              0.595,
+              0.39
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 1
+          },
+          {
+            "position": [
+              0.0,
+              0.98187,
+              0.74062
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 1
+          },
+          {
+            "position": [
+              -0.83125,
+              1.13563,
+              0.73875
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 1
+          },
+          {
+            "position": [
+              -0.65563,
+              1.0025,
+              0.5125
+            ],
+            "min_rider_count": 0,
+            "lock_rider_rotation": 1
+          }
+        ]
+      },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          {
+            "width": 1.78,
+            "height": 1.102,
+            "pivot": [
+              0,
+              0.551,
+              2.03
+            ]
+          },
+          {
+            "width": 2.06,
+            "height": 1.184,
+            "pivot": [
+              0,
+              0.592,
+              -0.34
+            ]
+          },
+          {
+            "width": 1.35,
+            "height": 1.844,
+            "pivot": [
+              0,
+              0.922,
+              -0.36
+            ]
+          },
+          {
+            "width": 1.46,
+            "height": 1.172,
+            "pivot": [
+              0,
+              0.586,
+              -2.17
+            ]
+          }
+        ]
+      },
+      "minecraft:persistent": {}
+    },
+    "component_groups": {
+      "xiyi_santana:drive_ready": {
+        "minecraft:is_saddled": {}
+      },
+      "xiyi_santana:parking_pin": {
+        "minecraft:collision_box": {
+          "width": 0.12,
+          "height": 0.16
+        }
+      },
+      "xiyi_santana:yaw_box_1": {
+        "minecraft:collision_box": {
+          "width": 1.92,
+          "height": 1.15
+        }
+      },
+      "xiyi_santana:yaw_box_2": {
+        "minecraft:collision_box": {
+          "width": 1.7955,
+          "height": 1.15
+        }
+      },
+      "xiyi_santana:yaw_box_3": {
+        "minecraft:collision_box": {
+          "width": 1.6983,
+          "height": 1.15
+        }
+      },
+      "xiyi_santana:yaw_box_4": {
+        "minecraft:collision_box": {
+          "width": 1.6228,
+          "height": 1.15
+        }
+      },
+      "xiyi_santana:yaw_box_5": {
+        "minecraft:collision_box": {
+          "width": 1.5652,
+          "height": 1.15
+        }
+      },
+      "xiyi_santana:yaw_box_6": {
+        "minecraft:collision_box": {
+          "width": 1.5227,
+          "height": 1.15
+        }
+      },
+      "xiyi_santana:yaw_box_7": {
+        "minecraft:collision_box": {
+          "width": 1.4935,
+          "height": 1.15
+        }
+      },
+      "xiyi_santana:yaw_box_8": {
+        "minecraft:collision_box": {
+          "width": 1.4764,
+          "height": 1.15
+        }
+      },
+      "xiyi_santana:yaw_box_9": {
+        "minecraft:collision_box": {
+          "width": 1.4708,
+          "height": 1.15
+        }
+      }
+    },
+    "events": {
+      "xiyi_santana:lock_drive": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:drive_ready"
+          ]
+        }
+      },
+      "xiyi_santana:unlock_drive": {
+        "add": {
+          "component_groups": [
+            "xiyi_santana:drive_ready"
+          ]
+        }
+      },
+      "xiyi_santana:parking_pin": {
+        "add": {
+          "component_groups": [
+            "xiyi_santana:parking_pin"
+          ]
+        }
+      },
+      "xiyi_santana:driving_hull": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:parking_pin"
+          ]
+        }
+      },
+      "xiyi_santana:yaw_box_0": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_1",
+            "xiyi_santana:yaw_box_2",
+            "xiyi_santana:yaw_box_3",
+            "xiyi_santana:yaw_box_4",
+            "xiyi_santana:yaw_box_5",
+            "xiyi_santana:yaw_box_6",
+            "xiyi_santana:yaw_box_7",
+            "xiyi_santana:yaw_box_8",
+            "xiyi_santana:yaw_box_9"
+          ]
+        }
+      },
+      "xiyi_santana:yaw_box_1": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_2",
+            "xiyi_santana:yaw_box_3",
+            "xiyi_santana:yaw_box_4",
+            "xiyi_santana:yaw_box_5",
+            "xiyi_santana:yaw_box_6",
+            "xiyi_santana:yaw_box_7",
+            "xiyi_santana:yaw_box_8",
+            "xiyi_santana:yaw_box_9"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_1"
+          ]
+        }
+      },
+      "xiyi_santana:yaw_box_2": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_1",
+            "xiyi_santana:yaw_box_3",
+            "xiyi_santana:yaw_box_4",
+            "xiyi_santana:yaw_box_5",
+            "xiyi_santana:yaw_box_6",
+            "xiyi_santana:yaw_box_7",
+            "xiyi_santana:yaw_box_8",
+            "xiyi_santana:yaw_box_9"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_2"
+          ]
+        }
+      },
+      "xiyi_santana:yaw_box_3": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_1",
+            "xiyi_santana:yaw_box_2",
+            "xiyi_santana:yaw_box_4",
+            "xiyi_santana:yaw_box_5",
+            "xiyi_santana:yaw_box_6",
+            "xiyi_santana:yaw_box_7",
+            "xiyi_santana:yaw_box_8",
+            "xiyi_santana:yaw_box_9"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_3"
+          ]
+        }
+      },
+      "xiyi_santana:yaw_box_4": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_1",
+            "xiyi_santana:yaw_box_2",
+            "xiyi_santana:yaw_box_3",
+            "xiyi_santana:yaw_box_5",
+            "xiyi_santana:yaw_box_6",
+            "xiyi_santana:yaw_box_7",
+            "xiyi_santana:yaw_box_8",
+            "xiyi_santana:yaw_box_9"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_4"
+          ]
+        }
+      },
+      "xiyi_santana:yaw_box_5": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_1",
+            "xiyi_santana:yaw_box_2",
+            "xiyi_santana:yaw_box_3",
+            "xiyi_santana:yaw_box_4",
+            "xiyi_santana:yaw_box_6",
+            "xiyi_santana:yaw_box_7",
+            "xiyi_santana:yaw_box_8",
+            "xiyi_santana:yaw_box_9"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_5"
+          ]
+        }
+      },
+      "xiyi_santana:yaw_box_6": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_1",
+            "xiyi_santana:yaw_box_2",
+            "xiyi_santana:yaw_box_3",
+            "xiyi_santana:yaw_box_4",
+            "xiyi_santana:yaw_box_5",
+            "xiyi_santana:yaw_box_7",
+            "xiyi_santana:yaw_box_8",
+            "xiyi_santana:yaw_box_9"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_6"
+          ]
+        }
+      },
+      "xiyi_santana:yaw_box_7": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_1",
+            "xiyi_santana:yaw_box_2",
+            "xiyi_santana:yaw_box_3",
+            "xiyi_santana:yaw_box_4",
+            "xiyi_santana:yaw_box_5",
+            "xiyi_santana:yaw_box_6",
+            "xiyi_santana:yaw_box_8",
+            "xiyi_santana:yaw_box_9"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_7"
+          ]
+        }
+      },
+      "xiyi_santana:yaw_box_8": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_1",
+            "xiyi_santana:yaw_box_2",
+            "xiyi_santana:yaw_box_3",
+            "xiyi_santana:yaw_box_4",
+            "xiyi_santana:yaw_box_5",
+            "xiyi_santana:yaw_box_6",
+            "xiyi_santana:yaw_box_7",
+            "xiyi_santana:yaw_box_9"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_8"
+          ]
+        }
+      },
+      "xiyi_santana:yaw_box_9": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_1",
+            "xiyi_santana:yaw_box_2",
+            "xiyi_santana:yaw_box_3",
+            "xiyi_santana:yaw_box_4",
+            "xiyi_santana:yaw_box_5",
+            "xiyi_santana:yaw_box_6",
+            "xiyi_santana:yaw_box_7",
+            "xiyi_santana:yaw_box_8"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "xiyi_santana:yaw_box_9"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+__pycache__/
+.audio-deps/
+node_modules/
+/dist/
+*.mcworld
+*.mcaddon
+*.mcpack
+/source/bds-check-*/

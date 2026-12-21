@@ -1,0 +1,96 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "xiyi_santana:headlight_switch",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "xiyi_santana_support",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.19,
+        "height": 0.12
+      },
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false
+      },
+      "minecraft:pushable_by_entity": {
+        "presets": [
+          {
+            "push_mode": "none"
+          }
+        ]
+      },
+      "minecraft:health": {
+        "value": 1,
+        "max": 1
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:persistent": {},
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "action.interact.xiyi_santana.vehicle_controls",
+            "on_interact": {
+              "event": "xiyi_santana:headlight_click",
+              "target": "self"
+            },
+            "swing": false
+          }
+        ]
+      }
+    },
+    "events": {
+      "xiyi_santana:headlight_click": {},
+      "xiyi_santana:fallback_hide": {
+        "add": {
+          "component_groups": [
+            "xiyi_santana:hide_static_interact"
+          ]
+        }
+      },
+      "xiyi_santana:fallback_show": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:hide_static_interact"
+          ]
+        }
+      }
+    },
+    "component_groups": {
+      "xiyi_santana:hide_static_interact": {
+        "minecraft:collision_box": {
+          "width": 0.025,
+          "height": 0.025
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.025,
+              "height": 0.025,
+              "pivot": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

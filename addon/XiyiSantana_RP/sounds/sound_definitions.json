@@ -1,0 +1,65 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "xiyi_santana:engine": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine",
+          "stream": false
+        }
+      ],
+      "max_distance": 20
+    },
+    "xiyi_santana:ignition": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/ignition",
+          "stream": false
+        }
+      ],
+      "max_distance": 1.75
+    },
+    "xiyi_santana:door_open": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/door_open",
+          "stream": false
+        }
+      ],
+      "max_distance": 13
+    },
+    "xiyi_santana:door_close": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/door_close",
+          "stream": false
+        }
+      ],
+      "max_distance": 13
+    },
+    "xiyi_santana:hazard_pickup": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/hazard_pickup",
+          "stream": false
+        }
+      ],
+      "max_distance": 1.75
+    },
+    "xiyi_santana:hazard_release": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/hazard_release",
+          "stream": false
+        }
+      ],
+      "max_distance": 1.75
+    }
+  }
+}

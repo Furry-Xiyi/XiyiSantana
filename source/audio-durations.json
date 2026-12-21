@@ -1,0 +1,8 @@
+{
+  "ignition": 3.75,
+  "engine": 1.5,
+  "door_open": 0.96,
+  "door_close": 0.79,
+  "hazard_pickup": 0.05,
+  "hazard_release": 0.046
+}

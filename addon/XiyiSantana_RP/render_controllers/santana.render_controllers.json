@@ -1,0 +1,377 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.xiyi_santana": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    },
+    "controller.render.xiyi_santana_lens": {
+      "geometry": "Geometry.lens",
+      "materials": [
+        {
+          "*": "Material.lens"
+        }
+      ],
+      "textures": [
+        "Texture.glass"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    },
+    "controller.render.xiyi_santana_window": {
+      "geometry": "Geometry.window",
+      "materials": [
+        {
+          "*": "Material.window"
+        }
+      ],
+      "textures": [
+        "Texture.glass"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    },
+    "controller.render.xiyi_santana_invisible": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        }
+      ]
+    },
+    "controller.render.xiyi_santana_hazard_button": {
+      "geometry": "Geometry.hazard_button",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.hazard_button"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    },
+    "controller.render.xiyi_santana_dash_turn": {
+      "geometry": "Geometry.dash_turn",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.dash_turn"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "ignore_lighting": true
+    },
+    "controller.render.xiyi_santana_headlight_controls": {
+      "geometry": "Geometry.headlight_controls",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.hazard_button"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    },
+    "controller.render.xiyi_santana_beam_low": {
+      "geometry": "Geometry.beam_low",
+      "materials": [
+        {
+          "*": "Material.lens"
+        }
+      ],
+      "textures": [
+        "Texture.headlights"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "ignore_lighting": true
+    },
+    "controller.render.xiyi_santana_beam_high": {
+      "geometry": "Geometry.beam_high",
+      "materials": [
+        {
+          "*": "Material.lens"
+        }
+      ],
+      "textures": [
+        "Texture.headlights"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "ignore_lighting": true
+    },
+    "controller.render.xiyi_santana_brake": {
+      "geometry": "Geometry.brake",
+      "materials": [
+        {
+          "*": "Material.brake"
+        }
+      ],
+      "textures": [
+        "Array.filament_levels[math.clamp(math.floor(q.property('xiyi_santana:brake_filament') * 15 + 0.5),0,15)]"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "ignore_lighting": true,
+      "arrays": {
+        "textures": {
+          "Array.filament_levels": [
+            "Texture.filament_00",
+            "Texture.filament_01",
+            "Texture.filament_02",
+            "Texture.filament_03",
+            "Texture.filament_04",
+            "Texture.filament_05",
+            "Texture.filament_06",
+            "Texture.filament_07",
+            "Texture.filament_08",
+            "Texture.filament_09",
+            "Texture.filament_10",
+            "Texture.filament_11",
+            "Texture.filament_12",
+            "Texture.filament_13",
+            "Texture.filament_14",
+            "Texture.filament_15"
+          ]
+        }
+      }
+    },
+    "controller.render.xiyi_santana_reverse": {
+      "geometry": "Geometry.reverse",
+      "materials": [
+        {
+          "*": "Material.reverse"
+        }
+      ],
+      "textures": [
+        "Array.filament_levels[math.clamp(math.floor(q.property('xiyi_santana:reverse_filament') * 15 + 0.5),0,15)]"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "ignore_lighting": true,
+      "arrays": {
+        "textures": {
+          "Array.filament_levels": [
+            "Texture.filament_00",
+            "Texture.filament_01",
+            "Texture.filament_02",
+            "Texture.filament_03",
+            "Texture.filament_04",
+            "Texture.filament_05",
+            "Texture.filament_06",
+            "Texture.filament_07",
+            "Texture.filament_08",
+            "Texture.filament_09",
+            "Texture.filament_10",
+            "Texture.filament_11",
+            "Texture.filament_12",
+            "Texture.filament_13",
+            "Texture.filament_14",
+            "Texture.filament_15"
+          ]
+        }
+      }
+    },
+    "controller.render.xiyi_santana_hazard": {
+      "geometry": "Geometry.hazard",
+      "materials": [
+        {
+          "*": "Material.hazard"
+        }
+      ],
+      "textures": [
+        "Array.filament_levels[math.clamp(math.floor(q.property('xiyi_santana:hazard_filament') * 15 + 0.5),0,15)]"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "ignore_lighting": true,
+      "arrays": {
+        "textures": {
+          "Array.filament_levels": [
+            "Texture.filament_00",
+            "Texture.filament_01",
+            "Texture.filament_02",
+            "Texture.filament_03",
+            "Texture.filament_04",
+            "Texture.filament_05",
+            "Texture.filament_06",
+            "Texture.filament_07",
+            "Texture.filament_08",
+            "Texture.filament_09",
+            "Texture.filament_10",
+            "Texture.filament_11",
+            "Texture.filament_12",
+            "Texture.filament_13",
+            "Texture.filament_14",
+            "Texture.filament_15"
+          ]
+        }
+      }
+    },
+    "controller.render.xiyi_santana_tail": {
+      "geometry": "Geometry.tail",
+      "materials": [
+        {
+          "*": "Material.tail"
+        }
+      ],
+      "textures": [
+        "Array.filament_levels[math.clamp(math.floor(q.property('xiyi_santana:tail_filament') * 15 + 0.5),0,15)]"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "ignore_lighting": true,
+      "arrays": {
+        "textures": {
+          "Array.filament_levels": [
+            "Texture.filament_00",
+            "Texture.filament_01",
+            "Texture.filament_02",
+            "Texture.filament_03",
+            "Texture.filament_04",
+            "Texture.filament_05",
+            "Texture.filament_06",
+            "Texture.filament_07",
+            "Texture.filament_08",
+            "Texture.filament_09",
+            "Texture.filament_10",
+            "Texture.filament_11",
+            "Texture.filament_12",
+            "Texture.filament_13",
+            "Texture.filament_14",
+            "Texture.filament_15"
+          ]
+        }
+      }
+    },
+    "controller.render.xiyi_santana_side_idle": {
+      "geometry": "Geometry.side_repeaters",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.side_00"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    },
+    "controller.render.xiyi_santana_side_lit": {
+      "geometry": "Geometry.side_repeaters",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.side_levels[math.clamp(math.floor(q.property('xiyi_santana:hazard_filament') * 15 + 0.5),0,15)]"
+      ],
+      "is_hurt_color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      },
+      "ignore_lighting": true,
+      "arrays": {
+        "textures": {
+          "Array.side_levels": [
+            "Texture.side_00",
+            "Texture.side_01",
+            "Texture.side_02",
+            "Texture.side_03",
+            "Texture.side_04",
+            "Texture.side_05",
+            "Texture.side_06",
+            "Texture.side_07",
+            "Texture.side_08",
+            "Texture.side_09",
+            "Texture.side_10",
+            "Texture.side_11",
+            "Texture.side_12",
+            "Texture.side_13",
+            "Texture.side_14",
+            "Texture.side_15"
+          ]
+        }
+      }
+    }
+  }
+}

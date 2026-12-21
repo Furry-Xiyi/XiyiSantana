@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "xiyi_santana",
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "santana_beam_air": {
+      "textures": "textures/entity/xiyi_santana/blank"
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.xiyi_santana.drive": {
+      "loop": true,
+      "bones": {
+        "suspension_chassis": {
+          "position": [
+            0,
+            "v.body_heave * 16",
+            0
+          ],
+          "rotation": [
+            "-v.body_pitch + v.brake_dive",
+            0,
+            "-v.body_roll"
+          ]
+        },
+        "suspension_front_l": {
+          "position": [
+            0,
+            "v.travel_front_l * 16",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "-v.camber_front_l"
+          ]
+        },
+        "suspension_front_r": {
+          "position": [
+            0,
+            "v.travel_front_r * 16",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "-v.camber_front_r"
+          ]
+        },
+        "suspension_rear_l": {
+          "position": [
+            0,
+            "v.travel_rear_l * 16",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "-v.camber_rear_l"
+          ]
+        },
+        "suspension_rear_r": {
+          "position": [
+            0,
+            "v.travel_rear_r * 16",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "-v.camber_rear_r"
+          ]
+        },
+        "door_front_l": {
+          "rotation": [
+            0,
+            "v.door_front_l*52",
+            0
+          ]
+        },
+        "door_front_r": {
+          "rotation": [
+            0,
+            "v.door_front_r*-52",
+            0
+          ]
+        },
+        "door_rear_l": {
+          "rotation": [
+            0,
+            "v.door_rear_l*47",
+            0
+          ]
+        },
+        "door_rear_r": {
+          "rotation": [
+            0,
+            "v.door_rear_r*-47",
+            0
+          ]
+        },
+        "trunk_lid": {
+          "rotation": [
+            "v.trunk*77",
+            0,
+            0
+          ]
+        },
+        "wheel_front_l": {
+          "rotation": [
+            "v.wheel",
+            0,
+            0
+          ]
+        },
+        "steer_front_l": {
+          "rotation": [
+            0,
+            "v.steer*-21",
+            0
+          ]
+        },
+        "wheel_front_r": {
+          "rotation": [
+            "v.wheel",
+            0,
+            0
+          ]
+        },
+        "steer_front_r": {
+          "rotation": [
+            0,
+            "v.steer*-21",
+            0
+          ]
+        },
+        "wheel_rear_l": {
+          "rotation": [
+            "v.wheel",
+            0,
+            0
+          ]
+        },
+        "wheel_rear_r": {
+          "rotation": [
+            "v.wheel",
+            0,
+            0
+          ]
+        },
+        "steering_wheel": {
+          "rotation": [
+            0,
+            0,
+            "v.steer*112"
+          ]
+        },
+        "speedometer": {
+          "rotation": [
+            0,
+            0,
+            "v.speed * -1.6"
+          ]
+        },
+        "tachometer": {
+          "rotation": [
+            0,
+            0,
+            "v.rpm * -0.044"
+          ]
+        },
+        "accelerator": {
+          "rotation": [
+            "v.throttle*-15",
+            0,
+            0
+          ]
+        },
+        "gear_lever": {
+          "rotation": [
+            "q.property('xiyi_santana:gear') < 0 ? -12 : (q.property('xiyi_santana:gear') == 0 ? 0 : (math.mod(q.property('xiyi_santana:gear'),2) > 0 ? 12 : -12))",
+            0,
+            "q.property('xiyi_santana:gear') < 0 ? 13 : (q.property('xiyi_santana:gear') == 0 ? 0 : (q.property('xiyi_santana:gear') < 3 ? -9 : (q.property('xiyi_santana:gear') > 4 ? 9 : 0)))"
+          ]
+        }
+      }
+    }
+  }
+}

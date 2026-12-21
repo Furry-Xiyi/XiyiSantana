@@ -1,0 +1,234 @@
+{
+  "namespace": "server_form",
+  "third_party_server_screen@common.base_screen": {
+    "$screen_content": "server_form.xiyi_santana_screen",
+    "is_showing_menu": false,
+    "absorbs_input": false,
+    "force_render_below": true,
+    "render_game_behind": true,
+    "render_only_when_topmost": true,
+    "close_on_hurt": false,
+    "$screen_animations": [],
+    "$background_animations": [],
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_cancel",
+        "to_button_id": "button.menu_exit",
+        "mapping_type": "global"
+      }
+    ]
+  },
+  "santana_qa_buttons": {
+    "type": "stack_panel",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "orientation": "vertical",
+    "factory": {
+      "name": "buttons",
+      "control_ids": {
+        "button": "server_form.santana_qa_button"
+      }
+    },
+    "collection_name": "form_buttons",
+    "bindings": [
+      {
+        "binding_name": "#form_button_contents",
+        "binding_name_override": "#collection_length"
+      }
+    ]
+  },
+  "santana_qa_button": {
+    "type": "panel",
+    "size": [
+      "100%",
+      25
+    ],
+    "controls": [
+      {
+        "action@common_buttons.light_text_button": {
+          "size": [
+            "100%",
+            21
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "#form_button_text",
+          "$button_text_binding_type": "collection",
+          "$button_text_grid_collection_name": "form_buttons",
+          "$button_text_max_size": [
+            "100% - 8px",
+            16
+          ],
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#santana_icon",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#santana_icon = '')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left"
+        }
+      },
+      {
+        "collapse@common_buttons.light_text_button": {
+          "size": [
+            23,
+            21
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "$button_text_max_size": [
+            "100% - 8px",
+            16
+          ],
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#santana_icon",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#santana_icon = ''))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left"
+        }
+      },
+      {
+        "collapse_symbol": {
+          "type": "image",
+          "size": [
+            15,
+            15
+          ],
+          "offset": [
+            4,
+            3
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#texture = ''))",
+              "target_property_name": "#visible"
+            },
+            {
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "xiyi_santana_screen": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "server_form_factory": {
+          "type": "factory",
+          "control_ids": {
+            "long_form": "@server_form.xiyi_santana_route",
+            "custom_form": "@server_form.custom_form"
+          }
+        }
+      }
+    ]
+  },
+  "xiyi_santana_overlay": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      12,
+      34
+    ],
+    "size": [
+      102,
+      129
+    ],
+    "controls": [
+      {
+        "buttons@server_form.santana_qa_buttons": {}
+      }
+    ]
+  },
+  "xiyi_santana_route": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "ordinary_action_form@server_form.long_form": {
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_name_override": "#xiyi_title"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#xiyi_title = 'xiyi_santana:touch_controls'))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "absorbs_input": true
+        }
+      },
+      {
+        "santana_touch_controls@server_form.xiyi_santana_overlay": {
+          "bindings": [
+            {
+              "binding_name": "#title_text",
+              "binding_name_override": "#xiyi_title"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_title = 'xiyi_santana:touch_controls')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

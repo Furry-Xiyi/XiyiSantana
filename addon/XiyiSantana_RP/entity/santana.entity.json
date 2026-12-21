@@ -1,0 +1,144 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "xiyi_santana:santana",
+      "materials": {
+        "default": "entity_alphatest",
+        "window": "entity_alphablend",
+        "lens": "entity_alphablend",
+        "brake": "entity_alphablend",
+        "reverse": "entity_alphablend",
+        "hazard": "entity_alphablend",
+        "tail": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/xiyi_santana/santana",
+        "glass": "textures/entity/xiyi_santana/santana_glass",
+        "hazard_button": "textures/entity/xiyi_santana/santana_hazard_button",
+        "dash_turn": "textures/entity/xiyi_santana/santana_dash_turn",
+        "headlights": "textures/entity/xiyi_santana/santana_headlights",
+        "filament_00": "textures/entity/xiyi_santana/santana_rear_filaments_00",
+        "side_00": "textures/entity/xiyi_santana/santana_side_repeaters_00",
+        "filament_01": "textures/entity/xiyi_santana/santana_rear_filaments_01",
+        "side_01": "textures/entity/xiyi_santana/santana_side_repeaters_01",
+        "filament_02": "textures/entity/xiyi_santana/santana_rear_filaments_02",
+        "side_02": "textures/entity/xiyi_santana/santana_side_repeaters_02",
+        "filament_03": "textures/entity/xiyi_santana/santana_rear_filaments_03",
+        "side_03": "textures/entity/xiyi_santana/santana_side_repeaters_03",
+        "filament_04": "textures/entity/xiyi_santana/santana_rear_filaments_04",
+        "side_04": "textures/entity/xiyi_santana/santana_side_repeaters_04",
+        "filament_05": "textures/entity/xiyi_santana/santana_rear_filaments_05",
+        "side_05": "textures/entity/xiyi_santana/santana_side_repeaters_05",
+        "filament_06": "textures/entity/xiyi_santana/santana_rear_filaments_06",
+        "side_06": "textures/entity/xiyi_santana/santana_side_repeaters_06",
+        "filament_07": "textures/entity/xiyi_santana/santana_rear_filaments_07",
+        "side_07": "textures/entity/xiyi_santana/santana_side_repeaters_07",
+        "filament_08": "textures/entity/xiyi_santana/santana_rear_filaments_08",
+        "side_08": "textures/entity/xiyi_santana/santana_side_repeaters_08",
+        "filament_09": "textures/entity/xiyi_santana/santana_rear_filaments_09",
+        "side_09": "textures/entity/xiyi_santana/santana_side_repeaters_09",
+        "filament_10": "textures/entity/xiyi_santana/santana_rear_filaments_10",
+        "side_10": "textures/entity/xiyi_santana/santana_side_repeaters_10",
+        "filament_11": "textures/entity/xiyi_santana/santana_rear_filaments_11",
+        "side_11": "textures/entity/xiyi_santana/santana_side_repeaters_11",
+        "filament_12": "textures/entity/xiyi_santana/santana_rear_filaments_12",
+        "side_12": "textures/entity/xiyi_santana/santana_side_repeaters_12",
+        "filament_13": "textures/entity/xiyi_santana/santana_rear_filaments_13",
+        "side_13": "textures/entity/xiyi_santana/santana_side_repeaters_13",
+        "filament_14": "textures/entity/xiyi_santana/santana_rear_filaments_14",
+        "side_14": "textures/entity/xiyi_santana/santana_side_repeaters_14",
+        "filament_15": "textures/entity/xiyi_santana/santana_rear_filaments_15",
+        "side_15": "textures/entity/xiyi_santana/santana_side_repeaters_15"
+      },
+      "geometry": {
+        "default": "geometry.xiyi.santana_1985_v4_solid",
+        "window": "geometry.xiyi.santana_1985_v4_window",
+        "lens": "geometry.xiyi.santana_1985_v4_lens",
+        "hazard_button": "geometry.xiyi_santana.hazard_button",
+        "dash_turn": "geometry.xiyi_santana.dash_turn",
+        "headlight_controls": "geometry.xiyi_santana.headlight_controls",
+        "beam_low": "geometry.xiyi_santana.headlights_low",
+        "beam_high": "geometry.xiyi_santana.headlights_high",
+        "side_repeaters": "geometry.xiyi_santana.side_repeaters",
+        "brake": "geometry.xiyi.santana_1985_v4_brake_glow",
+        "reverse": "geometry.xiyi.santana_1985_v4_reverse_glow",
+        "hazard": "geometry.xiyi.santana_1985_v4_hazard_glow",
+        "tail": "geometry.xiyi.santana_1985_v4_tail_glow"
+      },
+      "render_controllers": [
+        "controller.render.xiyi_santana",
+        "controller.render.xiyi_santana_lens",
+        "controller.render.xiyi_santana_window",
+        "controller.render.xiyi_santana_hazard_button",
+        "controller.render.xiyi_santana_headlight_controls",
+        {
+          "controller.render.xiyi_santana_beam_low": "q.property('xiyi_santana:headlights') == 1"
+        },
+        {
+          "controller.render.xiyi_santana_beam_high": "q.property('xiyi_santana:headlights') == 2"
+        },
+        {
+          "controller.render.xiyi_santana_dash_turn": "q.property('xiyi_santana:hazard_filament') > 0.06640625"
+        },
+        {
+          "controller.render.xiyi_santana_side_idle": "q.property('xiyi_santana:hazard_filament') < 0.03333333"
+        },
+        {
+          "controller.render.xiyi_santana_side_lit": "q.property('xiyi_santana:hazard_filament') >= 0.03333333"
+        },
+        {
+          "controller.render.xiyi_santana_brake": "q.property('xiyi_santana:brake_filament') > 0.03333333"
+        },
+        {
+          "controller.render.xiyi_santana_reverse": "q.property('xiyi_santana:reverse_filament') > 0.03333333"
+        },
+        {
+          "controller.render.xiyi_santana_hazard": "q.property('xiyi_santana:hazard_filament') > 0.03333333"
+        },
+        {
+          "controller.render.xiyi_santana_tail": "q.property('xiyi_santana:tail_filament') > 0.03333333"
+        }
+      ],
+      "animations": {
+        "drive": "animation.xiyi_santana.drive"
+      },
+      "scripts": {
+        "initialize": [
+          "v.door_front_l=0;",
+          "v.door_front_r=0;",
+          "v.door_rear_l=0;",
+          "v.door_rear_r=0;",
+          "v.trunk=0;",
+          "v.speed=0;",
+          "v.rpm=0;",
+          "v.steer=0;",
+          "v.throttle=0;",
+          "v.body_pitch=0;",
+          "v.body_roll=0;",
+          "v.body_heave=0;",
+          "v.travel_front_l=0;",
+          "v.camber_front_l=0;",
+          "v.travel_front_r=0;",
+          "v.camber_front_r=0;",
+          "v.travel_rear_l=0;",
+          "v.camber_rear_l=0;",
+          "v.travel_rear_r=0;",
+          "v.camber_rear_r=0;",
+          "v.brake_dive=0;",
+          "v.wheel=0;"
+        ],
+        "pre_animation": [
+          "v.door_front_l = math.lerp(v.door_front_l, q.property('xiyi_santana:door_front_l'), math.clamp(q.delta_time * 10, 0, 1)); v.door_front_r = math.lerp(v.door_front_r, q.property('xiyi_santana:door_front_r'), math.clamp(q.delta_time * 10, 0, 1)); v.door_rear_l = math.lerp(v.door_rear_l, q.property('xiyi_santana:door_rear_l'), math.clamp(q.delta_time * 10, 0, 1)); v.door_rear_r = math.lerp(v.door_rear_r, q.property('xiyi_santana:door_rear_r'), math.clamp(q.delta_time * 10, 0, 1)); v.trunk = math.lerp(v.trunk, q.property('xiyi_santana:trunk'), math.clamp(q.delta_time * 10, 0, 1)); v.speed = math.lerp(v.speed, q.property('xiyi_santana:speed'), math.clamp(q.delta_time * 9, 0, 1)); v.rpm = math.lerp(v.rpm, q.property('xiyi_santana:rpm'), math.clamp(q.delta_time * 9, 0, 1)); v.steer = math.lerp(v.steer, q.property('xiyi_santana:steer'), math.clamp(q.delta_time * 12, 0, 1)); v.throttle = math.lerp(v.throttle, q.property('xiyi_santana:throttle'), math.clamp(q.delta_time * 13, 0, 1)); v.body_pitch = math.lerp(v.body_pitch, q.property('xiyi_santana:body_pitch'), math.clamp(q.delta_time * 10, 0, 1)); v.body_roll = math.lerp(v.body_roll, q.property('xiyi_santana:body_roll'), math.clamp(q.delta_time * 10, 0, 1)); v.body_heave = math.lerp(v.body_heave, q.property('xiyi_santana:body_heave'), math.clamp(q.delta_time * 10, 0, 1)); v.travel_front_l = math.lerp(v.travel_front_l, q.property('xiyi_santana:travel_front_l'), math.clamp(q.delta_time * 10, 0, 1)); v.camber_front_l = math.lerp(v.camber_front_l, q.property('xiyi_santana:camber_front_l'), math.clamp(q.delta_time * 10, 0, 1)); v.travel_front_r = math.lerp(v.travel_front_r, q.property('xiyi_santana:travel_front_r'), math.clamp(q.delta_time * 10, 0, 1)); v.camber_front_r = math.lerp(v.camber_front_r, q.property('xiyi_santana:camber_front_r'), math.clamp(q.delta_time * 10, 0, 1)); v.travel_rear_l = math.lerp(v.travel_rear_l, q.property('xiyi_santana:travel_rear_l'), math.clamp(q.delta_time * 10, 0, 1)); v.camber_rear_l = math.lerp(v.camber_rear_l, q.property('xiyi_santana:camber_rear_l'), math.clamp(q.delta_time * 10, 0, 1)); v.travel_rear_r = math.lerp(v.travel_rear_r, q.property('xiyi_santana:travel_rear_r'), math.clamp(q.delta_time * 10, 0, 1)); v.camber_rear_r = math.lerp(v.camber_rear_r, q.property('xiyi_santana:camber_rear_r'), math.clamp(q.delta_time * 10, 0, 1)); v.brake_dive = math.lerp(v.brake_dive, q.property('xiyi_santana:brake_dive'), math.clamp(q.delta_time * 10, 0, 1)); v.wheel = math.mod(v.wheel + q.property('xiyi_santana:spin')*2995.82*q.delta_time, 360);"
+        ],
+        "animate": [
+          "drive"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#832821",
+        "overlay_color": "#303238"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "xiyi_santana:latch_trunk",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/xiyi_santana/blank"
+      },
+      "geometry": {
+        "default": "geometry.xiyi_santana.blank"
+      },
+      "render_controllers": [
+        "controller.render.xiyi_santana_invisible"
+      ]
+    }
+  }
+}

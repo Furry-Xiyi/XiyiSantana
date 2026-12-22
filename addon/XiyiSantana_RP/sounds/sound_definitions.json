@@ -60,6 +60,49 @@
         }
       ],
       "max_distance": 1.75
+    },
+    "xiyi_santana:horn": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/horn",
+          "stream": false
+        }
+      ],
+      "max_distance": 20
+    },
+    "xiyi_santana:impact": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/impact",
+          "stream": false,
+          "volume": 1
+        }
+      ],
+      "max_distance": 20
+    },
+    "xiyi_santana:wiper_out": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/wiper_out",
+          "stream": false,
+          "volume": 0.75
+        }
+      ],
+      "max_distance": 1.75
+    },
+    "xiyi_santana:wiper_back": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/wiper_back",
+          "stream": false,
+          "volume": 0.75
+        }
+      ],
+      "max_distance": 1.75
     }
   }
 }

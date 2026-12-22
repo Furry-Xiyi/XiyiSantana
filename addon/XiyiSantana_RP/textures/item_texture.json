@@ -4,6 +4,24 @@
   "texture_data": {
     "santana_badge": {
       "textures": "textures/items/xiyi_santana/santana_badge"
+    },
+    "xiyi_santana_spray_gun": {
+      "textures": "textures/items/xiyi_santana_spray_gun"
+    },
+    "xiyi_santana_key": {
+      "textures": "textures/items/xiyi_santana/santana_key"
+    },
+    "xiyi_portable_fuel_can": {
+      "textures": "textures/items/xiyi_santana/portable_fuel_can"
+    },
+    "xiyi_fuel_nozzle": {
+      "textures": "textures/items/xiyi_santana/fuel_nozzle"
+    },
+    "xiyi_maintenance_wrench": {
+      "textures": "textures/items/xiyi_santana/maintenance_wrench"
+    },
+    "xiyi_shell_fuel_pump_item": {
+      "textures": "textures/items/xiyi_santana/shell_fuel_pump"
     }
   }
 }

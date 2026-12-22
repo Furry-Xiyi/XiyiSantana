@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.xiyi_santana.wiper_audio": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            {
+              "outward": "q.is_saddled && (v.wiper_wet || v.wiper_phase > 0) && v.wiper_phase < 0.5"
+            },
+            {
+              "returning": "q.is_saddled && (v.wiper_wet || v.wiper_phase > 0) && v.wiper_phase >= 0.5"
+            }
+          ]
+        },
+        "outward": {
+          "sound_effects": [
+            {
+              "effect": "wiper_out"
+            }
+          ],
+          "transitions": [
+            {
+              "idle": "!(q.is_saddled && (v.wiper_wet || v.wiper_phase > 0))"
+            },
+            {
+              "returning": "v.wiper_phase >= 0.5"
+            }
+          ]
+        },
+        "returning": {
+          "sound_effects": [
+            {
+              "effect": "wiper_back"
+            }
+          ],
+          "transitions": [
+            {
+              "idle": "!(q.is_saddled && (v.wiper_wet || v.wiper_phase > 0))"
+            },
+            {
+              "outward": "v.wiper_phase < 0.5"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

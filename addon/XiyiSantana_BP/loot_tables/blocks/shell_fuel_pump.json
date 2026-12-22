@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "xiyi_santana:shell_fuel_pump",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

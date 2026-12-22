@@ -1,0 +1,160 @@
+{
+  "format_version": "1.26.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "xiyi_santana:shell_fuel_pump",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "xiyi_santana:pump_upper": [
+          false,
+          true
+        ],
+        "xiyi_santana:pump_gun_out": [
+          false,
+          true
+        ]
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.xiyi_shell_pump_lower"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "xiyi_shell_pump",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -7,
+          0,
+          -5
+        ],
+        "size": [
+          14,
+          16,
+          10
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0,
+          -5
+        ],
+        "size": [
+          14,
+          16,
+          10
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 8
+      },
+      "minecraft:movable": {
+        "movement_type": "immovable"
+      },
+      "minecraft:loot": "loot_tables/blocks/shell_fuel_pump.json",
+      "minecraft:tick": {
+        "interval_range": [
+          20,
+          20
+        ],
+        "looping": true
+      },
+      "xiyi_santana:fuel_pump": {},
+      "minecraft:display_name": "tile.xiyi_santana:shell_fuel_pump.name"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('xiyi_santana:pump_upper') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xiyi_shell_pump_upper"
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "xiyi_shell_pump",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('xiyi_santana:pump_upper') == true && q.block_state('xiyi_santana:pump_gun_out') == true",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.xiyi_shell_pump_upper_empty"
+          },
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "xiyi_shell_pump",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

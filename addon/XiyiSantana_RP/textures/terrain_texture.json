@@ -4,6 +4,9 @@
   "texture_data": {
     "santana_beam_air": {
       "textures": "textures/entity/xiyi_santana/blank"
+    },
+    "xiyi_shell_pump": {
+      "textures": "textures/blocks/shell_fuel_pump"
     }
   }
 }

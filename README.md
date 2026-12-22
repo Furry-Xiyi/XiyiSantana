@@ -6,16 +6,13 @@ An independently authored Minecraft Bedrock vehicle add-on with four seats, work
 
 ## Build / 构建
 
-Requires Python 3.11+ and Node.js. Run from the repository root:
+Current release: **2026.1222.63**. The authoritative behavior/resource pack sources are in `addon/`. The shared vehicle runtime supports the Santana and registered data-only vehicle extensions, including the owner/key replacement workflow and operator player-selection form.
 
 ```sh
-python -m pip install -r requirements.txt
-python source/build-audio.py
 python source/build-test-addon.py
-node source/test-runtime.mjs --attached
 ```
 
-The build writes an importable `.mcaddon` to `dist/`. The Blockbench model and unbundled build sources are included. English and Simplified Chinese pack names are supplied in both packs.
+The script validates the current manifests and packs the current addon source into `dist/`. The historical procedural generator is saved as `source/build-test-addon-legacy.py` for reference; do not use it to regenerate the current release. The original Blockbench model and audio build sources are retained for editing. The 2025 Jetta GLI third-party art is NOT included in this GPL repository.
 
 ## License / 许可
 

@@ -6,7 +6,7 @@ An independently authored Minecraft Bedrock vehicle add-on with four seats, work
 
 ## Build / 构建
 
-Current release: **2026.1222.145**. The authoritative behavior/resource pack sources are in `addon/`. The shared vehicle runtime supports the Santana and registered data-only vehicle extensions, including the owner/key replacement workflow and operator player-selection form.
+Current release: **2026.1224.1**. The authoritative behavior/resource pack sources are in `addon/`. The shared vehicle runtime supports the Santana and registered data-only vehicle extensions, including the owner/key replacement workflow and operator player-selection form.
 
 ```sh
 python source/build-test-addon.py
@@ -18,8 +18,10 @@ The script validates the current manifests and packs the current addon source in
 
 Original source and assets: GPL-3.0-only; see [LICENSE](LICENSE). The two upstream recordings remain CC0; see [sound credits](source/AUDIO-CREDITS.md). No third-party UI pack or vanilla resource files are bundled. Not an official Minecraft or Volkswagen product.
 
-## Latest verified package / 最新验证包
+## Latest package / 最新发布包
 
-[Release v2026.1222.145](../../releases/tag/v2026.1222.145)
+[Release v2026.1224.1](../../releases/tag/v2026.1224.1)
 
-- `XiyiVehicles-Core-2026.1222.145.mcaddon` — SHA-256 `325e7b30db033e8509a951a8cc0913ab4e5a3b8c4664ab6ceda5c8a73b682be0`
+- `XiyiVehicles-Core-2026.1224.1.mcaddon` — SHA-256 `20e65b7c083ce95ec27168ef425a7d12fb00e598079deb79ce0abcf50287b545`
+
+Third-party sound recordings retain their individual licenses; see source/AUDIO-CREDITS.md and addon/XiyiSantana_RP/SOUND-CREDITS.md.

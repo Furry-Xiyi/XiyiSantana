@@ -1,1 +1,432 @@
-{"format_version":"1.8.0","animations":{"animation.xiyi_santana.drive":{"loop":true,"bones":{"suspension_chassis":{"position":[0,"v.rollover_active ? 0 : (v.body_heave * 16)",0],"rotation":["v.rollover_active ? 0 : (-v.body_pitch + v.brake_dive)",0,"v.rollover_active ? 0 : (-v.body_roll)"]},"suspension_front_l":{"position":[0,"v.rollover_active ? 0 : (math.max(v.travel_front_l, (v.body_heave + (0.984375) * math.sin(v.body_roll) * math.cos((v.body_pitch - v.brake_dive)) + (1.74375) * math.sin((v.body_pitch - v.brake_dive))) - 0.22) * 16)",0],"rotation":[0,0,"v.rollover_active ? 0 : (-v.camber_front_l)"]},"suspension_front_r":{"position":[0,"v.rollover_active ? 0 : (math.max(v.travel_front_r, (v.body_heave + (-0.984375) * math.sin(v.body_roll) * math.cos((v.body_pitch - v.brake_dive)) + (1.74375) * math.sin((v.body_pitch - v.brake_dive))) - 0.22) * 16)",0],"rotation":[0,0,"v.rollover_active ? 0 : (-v.camber_front_r)"]},"suspension_rear_l":{"position":[0,"v.rollover_active ? 0 : (math.max(v.travel_rear_l, (v.body_heave + (0.984375) * math.sin(v.body_roll) * math.cos((v.body_pitch - v.brake_dive)) + (-1.62125) * math.sin((v.body_pitch - v.brake_dive))) - 0.22) * 16)",0],"rotation":[0,0,"v.rollover_active ? 0 : (-v.camber_rear_l)"]},"suspension_rear_r":{"position":[0,"v.rollover_active ? 0 : (math.max(v.travel_rear_r, (v.body_heave + (-0.984375) * math.sin(v.body_roll) * math.cos((v.body_pitch - v.brake_dive)) + (-1.62125) * math.sin((v.body_pitch - v.brake_dive))) - 0.22) * 16)",0],"rotation":[0,0,"v.rollover_active ? 0 : (-v.camber_rear_r)"]},"door_front_l":{"rotation":[0,"v.door_front_l*52",0]},"door_front_r":{"rotation":[0,"v.door_front_r*-52",0]},"door_rear_l":{"rotation":[0,"v.door_rear_l*47",0]},"door_rear_r":{"rotation":[0,"v.door_rear_r*-47",0]},"trunk_lid":{"rotation":["v.trunk*77",0,0]},"wheel_front_l":{"rotation":["v.wheel",0,0]},"steer_front_l":{"rotation":[0,"v.steer*-21",0]},"wheel_front_r":{"rotation":["v.wheel",0,0]},"steer_front_r":{"rotation":[0,"v.steer*-21",0]},"wheel_rear_l":{"rotation":["v.wheel",0,0]},"wheel_rear_r":{"rotation":["v.wheel",0,0]},"steering_wheel":{"rotation":[0,0,"v.steer*112"]},"speedometer":{"rotation":[0,0,"v.speed * -1.6"]},"tachometer":{"rotation":[0,0,"v.rpm * -0.044"]},"accelerator":{"rotation":["v.throttle*-15",0,0]},"gear_lever":{"rotation":["q.property('xiyi_santana:gear') < 0 ? -12 : (q.property('xiyi_santana:gear') == 0 ? 0 : (math.mod(q.property('xiyi_santana:gear'),2) > 0 ? 12 : -12))",0,"q.property('xiyi_santana:gear') < 0 ? 13 : (q.property('xiyi_santana:gear') == 0 ? 0 : (q.property('xiyi_santana:gear') < 3 ? -9 : (q.property('xiyi_santana:gear') > 4 ? 9 : 0)))"]},"brake":{"rotation":["v.brake_pedal * -18",0,0]},"wiper_l":{"rotation":[0,"v.wiper_angle",0]},"wiper_r":{"rotation":[0,"v.wiper_angle",0]},"fuel_gauge":{"rotation":[0,0,"(1-v.fuel_ratio)*80"]},"fuel_flap":{"rotation":[0,"-80*v.fuel_flap",0]},"wreck_nose":{"scale":["q.skin_id == 2 ? 0.985 : 1","q.skin_id == 2 ? 0.96 : 1","q.skin_id == 2 ? 0.855 : 1"]},"wreck_hood":{"rotation":["q.skin_id == 2 ? 5.5 : 0",0,"q.skin_id == 2 ? -3.2 : 0"],"position":["q.skin_id == 2 ? 0.1 : 0","q.skin_id == 2 ? 2.8 : 0","q.skin_id == 2 ? 0.15 : 0"]},"front":{"rotation":["q.skin_id == 2 ? -5.6 : 0","q.skin_id == 2 ? 1.8 : 0","q.skin_id == 2 ? 3.5 : 0"],"position":["q.skin_id == 2 ? 0.2 : 0","q.skin_id == 2 ? -0.6 : 0","q.skin_id == 2 ? -0.15 : 0"]},"front_bumper":{"rotation":["q.skin_id == 2 ? 5 : 0","q.skin_id == 2 ? 4.1 : 0","q.skin_id == 2 ? -3 : 0"],"position":["q.skin_id == 2 ? 1.0 : 0","q.skin_id == 2 ? -1.05 : 0","q.skin_id == 2 ? 0.4 : 0"]},"headlamp_L":{"rotation":["q.skin_id == 2 ? 7 : 0","q.skin_id == 2 ? -9 : 0","q.skin_id == 2 ? -8 : 0"],"position":["q.skin_id == 2 ? -0.55 : 0","q.skin_id == 2 ? -0.8 : 0","q.skin_id == 2 ? 0.35 : 0"]},"headlamp_R":{"rotation":["q.skin_id == 2 ? -2 : 0","q.skin_id == 2 ? 3 : 0","q.skin_id == 2 ? 4 : 0"],"position":["q.skin_id == 2 ? 0.12 : 0","q.skin_id == 2 ? 0.1 : 0","q.skin_id == 2 ? -0.4 : 0"]},"root":{"position":[0,"v.rollover_active ? 16*math.max(0,1.15*math.abs(math.sin(v.rollover_roll))+0.95*math.abs(math.cos(v.rollover_roll))-0.95) : 0",0],"rotation":[0,0,"v.rollover_active ? -v.rollover_roll : 0"]}}}}}
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.xiyi_santana.drive": {
+      "loop": true,
+      "bones": {
+        "suspension_chassis": {
+          "position": [
+            0,
+            "v.rollover_active ? 0 : (v.body_heave * 16)",
+            0
+          ],
+          "rotation": [
+            "v.rollover_active ? 0 : (-v.body_pitch + v.brake_dive)",
+            0,
+            "v.rollover_active ? 0 : (-v.body_roll)"
+          ]
+        },
+        "suspension_front_l": {
+          "position": [
+            0,
+            "v.rollover_active ? 0 : (math.clamp((v.travel_front_l - (v.body_heave + (0.984375) * math.sin(v.body_roll) + (1.74375) * math.sin((v.body_pitch - v.brake_dive)) * math.cos(v.body_roll))) / math.max(0.7, math.cos((v.body_pitch - v.brake_dive)) * math.cos(v.body_roll)), -0.22, 0.0175) * 16)",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rollover_active ? 0 : (-math.clamp(v.camber_front_l, -3, 3))"
+          ]
+        },
+        "suspension_front_r": {
+          "position": [
+            0,
+            "v.rollover_active ? 0 : (math.clamp((v.travel_front_r - (v.body_heave + (-0.984375) * math.sin(v.body_roll) + (1.74375) * math.sin((v.body_pitch - v.brake_dive)) * math.cos(v.body_roll))) / math.max(0.7, math.cos((v.body_pitch - v.brake_dive)) * math.cos(v.body_roll)), -0.22, 0.0175) * 16)",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rollover_active ? 0 : (-math.clamp(v.camber_front_r, -3, 3))"
+          ]
+        },
+        "suspension_rear_l": {
+          "position": [
+            0,
+            "v.rollover_active ? 0 : (math.clamp((v.travel_rear_l - (v.body_heave + (0.984375) * math.sin(v.body_roll) + (-1.62125) * math.sin((v.body_pitch - v.brake_dive)) * math.cos(v.body_roll))) / math.max(0.7, math.cos((v.body_pitch - v.brake_dive)) * math.cos(v.body_roll)), -0.22, 0.025) * 16)",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rollover_active ? 0 : (-math.clamp(v.camber_rear_l, -3, 3))"
+          ]
+        },
+        "suspension_rear_r": {
+          "position": [
+            0,
+            "v.rollover_active ? 0 : (math.clamp((v.travel_rear_r - (v.body_heave + (-0.984375) * math.sin(v.body_roll) + (-1.62125) * math.sin((v.body_pitch - v.brake_dive)) * math.cos(v.body_roll))) / math.max(0.7, math.cos((v.body_pitch - v.brake_dive)) * math.cos(v.body_roll)), -0.22, 0.025) * 16)",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rollover_active ? 0 : (-math.clamp(v.camber_rear_r, -3, 3))"
+          ]
+        },
+        "door_front_l": {
+          "position": [
+            "-1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) * .67",
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            "v.door_front_l * 52 + 1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) * 1.35",
+            "1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) * 2.3"
+          ]
+        },
+        "door_front_r": {
+          "position": [
+            "1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) * .67",
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            "v.door_front_r * -52 + -1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) * 1.35",
+            "-1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) * 2.3"
+          ]
+        },
+        "door_rear_l": {
+          "position": [
+            "-1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) * .67",
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            "v.door_rear_l * 47 + 1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) * 1.35",
+            "1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) * 2.3"
+          ]
+        },
+        "door_rear_r": {
+          "position": [
+            "1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) * .67",
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            "v.door_rear_r * -47 + -1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) * 1.35",
+            "-1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) * 2.3"
+          ]
+        },
+        "trunk_lid": {
+          "rotation": [
+            "v.trunk * 77 + (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) * 4.3",
+            0,
+            "-(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) * 1.5"
+          ],
+          "position": [
+            0,
+            "(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) * .24",
+            0
+          ]
+        },
+        "wheel_front_l": {
+          "rotation": [
+            "v.wheel",
+            0,
+            0
+          ]
+        },
+        "steer_front_l": {
+          "rotation": [
+            0,
+            "v.steer*-21",
+            0
+          ]
+        },
+        "wheel_front_r": {
+          "rotation": [
+            "v.wheel",
+            0,
+            0
+          ]
+        },
+        "steer_front_r": {
+          "rotation": [
+            0,
+            "v.steer*-21",
+            0
+          ]
+        },
+        "wheel_rear_l": {
+          "rotation": [
+            "v.wheel",
+            0,
+            0
+          ]
+        },
+        "wheel_rear_r": {
+          "rotation": [
+            "v.wheel",
+            0,
+            0
+          ]
+        },
+        "steering_wheel": {
+          "rotation": [
+            0,
+            0,
+            "v.steer*559.8"
+          ]
+        },
+        "speedometer": {
+          "rotation": [
+            0,
+            0,
+            "-(44.0 * math.clamp(v.speed / 30.0, 0.0, 1.0) + 44.0 * math.clamp((v.speed - 30.0) / 30.0, 0.0, 1.0) + 46.0 * math.clamp((v.speed - 60.0) / 30.0, 0.0, 1.0) + 45.0 * math.clamp((v.speed - 90.0) / 30.0, 0.0, 1.0) + 45.0 * math.clamp((v.speed - 120.0) / 30.0, 0.0, 1.0) + 45.0 * math.clamp((v.speed - 150.0) / 30.0, 0.0, 0.666667))"
+          ]
+        },
+        "tachometer": {
+          "rotation": [
+            0,
+            0,
+            "v.rpm * -0.044"
+          ]
+        },
+        "accelerator": {
+          "rotation": [
+            "v.throttle*-15",
+            0,
+            0
+          ]
+        },
+        "gear_lever": {
+          "rotation": [
+            "q.property('xiyi_santana:gear') < 0 ? -12 : (q.property('xiyi_santana:gear') == 0 ? 0 : (math.mod(q.property('xiyi_santana:gear'),2) > 0 ? 12 : -12))",
+            0,
+            "q.property('xiyi_santana:gear') < 0 ? 13 : (q.property('xiyi_santana:gear') == 0 ? 0 : (q.property('xiyi_santana:gear') < 3 ? -9 : (q.property('xiyi_santana:gear') > 4 ? 9 : 0)))"
+          ]
+        },
+        "brake": {
+          "rotation": [
+            "v.brake_pedal * -18",
+            0,
+            0
+          ]
+        },
+        "wiper_l": {
+          "rotation": [
+            0,
+            "v.wiper_angle",
+            0
+          ]
+        },
+        "wiper_r": {
+          "rotation": [
+            0,
+            "v.wiper_angle",
+            0
+          ]
+        },
+        "fuel_gauge": {
+          "rotation": [
+            0,
+            0,
+            "(1-v.fuel_ratio)*80"
+          ]
+        },
+        "fuel_flap": {
+          "rotation": [
+            0,
+            "-80*v.fuel_flap",
+            0
+          ]
+        },
+        "wreck_nose": {
+          "scale": [
+            "1 - ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) * 0.005)",
+            "1 - ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) * 0.0133333)",
+            "1 - ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) * 0.0483333)"
+          ]
+        },
+        "wreck_hood": {
+          "rotation": [
+            "(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) * 1.8333333",
+            0,
+            "-(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) * 1.0666667"
+          ],
+          "position": [
+            "(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) * 0.033333",
+            "(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) * 0.933333",
+            "(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) * 0.05"
+          ]
+        },
+        "front": {
+          "rotation": [
+            "q.skin_id == 2 ? -5.6 : 0",
+            "q.skin_id == 2 ? 1.8 : 0",
+            "q.skin_id == 2 ? 3.5 : 0"
+          ],
+          "position": [
+            "q.skin_id == 2 ? 0.2 : 0",
+            "q.skin_id == 2 ? -0.6 : 0",
+            "q.skin_id == 2 ? -0.15 : 0"
+          ]
+        },
+        "front_bumper": {
+          "rotation": [
+            "q.skin_id == 2 ? 5 : 0",
+            "q.skin_id == 2 ? 4.1 : 0",
+            "q.skin_id == 2 ? -3 : 0"
+          ],
+          "position": [
+            "q.skin_id == 2 ? 1.0 : 0",
+            "q.skin_id == 2 ? -1.05 : 0",
+            "q.skin_id == 2 ? 0.4 : 0"
+          ]
+        },
+        "headlamp_L": {
+          "rotation": [
+            "q.skin_id == 2 ? 7 : 0",
+            "q.skin_id == 2 ? -9 : 0",
+            "q.skin_id == 2 ? -8 : 0"
+          ],
+          "position": [
+            "q.skin_id == 2 ? -0.55 : 0",
+            "q.skin_id == 2 ? -0.8 : 0",
+            "q.skin_id == 2 ? 0.35 : 0"
+          ]
+        },
+        "headlamp_R": {
+          "rotation": [
+            "q.skin_id == 2 ? -2 : 0",
+            "q.skin_id == 2 ? 3 : 0",
+            "q.skin_id == 2 ? 4 : 0"
+          ],
+          "position": [
+            "q.skin_id == 2 ? 0.12 : 0",
+            "q.skin_id == 2 ? 0.1 : 0",
+            "q.skin_id == 2 ? -0.4 : 0"
+          ]
+        },
+        "root": {
+          "position": [
+            0,
+            "v.rollover_active ? 16*(math.max(0,1.15*math.abs(math.sin(v.rollover_roll))+0.95*math.abs(math.cos(v.rollover_roll))-0.95)+v.body_heave) : 0",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rollover_active ? -v.rollover_roll : 0"
+          ]
+        },
+        "rear_bumper": {},
+        "damage_rear_bumper": {
+          "position": [
+            0,
+            "-(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) * .4",
+            "-(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) * 1.2"
+          ],
+          "rotation": [
+            "(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) * 2",
+            0,
+            "(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) * 1.9"
+          ],
+          "scale": [
+            "1 - (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) * .015",
+            1,
+            "1 - (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) * .045"
+          ]
+        },
+        "lamp_insert_headlamp_L": {
+          "position": [
+            "1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? .18 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 2 ? .45 : 0))",
+            "(math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? -.20 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 2 ? -.55 : 0))",
+            "-1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? .35 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 2 ? -.45 : 0))"
+          ],
+          "rotation": [
+            "1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? 12 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 2 ? 4 : 0))",
+            "1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? 8 : 0)",
+            "1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? 18 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 2 ? 7 : 0))"
+          ]
+        },
+        "lamp_insert_headlamp_R": {
+          "position": [
+            "-1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? .18 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 2 ? .45 : 0))",
+            "(math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? -.20 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 2 ? -.55 : 0))",
+            "-1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? .35 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 2 ? -.45 : 0))"
+          ],
+          "rotation": [
+            "1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? 12 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 2 ? 4 : 0))",
+            "-1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? 8 : 0)",
+            "-1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? 18 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 7), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 2 ? 7 : 0))"
+          ]
+        },
+        "lamp_insert_taillamp_L": {
+          "position": [
+            "1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? .18 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 2 ? .45 : 0))",
+            "(math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? -.20 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 2 ? -.55 : 0))",
+            "1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? .35 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 2 ? -.45 : 0))"
+          ],
+          "rotation": [
+            "-1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? 12 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 2 ? 4 : 0))",
+            "1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? 8 : 0)",
+            "1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 3 ? 18 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) / 2) : 0)) == 2 ? 7 : 0))"
+          ]
+        },
+        "lamp_insert_taillamp_R": {
+          "position": [
+            "-1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? .18 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 2 ? .45 : 0))",
+            "(math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? -.20 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 2 ? -.55 : 0))",
+            "1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? .35 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 2 ? -.45 : 0))"
+          ],
+          "rotation": [
+            "-1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? 12 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 2 ? 4 : 0))",
+            "-1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? 8 : 0)",
+            "-1 * (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 3 ? 18 : (math.min(3, (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) + ((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 28), 4) : 0) > 0 ? math.floor((q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) / 2) : 0)) == 2 ? 7 : 0))"
+          ]
+        },
+        "damage_pillar_l": {
+          "position": [
+            "-1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) * .47",
+            "-(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) * .055",
+            0
+          ],
+          "rotation": [
+            0,
+            "1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) * .45",
+            "1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 112), 4) : 0) * .85"
+          ]
+        },
+        "damage_pillar_r": {
+          "position": [
+            "1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) * .47",
+            "-(q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) * .055",
+            0
+          ],
+          "rotation": [
+            0,
+            "-1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) * .45",
+            "-1 * (q.property('xiyi_santana:paint_style') >= 1792 ? math.mod(math.floor(q.property('xiyi_santana:paint_style') / 448), 4) : 0) * .85"
+          ]
+        },
+        "hazard_switch_cap": {
+          "position": [
+            0,
+            0,
+            "-0.06 * v.hazard_press"
+          ]
+        },
+        "indicator_stalk": {
+          "rotation": [
+            0,
+            0,
+            "9 * v.indicator_detent"
+          ]
+        },
+        "manual_wiper_stalk": {
+          "rotation": [
+            0,
+            0,
+            "-9 * v.wiper_detent"
+          ]
+        }
+      }
+    }
+  }
+}

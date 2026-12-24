@@ -5,11 +5,12 @@
       "category": "neutral",
       "sounds": [
         {
-          "name": "sounds/xiyi_santana/engine",
-          "stream": false
+          "name": "sounds/xiyi_santana/engine_clean_loop",
+          "stream": false,
+          "is3D": false
         }
       ],
-      "max_distance": 20
+      "max_distance": 16
     },
     "xiyi_santana:ignition": {
       "category": "neutral",
@@ -79,8 +80,7 @@
           "stream": false,
           "volume": 1
         }
-      ],
-      "max_distance": 20
+      ]
     },
     "xiyi_santana:wiper_out": {
       "category": "neutral",
@@ -103,6 +103,2873 @@
         }
       ],
       "max_distance": 1.75
+    },
+    "xiyi_santana:brake_normal": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/brake_normal_clean",
+          "stream": false
+        }
+      ],
+      "max_distance": 13
+    },
+    "xiyi_santana:brake_hard": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/brake_hard_clean",
+          "stream": false
+        }
+      ],
+      "max_distance": 13
+    },
+    "xiyi_santana:fuel_door_open": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/fuel_door_open",
+          "stream": false
+        }
+      ],
+      "max_distance": 9
+    },
+    "xiyi_santana:fuel_door_close": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/fuel_door_close",
+          "stream": false
+        }
+      ],
+      "max_distance": 9
+    },
+    "xiyi_santana:fuel_nozzle_insert": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/fuel_nozzle_insert",
+          "stream": false
+        }
+      ],
+      "max_distance": 9
+    },
+    "xiyi_santana:fuel_nozzle_remove": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/fuel_nozzle_remove",
+          "stream": false
+        }
+      ],
+      "max_distance": 9
+    },
+    "xiyi_santana:fuel_flow": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/fuel_flow",
+          "stream": false
+        }
+      ],
+      "max_distance": 8
+    },
+    "xiyi_santana:vehicle_silence": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/vehicle_silence",
+          "volume": 0,
+          "stream": false
+        }
+      ]
+    },
+    "xiyi_santana:engine_section_0_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_0_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_0_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_0_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_0_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_0_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_0_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_0_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_0_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_0_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_0_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_0_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_0_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_0_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_0_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_0_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_1_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_1_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_1_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_1_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_1_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_1_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_1_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_1_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_1_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_1_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_1_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_1_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_1_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_1_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_1_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_1_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_2_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_2_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_2_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_2_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_2_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_2_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_2_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_2_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_2_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_2_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_2_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_2_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_2_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_2_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_2_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_2_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_3_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_3_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_3_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_3_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_3_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_3_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_3_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_3_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_3_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_3_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_3_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_3_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_3_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_3_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_3_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_3_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_4_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_4_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_4_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_4_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_4_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_4_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_4_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_4_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_4_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_4_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_4_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_4_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_4_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_4_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_4_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_4_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_5_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_5_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_5_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_5_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_5_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_5_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_5_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_5_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_5_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_5_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_5_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_5_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_5_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_5_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_5_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_5_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_6_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_6_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_6_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_6_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_6_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_6_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_6_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_6_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_6_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_6_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_6_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_6_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_6_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_6_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_6_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_6_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_7_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_7_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_7_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_7_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_7_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_7_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_7_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_7_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_7_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_7_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_7_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_7_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_7_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_7_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_7_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_7_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_8_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_8_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_8_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_8_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_8_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_8_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_8_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_8_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_8_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_8_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_8_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_8_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_8_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_8_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_8_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_8_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_9_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_9_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_9_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_9_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_9_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_9_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_9_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_9_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_9_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_9_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_9_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_9_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_9_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_9_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_9_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_9_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_10_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_10_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_10_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_10_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_10_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_10_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_10_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_10_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_10_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_10_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_10_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_10_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_10_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_10_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_10_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_10_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_11_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_11_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_11_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_11_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_11_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_11_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_11_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_11_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_11_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_11_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_11_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_11_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_11_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_11_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_11_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_11_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_12_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_12_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_12_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_12_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_12_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_12_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_12_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_12_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_12_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_12_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_12_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_12_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_12_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_12_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_12_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_12_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_13_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_13_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_13_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_13_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_13_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_13_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_13_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_13_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_13_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_13_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_13_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_13_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_13_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_13_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_13_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_13_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_14_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_14_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_14_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_14_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_14_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_14_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_14_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_14_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_14_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_14_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_14_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_14_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_14_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_14_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_14_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_14_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_15_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_15_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_15_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_15_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_15_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_15_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_15_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_15_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_15_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_15_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_15_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_15_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_15_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_15_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_15_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_15_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_16_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_16_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_16_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_16_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_16_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_16_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_16_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_16_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_16_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_16_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_16_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_16_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_16_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_16_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_16_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_16_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_17_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_17_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_17_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_17_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_17_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_17_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_17_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_17_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_17_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_17_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_17_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_17_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_17_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_17_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_17_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_17_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_18_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_18_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_18_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_18_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_18_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_18_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_18_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_18_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_18_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_18_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_18_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_18_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_18_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_18_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_18_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_18_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_19_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_19_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_19_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_19_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_19_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_19_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_19_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_19_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_19_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_19_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_19_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_19_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_19_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_19_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_19_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_19_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_20_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_20_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_20_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_20_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_20_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_20_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_20_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_20_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_20_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_20_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_20_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_20_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_20_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_20_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_20_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_20_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_21_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_21_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_21_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_21_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_21_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_21_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_21_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_21_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_21_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_21_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_21_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_21_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_21_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_21_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_21_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_21_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_22_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_22_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_22_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_22_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_22_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_22_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_22_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_22_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_22_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_22_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_22_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_22_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_22_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_22_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_22_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_22_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_23_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_23_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_23_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_23_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_23_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_23_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_23_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_23_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_23_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_23_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_23_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_23_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_23_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_23_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_23_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_23_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_24_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_24_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_24_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_24_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_24_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_24_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_24_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_24_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_24_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_24_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_24_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_24_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_24_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_24_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_24_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_24_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_25_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_25_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_25_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_25_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_25_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_25_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_25_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_25_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_25_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_25_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_25_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_25_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_25_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_25_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_25_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_25_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_26_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_26_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_26_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_26_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_26_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_26_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_26_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_26_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_26_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_26_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_26_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_26_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_26_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_26_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_26_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_26_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_27_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_27_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_27_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_27_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_27_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_27_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_27_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_27_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_27_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_27_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_27_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_27_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_27_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_27_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_27_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_27_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_28_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_28_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_28_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_28_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_28_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_28_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_28_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_28_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_28_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_28_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_28_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_28_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_28_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_28_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_28_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_28_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_29_4_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_29_4_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_29_7_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_29_7_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_29_6_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_29_6_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_29_5_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_29_5_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_29_8_6": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_29_8_6",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_29_7_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_29_7_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_29_6_4": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_29_6_4",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_section_29_8_5": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_section_29_8_5",
+          "stream": false,
+          "is3D": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:wiper_out_local": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/wiper_out",
+          "stream": false,
+          "volume": 1,
+          "is3D": false
+        }
+      ],
+      "max_distance": 1.75
+    },
+    "xiyi_santana:wiper_back_local": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/wiper_back",
+          "stream": false,
+          "volume": 1,
+          "is3D": false
+        }
+      ],
+      "max_distance": 1.75
+    },
+    "xiyi_santana:ignition_buzz": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/ignition_buzz",
+          "stream": false,
+          "is3D": false
+        }
+      ]
+    },
+    "xiyi_santana:engine_start": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_start",
+          "stream": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_stop": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_stop",
+          "stream": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:engine_start_cabin": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_start_cabin",
+          "stream": false,
+          "is3D": false
+        }
+      ]
+    },
+    "xiyi_santana:engine_stop_cabin": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/engine_stop_cabin",
+          "stream": false,
+          "is3D": false
+        }
+      ]
+    },
+    "xiyi_santana:ignition_buzz_exterior": {
+      "category": "neutral",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/ignition_buzz_exterior",
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "xiyi_santana:gear_shift": {
+      "category": "neutral",
+      "max_distance": 4,
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/gear_shift",
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "xiyi_santana:gear_shift_cabin": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/gear_shift",
+          "stream": false,
+          "is3D": false
+        }
+      ]
+    },
+    "xiyi_santana:handbrake_pull": {
+      "category": "neutral",
+      "max_distance": 4,
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/handbrake_pull",
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "xiyi_santana:handbrake_pull_cabin": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/handbrake_pull",
+          "stream": false,
+          "is3D": false
+        }
+      ]
+    },
+    "xiyi_santana:gli_engine_start": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/gli_engine_start",
+          "stream": false
+        }
+      ],
+      "max_distance": 16
+    },
+    "xiyi_santana:gli_engine_start_cabin": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/xiyi_santana/gli_engine_start_cabin",
+          "stream": false,
+          "is3D": false
+        }
+      ]
     }
   }
 }

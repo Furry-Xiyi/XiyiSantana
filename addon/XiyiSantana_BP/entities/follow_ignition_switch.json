@@ -53,7 +53,6 @@
           }
         ]
       },
-      "minecraft:renders_when_invisible": {},
       "minecraft:spell_effects": {
         "add_effects": [
           {
@@ -64,11 +63,42 @@
         ]
       },
       "minecraft:knockback_resistance": {
-        "value": 1.0
+        "value": 1
+      },
+      "minecraft:sound_volume": {
+        "value": 0
       }
     },
     "events": {
-      "xiyi_santana:ignition_click": {}
+      "xiyi_santana:ignition_click": {},
+      "xiyi_santana:gli_precise_control": {
+        "add": {
+          "component_groups": [
+            "xiyi_santana:gli_precise_control"
+          ]
+        }
+      },
+      "xiyi_santana:santana_precise_control": {
+        "add": {
+          "component_groups": [
+            "xiyi_santana:santana_precise_control"
+          ]
+        }
+      }
+    },
+    "component_groups": {
+      "xiyi_santana:gli_precise_control": {
+        "minecraft:collision_box": {
+          "width": 0.108,
+          "height": 0.108
+        }
+      },
+      "xiyi_santana:santana_precise_control": {
+        "minecraft:collision_box": {
+          "width": 0.19,
+          "height": 0.103
+        }
+      }
     }
   }
 }

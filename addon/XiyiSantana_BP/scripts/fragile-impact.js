@@ -1,3 +1,4 @@
+import { firstPhysicalRay, isNonCollidingBlock } from "./physical-contact.js";
 // Actual high-speed collision only; do not add or carve any sweep exemption.
 const colors="white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black".split(" ");
 const woods="oak spruce birch jungle acacia dark_oak mangrove cherry azalea flowering_azalea pale_oak".split(" ");
@@ -39,7 +40,7 @@ export function breakBrittleContact(e,s,tick,axis,sign,permission,excluded){
   for(const [side,y] of [[-1.00,.70],[-.5,.70],[0,.70],[.5,.70],[1.00,.70],[-.99,1.15],[0,1.15],[.99,1.15]]){
    const p={x:o.x+dir.x*(length-inset)+axis.right.x*side,y:o.y+y,
             z:o.z+dir.z*(length-inset)+axis.right.z*side};
-   const hit=e.dimension.getBlockFromRay(p,dir,{maxDistance:1,includeLiquidBlocks:false,includePassableBlocks:false});
+   const hit=firstPhysicalRay(e.dimension,p,dir,{maxDistance:1,includeLiquidBlocks:false,includePassableBlocks:false},b=>isNonCollidingBlock(b)||b.typeId==="xiyi_santana:beam_light_near"||b.typeId==="xiyi_santana:beam_light_far");
    if(!hit?.block||!hit.faceLocation)continue;
    const b=hit.block,L=b.location,F=hit.faceLocation;
    const x=F.x+(hit.face==="East"&&Math.abs(F.x)<1e-6?1:0);

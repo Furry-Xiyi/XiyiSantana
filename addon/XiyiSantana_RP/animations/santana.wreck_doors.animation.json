@@ -1,0 +1,45 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.xiyi_santana.wreck_doors": {
+      "loop": true,
+      "bones": {
+        "wreckstatic_door_front_l": {
+          "rotation": [
+            0,
+            "v.door_front_l * 52",
+            0
+          ]
+        },
+        "wreckstatic_door_front_r": {
+          "rotation": [
+            0,
+            "v.door_front_r * -52",
+            0
+          ]
+        },
+        "wreckstatic_door_rear_l": {
+          "rotation": [
+            0,
+            "v.door_rear_l * 47",
+            0
+          ]
+        },
+        "wreckstatic_door_rear_r": {
+          "rotation": [
+            0,
+            "v.door_rear_r * -47",
+            0
+          ]
+        },
+        "wreckstatic_trunk_lid": {
+          "rotation": [
+            "v.trunk * 77",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

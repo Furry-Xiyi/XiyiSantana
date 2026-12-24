@@ -1,0 +1,1605 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "xiyi_santana:follow_beam_stalk": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_seat_rear_r": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_latch_door_rear_l": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:latch_trunk": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_seat_front_l": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_ignition_switch": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:seat_rear_r": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:headlight_switch": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_seat_rear_l": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_headlight_switch": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:seat_front_r": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:latch_door_rear_r": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:latch_door_front_l": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:beam_stalk": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:santana": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_shifter": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:support_trunk": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:latch_door_front_r": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:shifter": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:support_rear_deck": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:support_body": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_latch_door_rear_r": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_latch_door_front_r": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:support_roof": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:support_front_deck": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:support_hood": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_latch_trunk": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:seat_front_l": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:latch_door_rear_l": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:seat_rear_l": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_ignition_lock": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:hazard_switch": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_seat_front_r": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_hazard_switch": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_latch_door_front_l": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_jetta:gli_2025": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_turn_stalk_upper": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_turn_stalk_lower": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      },
+      "xiyi_santana:follow_wiper_stalk": {
+        "volume": 0,
+        "events": {
+          "step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "step.baby": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "heavy.step": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "land": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fall": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "jump": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "swim": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "splash": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          },
+          "fly": {
+            "sound": "xiyi_santana:vehicle_silence",
+            "volume": 0
+          }
+        }
+      }
+    }
+  }
+}

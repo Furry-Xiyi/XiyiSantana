@@ -1,120 +1,4268 @@
 {
   "namespace": "hud",
-  "hud_screen@common.base_screen": {
-    "is_showing_menu": false,
-    "should_steal_mouse": true,
-    "low_frequency_rendering": true,
-    "absorbs_input": false,
-    "send_telemetry": false,
-    "always_accepts_input": "$touch",
-    "$screen_animations": [
-      "@common.screen_exit_animation_push_fade",
-      "@common.screen_exit_animation_pop_fade",
-      "@common.screen_entrance_animation_push_fade",
-      "@common.screen_entrance_animation_pop_fade"
+  "hud_title_text": {
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_name_override": "#xiyi_packet",
+        "binding_type": "global",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (('%.4s' * #xiyi_packet) = 'XYVJ' or ('%.4s' * #xiyi_packet) = 'XYVH' or ('%.4s' * #xiyi_packet) = 'XYVO'))",
+        "target_property_name": "#visible",
+        "binding_condition": "always"
+      }
+    ]
+  },
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": {
+          "xiyi_race_speed_display@hud.xiyi_race_speed_display": {}
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": {
+          "xiyi_race_fuel_display@hud.xiyi_race_fuel_display": {}
+        }
+      }
+    ]
+  },
+  "xiyi_race_speed_display": {
+    "type": "panel",
+    "size": [
+      96,
+      92
     ],
-    "button_mappings": [
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [
+      -8,
+      6
+    ],
+    "controls": [
       {
-        "from_button_id": "button.scoreboard",
-        "to_button_id": "button.scoreboard",
-        "mapping_type": "global"
+        "dial_base": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "layer": 0,
+          "bilinear": true,
+          "texture": "textures/ui/xiyi_vehicle/dial_base",
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((('%.15s' * #xiyi_packet) - ('%.14s' * #xiyi_packet)) = 'b'))",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ]
+        }
       },
       {
-        "from_button_id": "button.inventory_left",
-        "to_button_id": "button.hotbar_inventory_left",
-        "mapping_type": "global"
+        "gli_dial_base": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "layer": 0,
+          "bilinear": true,
+          "texture": "textures/ui/xiyi_vehicle/gli_dial_base",
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.15s' * #xiyi_packet) - ('%.14s' * #xiyi_packet)) = 'b')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ]
+        }
       },
       {
-        "from_button_id": "button.inventory_right",
-        "to_button_id": "button.hotbar_inventory_right",
-        "mapping_type": "global"
+        "needle_aa": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'aa')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            2,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.hide_gui",
-        "to_button_id": "button.hide_gui_all",
-        "mapping_type": "global"
+        "needle_ab": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ab')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            178,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.hide_tooltips",
-        "to_button_id": "button.hide_tooltips_hud",
-        "mapping_type": "global"
+        "needle_ac": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ac')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            354,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.hide_paperdoll",
-        "to_button_id": "button.hide_paperdoll_hud",
-        "mapping_type": "global"
+        "needle_ad": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ad')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            530,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.slot1",
-        "to_button_id": "button.slot_1",
-        "mapping_type": "global"
+        "needle_ae": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ae')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            706,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.slot2",
-        "to_button_id": "button.slot_2",
-        "mapping_type": "global"
+        "needle_af": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'af')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            882,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.slot3",
-        "to_button_id": "button.slot_3",
-        "mapping_type": "global"
+        "needle_ag": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ag')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1058,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.slot4",
-        "to_button_id": "button.slot_4",
-        "mapping_type": "global"
+        "needle_ah": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ah')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1234,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.slot5",
-        "to_button_id": "button.slot_5",
-        "mapping_type": "global"
+        "needle_ai": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ai')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1410,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.slot6",
-        "to_button_id": "button.slot_6",
-        "mapping_type": "global"
+        "needle_aj": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'aj')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1586,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.slot7",
-        "to_button_id": "button.slot_7",
-        "mapping_type": "global"
+        "needle_ak": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ak')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1762,
+            2
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.slot8",
-        "to_button_id": "button.slot_8",
-        "mapping_type": "global"
+        "needle_al": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'al')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            2,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.slot9",
-        "to_button_id": "button.slot_9",
-        "mapping_type": "global"
+        "needle_am": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'am')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            178,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.slot0",
-        "to_button_id": "button.slot_0",
-        "mapping_type": "global"
+        "needle_an": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'an')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            354,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.arrow_up",
-        "to_button_id": "button.arrow_key",
-        "mapping_type": "global"
+        "needle_ao": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ao')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            530,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.arrow_down",
-        "to_button_id": "button.arrow_key",
-        "mapping_type": "global"
+        "needle_ap": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ap')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            706,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.arrow_left",
-        "to_button_id": "button.arrow_key",
-        "mapping_type": "global"
+        "needle_aq": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'aq')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            882,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
       },
       {
-        "from_button_id": "button.arrow_right",
-        "to_button_id": "button.arrow_key",
-        "mapping_type": "global"
+        "needle_ar": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ar')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1058,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_as": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'as')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1234,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_at": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'at')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1410,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_au": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'au')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1586,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_av": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'av')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1762,
+            170
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_aw": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'aw')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            2,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_ax": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ax')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            178,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_ay": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ay')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            354,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_az": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'az')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            530,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_ba": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ba')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            706,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bb": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bb')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            882,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bc": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bc')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1058,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bd": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bd')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1234,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_be": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'be')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1410,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bf": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bf')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1586,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bg": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bg')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1762,
+            338
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bh": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bh')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            2,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bi": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bi')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            178,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bj": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bj')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            354,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bk": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bk')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            530,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bl": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bl')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            706,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bm": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bm')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            882,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bn": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bn')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1058,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bo": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bo')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1234,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bp": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bp')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1410,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bq": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bq')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1586,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_br": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'br')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1762,
+            506
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bs": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bs')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            2,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bt": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bt')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            178,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bu": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bu')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            354,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bv": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bv')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            530,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bw": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bw')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            706,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bx": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bx')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            882,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_by": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'by')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1058,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_bz": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'bz')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1234,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_ca": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ca')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1410,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cb": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cb')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1586,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cc": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cc')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1762,
+            674
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cd": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cd')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            2,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_ce": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ce')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            178,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cf": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cf')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            354,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cg": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cg')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            530,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_ch": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ch')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            706,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_ci": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ci')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            882,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cj": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cj')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1058,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_ck": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ck')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1234,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cl": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cl')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1410,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cm": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cm')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1586,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cn": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cn')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1762,
+            842
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_co": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'co')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            2,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cp": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cp')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            178,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cq": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cq')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            354,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cr": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cr')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            530,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cs": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cs')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            706,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_ct": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'ct')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            882,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cu": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cu')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1058,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cv": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cv')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1234,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cw": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cw')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1410,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cx": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cx')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1586,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cy": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cy')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1762,
+            1010
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_cz": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'cz')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            2,
+            1178
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_da": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'da')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            178,
+            1178
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_db": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'db')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            354,
+            1178
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_dc": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'dc')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            530,
+            1178
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_dd": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'dd')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            706,
+            1178
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_de": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'de')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            882,
+            1178
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_df": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'df')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1058,
+            1178
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_dg": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'dg')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1234,
+            1178
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "needle_dh": {
+          "type": "image",
+          "size": [
+            96,
+            92
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "texture": "textures/ui/xiyi_vehicle/needle_atlas",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.13s' * #xiyi_packet) - ('%.11s' * #xiyi_packet)) = 'dh')",
+              "target_property_name": "#visible",
+              "binding_condition": "always"
+            }
+          ],
+          "uv": [
+            1410,
+            1178
+          ],
+          "uv_size": [
+            172,
+            164
+          ],
+          "visible": false
+        }
+      },
+      {
+        "speed_digit_0": {
+          "type": "image",
+          "size": [
+            13,
+            17
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            28,
+            50
+          ],
+          "texture": "#texture",
+          "layer": 3,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/digit_a"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/digit_' + (('%.5s' * #xiyi_packet) - ('%.4s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "speed_digit_1": {
+          "type": "image",
+          "size": [
+            13,
+            17
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            41,
+            50
+          ],
+          "texture": "#texture",
+          "layer": 3,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/digit_a"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/digit_' + (('%.6s' * #xiyi_packet) - ('%.5s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "speed_digit_2": {
+          "type": "image",
+          "size": [
+            13,
+            17
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            54,
+            50
+          ],
+          "texture": "#texture",
+          "layer": 3,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/digit_a"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/digit_' + (('%.7s' * #xiyi_packet) - ('%.6s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "gear": {
+          "type": "image",
+          "size": [
+            26,
+            13
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            35,
+            74
+          ],
+          "texture": "#texture",
+          "layer": 3,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/gear_a"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/gear_' + (('%.8s' * #xiyi_packet) - ('%.7s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
       }
     ],
-    "$screen_content": "hud.hud_content"
+    "layer": 8,
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_name_override": "#xiyi_packet",
+        "binding_type": "global",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(('%.4s' * #xiyi_packet) = 'XYVJ')",
+        "target_property_name": "#visible",
+        "binding_condition": "always"
+      }
+    ],
+    "enabled": false
+  },
+  "xiyi_race_fuel_display": {
+    "type": "panel",
+    "size": [
+      108,
+      57
+    ],
+    "anchor_from": "bottom_left",
+    "anchor_to": "bottom_left",
+    "offset": [
+      10,
+      -8
+    ],
+    "controls": [
+      {
+        "fuel_bar": {
+          "type": "image",
+          "size": [
+            108,
+            34
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            23
+          ],
+          "texture": "#texture",
+          "layer": 1,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/fuel_u"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/fuel_' + (('%.14s' * #xiyi_packet) - ('%.13s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "fuel_digit_0": {
+          "type": "image",
+          "size": [
+            10,
+            13
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            55,
+            26
+          ],
+          "texture": "#texture",
+          "layer": 3,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/digit_a"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/digit_' + (('%.9s' * #xiyi_packet) - ('%.8s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "fuel_digit_1": {
+          "type": "image",
+          "size": [
+            10,
+            13
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            65,
+            26
+          ],
+          "texture": "#texture",
+          "layer": 3,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/digit_a"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/digit_' + (('%.10s' * #xiyi_packet) - ('%.9s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "fuel_digit_2": {
+          "type": "image",
+          "size": [
+            10,
+            13
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            80,
+            26
+          ],
+          "texture": "#texture",
+          "layer": 3,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/digit_a"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/digit_' + (('%.11s' * #xiyi_packet) - ('%.10s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "decimal": {
+          "type": "label",
+          "text": ".",
+          "size": [
+            5,
+            12
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            75,
+            27
+          ],
+          "font_type": "smooth",
+          "font_scale_factor": 1.1,
+          "color": [
+            0.9,
+            0.96,
+            1
+          ],
+          "layer": 3
+        }
+      },
+      {
+        "litres": {
+          "type": "label",
+          "text": "L",
+          "size": [
+            10,
+            12
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            92,
+            27
+          ],
+          "font_type": "smooth",
+          "font_scale_factor": 0.8,
+          "color": [
+            0.9,
+            0.96,
+            1
+          ],
+          "layer": 3
+        }
+      },
+      {
+        "durability_label": {
+          "type": "label",
+          "text": "xiyi.vehicle.hud.durability",
+          "localize": true,
+          "size": [
+            48,
+            14
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            4
+          ],
+          "font_type": "smooth",
+          "font_scale_factor": 0.9,
+          "color": [
+            0.9,
+            0.96,
+            1
+          ],
+          "layer": 3
+        }
+      },
+      {
+        "durability_digit_0": {
+          "type": "image",
+          "size": [
+            10,
+            13
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            55,
+            3
+          ],
+          "texture": "#texture",
+          "layer": 3,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/digit_a"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/digit_' + (('%.16s' * #xiyi_packet) - ('%.15s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "durability_digit_1": {
+          "type": "image",
+          "size": [
+            10,
+            13
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            65,
+            3
+          ],
+          "texture": "#texture",
+          "layer": 3,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/digit_a"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/digit_' + (('%.17s' * #xiyi_packet) - ('%.16s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "durability_digit_2": {
+          "type": "image",
+          "size": [
+            10,
+            13
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            75,
+            3
+          ],
+          "texture": "#texture",
+          "layer": 3,
+          "bilinear": true,
+          "allow_debug_missing_texture": false,
+          "property_bag": {
+            "#texture": "textures/ui/xiyi_vehicle/digit_a"
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#xiyi_packet",
+              "binding_type": "global",
+              "binding_condition": "always_when_visible"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "('textures/ui/xiyi_vehicle/digit_' + (('%.18s' * #xiyi_packet) - ('%.17s' * #xiyi_packet)))",
+              "target_property_name": "#texture",
+              "binding_condition": "always_when_visible"
+            }
+          ]
+        }
+      },
+      {
+        "durability_percent": {
+          "type": "label",
+          "text": "%",
+          "size": [
+            14,
+            12
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            87,
+            4
+          ],
+          "font_type": "smooth",
+          "font_scale_factor": 0.8,
+          "color": [
+            0.9,
+            0.96,
+            1
+          ],
+          "layer": 3
+        }
+      }
+    ],
+    "layer": 8,
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_name_override": "#xiyi_packet",
+        "binding_type": "global",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(('%.4s' * #xiyi_packet) = 'XYVJ')",
+        "target_property_name": "#visible",
+        "binding_condition": "always"
+      }
+    ],
+    "enabled": false
   }
 }

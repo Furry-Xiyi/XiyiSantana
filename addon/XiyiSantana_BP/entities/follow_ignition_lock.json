@@ -53,7 +53,6 @@
           }
         ]
       },
-      "minecraft:renders_when_invisible": {},
       "minecraft:spell_effects": {
         "add_effects": [
           {
@@ -64,11 +63,4071 @@
         ]
       },
       "minecraft:knockback_resistance": {
-        "value": 1.0
+        "value": 1
+      },
+      "minecraft:sound_volume": {
+        "value": 0
       }
     },
     "events": {
-      "xiyi_santana:ignition_click": {}
+      "xiyi_santana:ignition_click": {},
+      "xiyi_santana:wheel_target_clear": {
+        "remove": {
+          "component_groups": [
+            "xiyi_santana:wheel_target_0",
+            "xiyi_santana:wheel_target_1",
+            "xiyi_santana:wheel_target_2",
+            "xiyi_santana:wheel_target_3",
+            "xiyi_santana:wheel_target_4",
+            "xiyi_santana:wheel_target_5",
+            "xiyi_santana:wheel_target_6",
+            "xiyi_santana:wheel_target_7",
+            "xiyi_santana:wheel_target_8",
+            "xiyi_santana:wheel_target_9",
+            "xiyi_santana:wheel_target_10",
+            "xiyi_santana:wheel_target_11",
+            "xiyi_santana:wheel_target_12",
+            "xiyi_santana:wheel_target_13",
+            "xiyi_santana:wheel_target_14",
+            "xiyi_santana:wheel_target_15",
+            "xiyi_santana:wheel_target_16"
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_0": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_1": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_1"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_2": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_2"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_3": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_3"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_4": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_4"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_5": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_5"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_6": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_6"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_7": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_7"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_8": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_8"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_9": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_9"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_10": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_10"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_11": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_11"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_12": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_12"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_13": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_13"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_14": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_14"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_15": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_15"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_16": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_16"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_17": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_17"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_18": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_18"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_19": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_19"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_20": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_20"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_21": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_21"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_22": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_22"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:wheel_target_23": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_23"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_0": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_0"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_1": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_1"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_2": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_2"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_3": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_3"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_4": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_4"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_5": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_5"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_6": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_6"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_7": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_7"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_8": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_8"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_9": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_9"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_10": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_10"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_11": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_11"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_12": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_12"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_13": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_13"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_14": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_14"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_15": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_15"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_16": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_16"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_17": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_17"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_18": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_18"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_19": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_19"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_20": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_20"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_21": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_21"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_22": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_22"
+              ]
+            }
+          }
+        ]
+      },
+      "xiyi_santana:gli_wheel_target_23": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "xiyi_santana:wheel_target_0",
+                "xiyi_santana:wheel_target_1",
+                "xiyi_santana:wheel_target_2",
+                "xiyi_santana:wheel_target_3",
+                "xiyi_santana:wheel_target_4",
+                "xiyi_santana:wheel_target_5",
+                "xiyi_santana:wheel_target_6",
+                "xiyi_santana:wheel_target_7",
+                "xiyi_santana:wheel_target_8",
+                "xiyi_santana:wheel_target_9",
+                "xiyi_santana:wheel_target_10",
+                "xiyi_santana:wheel_target_11",
+                "xiyi_santana:wheel_target_12",
+                "xiyi_santana:wheel_target_13",
+                "xiyi_santana:wheel_target_14",
+                "xiyi_santana:wheel_target_15",
+                "xiyi_santana:wheel_target_16",
+                "xiyi_santana:wheel_target_17",
+                "xiyi_santana:wheel_target_18",
+                "xiyi_santana:wheel_target_19",
+                "xiyi_santana:wheel_target_20",
+                "xiyi_santana:wheel_target_21",
+                "xiyi_santana:wheel_target_22",
+                "xiyi_santana:wheel_target_23",
+                "xiyi_santana:gli_wheel_target_0",
+                "xiyi_santana:gli_wheel_target_1",
+                "xiyi_santana:gli_wheel_target_2",
+                "xiyi_santana:gli_wheel_target_3",
+                "xiyi_santana:gli_wheel_target_4",
+                "xiyi_santana:gli_wheel_target_5",
+                "xiyi_santana:gli_wheel_target_6",
+                "xiyi_santana:gli_wheel_target_7",
+                "xiyi_santana:gli_wheel_target_8",
+                "xiyi_santana:gli_wheel_target_9",
+                "xiyi_santana:gli_wheel_target_10",
+                "xiyi_santana:gli_wheel_target_11",
+                "xiyi_santana:gli_wheel_target_12",
+                "xiyi_santana:gli_wheel_target_13",
+                "xiyi_santana:gli_wheel_target_14",
+                "xiyi_santana:gli_wheel_target_15",
+                "xiyi_santana:gli_wheel_target_16",
+                "xiyi_santana:gli_wheel_target_17",
+                "xiyi_santana:gli_wheel_target_18",
+                "xiyi_santana:gli_wheel_target_19",
+                "xiyi_santana:gli_wheel_target_20",
+                "xiyi_santana:gli_wheel_target_21",
+                "xiyi_santana:gli_wheel_target_22",
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "xiyi_santana:gli_wheel_target_23"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "xiyi_santana:wheel_target_0": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_1": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_2": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_3": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_4": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_5": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_6": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_7": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_8": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_9": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_10": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_11": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_12": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_13": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_14": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_15": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_16": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_17": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_18": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_19": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_20": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_21": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_22": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:wheel_target_23": {
+        "minecraft:collision_box": {
+          "width": 0.068,
+          "height": 0.064
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.068,
+              "height": 0.064,
+              "pivot": [
+                0,
+                0.032,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_0": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_1": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_2": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_3": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_4": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_5": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_6": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_7": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_8": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_9": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_10": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_11": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_12": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_13": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_14": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_15": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_16": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_17": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_18": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_19": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_20": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_21": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_22": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "xiyi_santana:gli_wheel_target_23": {
+        "minecraft:collision_box": {
+          "width": 0.04,
+          "height": 0.04
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "width": 0.04,
+              "height": 0.04,
+              "pivot": [
+                0,
+                0.02,
+                0
+              ]
+            }
+          ]
+        }
+      }
     }
   }
 }

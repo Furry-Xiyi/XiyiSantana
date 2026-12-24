@@ -1,27 +1,58 @@
-# 惜忆载具：大众·桑塔纳2000 | Xiyi Santana 2000
+# 惜忆载具：大众·桑塔纳2000
 
-适用于 Minecraft 基岩版的独立载具 Add-on。包含四席乘坐、车门和后备箱、前进／倒车、坡度悬挂、灯光，以及触屏主驾驶的可折叠车控浮层。行为包和资源包需要同时启用。 创造栏使用大众车标道具生成车辆。
+**Xiyi Vehicles: Volkswagen Santana 2000**
 
-An independently authored Minecraft Bedrock vehicle add-on with four seats, working doors and trunk, suspension, lights, and a collapsible touch driving panel. Enable both packs together. Use the VW-badge item in Creative to spawn the vehicle.
+一款面向 Minecraft 基岩版的写实载具 Add-on，包含大众桑塔纳2000，以及供兼容扩展载具共用的驾驶系统。
 
-## Build / 构建
+A realistic vehicle add-on for Minecraft Bedrock Edition, featuring the Volkswagen Santana 2000 and a shared driving system for compatible vehicle extensions.
 
-Current release: **2026.1224.1**. The authoritative behavior/resource pack sources are in `addon/`. The shared vehicle runtime supports the Santana and registered data-only vehicle extensions, including the owner/key replacement workflow and operator player-selection form.
+## 展示 / Gallery
+
+![惜忆载具：大众·桑塔纳2000 / Xiyi Vehicles: Volkswagen Santana 2000 (1)](docs/catalog/01.png)
+
+模型展示为静态预览；实际游戏效果以安装后的表现为准。
+
+Static model previews; in-game appearance may differ.
+
+## 主要内容 / Features
+
+- **四座乘坐、可开合车门与后备箱、方向盘和动态仪表。**  
+  Four seats, opening doors and trunk, steering wheel and dynamic instruments.
+- **车辆行驶与换挡、刹车、手刹、悬架和碰撞表现。**  
+  Driving, gear selection, braking, handbrake, suspension and collision effects.
+- **车灯、转向灯、双闪、雨刮器、钥匙、燃油及车漆交互。**  
+  Headlights, turn signals, hazards, wipers, keys, fuel and paint interactions.
+- **支持电脑与触屏操作，提供驾驶 HUD、车损与维修机制。**  
+  Desktop and touchscreen controls, a driving HUD, damage and repair mechanics.
+- **共用载具核心可供兼容的独立数据扩展使用。**  
+  Shared vehicle core for compatible standalone data extensions.
+
+## 安装 / Installation
+
+1. 从 [Releases](../../releases) 下载对应的 .mcaddon 文件。
+2. 使用 Minecraft 基岩版打开文件，在世界设置中启用配套行为包和资源包。
+3. 兼容的游戏版本、详细更新记录与已知问题以具体 Release 为准。
+
+1. Download the appropriate .mcaddon from [Releases](../../releases).
+2. Open it with Minecraft Bedrock Edition, then enable the matching behavior and resource packs in your world settings.
+3. Refer to the release notes for supported game versions, changes and known issues.
+
+## 源码与开发 / Source and development
+
+- [addon](addon)：核心行为包和资源包。 / Canonical core behavior and resource packs.
+- [source](source)：可编辑模型、脚本及音频处理资料。 / Editable model, script and audio processing resources.
+- 当前打包入口是 source/build-test-addon.py；旧的生成器仅作历史参考。 / Build with source/build-test-addon.py; historical generators are reference only.
 
 ```sh
 python source/build-test-addon.py
 ```
 
-The script validates the current manifests and packs the current addon source into `dist/`. The historical procedural generator is saved as `source/build-test-addon-legacy.py` for reference; do not use it to regenerate the current release. The original Blockbench model and audio build sources are retained for editing. The 2025 Jetta GLI third-party art is NOT included in this GPL repository.
+## 许可证与致谢 / License & attribution
 
-## License / 许可
+原创源码与素材采用 **GPL-3.0-only**，详见 [LICENSE](LICENSE)。第三方录音保留各自原许可，详见 [音效致谢](source/AUDIO-CREDITS.md) 及 [附加音效许可](addon/XiyiSantana_RP/SOUND-CREDITS.md)。捷达第三方模型不属于本 GPL 核心。
 
-Original source and assets: GPL-3.0-only; see [LICENSE](LICENSE). The two upstream recordings remain CC0; see [sound credits](source/AUDIO-CREDITS.md). No third-party UI pack or vanilla resource files are bundled. Not an official Minecraft or Volkswagen product.
+Original source and assets are licensed under **GPL-3.0-only**; see [LICENSE](LICENSE). Third-party recordings retain their individual licenses; see [audio credits](source/AUDIO-CREDITS.md) and [additional sound credits](addon/XiyiSantana_RP/SOUND-CREDITS.md). Third-party Jetta model assets are not part of this GPL core.
 
-## Latest package / 最新发布包
+本项目是独立创作的 Minecraft Add-on，与 Mojang、Microsoft 或 Volkswagen 无官方隶属关系。
 
-[Release v2026.1224.1](../../releases/tag/v2026.1224.1)
-
-- `XiyiVehicles-Core-2026.1224.1.mcaddon` — SHA-256 `20e65b7c083ce95ec27168ef425a7d12fb00e598079deb79ce0abcf50287b545`
-
-Third-party sound recordings retain their individual licenses; see source/AUDIO-CREDITS.md and addon/XiyiSantana_RP/SOUND-CREDITS.md.
+This is an independently created Minecraft add-on, not affiliated with or endorsed by Mojang, Microsoft or Volkswagen.

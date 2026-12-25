@@ -217,3 +217,103 @@ xiyi_jetta.paint.6=Monument Gray
 xiyi.vehicle.hud.durability=Condition
 xiyi_santana.paint.choose=Select paint
 xiyi_santana.paint.apply=Apply paint
+
+xiyi.vehicle.hud.custom.title=Vehicle HUD customization
+xiyi.vehicle.hud.custom.choose=Choose a button
+xiyi.vehicle.hud.custom.edit=Edit selected button
+xiyi.vehicle.hud.custom.quick=Vanilla quick perspective button
+xiyi.vehicle.hud.custom.top_scale=Vanilla top button size
+xiyi.vehicle.hud.custom.small=Small
+xiyi.vehicle.hud.custom.medium=Medium
+xiyi.vehicle.hud.custom.big=Big
+xiyi.vehicle.hud.custom.nudge=Settings button horizontal calibration
+xiyi.vehicle.hud.custom.apply_top=Save top button position
+xiyi.vehicle.hud.custom.reset_all=Reset all defaults
+xiyi.vehicle.hud.custom.x=Horizontal position (%)
+xiyi.vehicle.hud.custom.y=Vertical position (%)
+xiyi.vehicle.hud.custom.size=Button width (HUD units)
+xiyi.vehicle.hud.custom.opacity=Opacity (%)
+xiyi.vehicle.hud.custom.apply=Save button
+xiyi.vehicle.hud.custom.reset_one=Reset this button
+xiyi.vehicle.hud.custom.back=Back
+xiyi.vehicle.hud.custom.button.collapse=Collapse / expand
+xiyi.vehicle.hud.custom.button.left=Left turn signal
+xiyi.vehicle.hud.custom.button.right=Right turn signal
+xiyi.vehicle.hud.custom.button.hazard=Hazards
+xiyi.vehicle.hud.custom.button.light=Lights
+xiyi.vehicle.hud.custom.button.flash=Flash high beam
+xiyi.vehicle.hud.custom.button.wiper=Wipers
+xiyi.vehicle.hud.custom.button.gear=Gear selector
+xiyi.vehicle.hud.custom.button.ignition=Ignition
+xiyi.vehicle.hud.custom.button.horn=Horn
+xiyi.vehicle.hud.custom.button.camera=Camera
+xiyi.vehicle.hud.custom.button.exit=Exit vehicle
+
+action.interact.xiyi_santana.key_close_doors_first=Close all doors and the trunk before locking
+
+action.interact.xiyi_santana.door_exit_blocked=No safe ground outside this door. Move the vehicle first.
+
+action.interact.xiyi_santana.rollover_rescue=Vehicle overturned: repeatedly press Shift or the door button to escape; /xiyi_santana:rescue_exit also works.
+
+action.interact.xiyi_santana.hud_inventory_released=HUD input released. Tap inventory again; interact with a vehicle control to reopen.
+
+action.interact.xiyi_santana.hotbar_release=Select item (release overlay)
+
+action.interact.xiyi_santana.hotbar_release_hint=Overlay closed. Select a hotbar slot to resume.
+
+xiyi.vehicle.hud.custom.button.settings=HUD settings
+xiyi.vehicle.hud.custom.position=Screen position (swap occupied slot)
+
+xiyi.vehicle.hud.custom.slot.6=Right of pause
+xiyi.vehicle.hud.custom.slot.13=Left upper
+xiyi.vehicle.hud.custom.slot.16=Right upper
+xiyi.vehicle.hud.custom.slot.33=Left middle
+xiyi.vehicle.hud.custom.slot.43=Left lower
+
+xiyi.vehicle.hud.custom.quick_perspective=Native quick perspective
+
+xiyi.vehicle.hud.custom.off=Off
+
+xiyi.vehicle.hud.custom.on=On
+
+xiyi.vehicle.hud.custom.native_top_size=Native top button size
+
+xiyi.vehicle.hud.custom.native_size.0=Small
+
+xiyi.vehicle.hud.custom.native_size.1=Medium
+
+xiyi.vehicle.hud.custom.native_size.2=Large
+
+
+
+
+xiyi.vehicle.hud.custom.slot.20=Position 4
+
+xiyi.vehicle.hud.custom.slot.21=Position 5
+
+xiyi.vehicle.hud.custom.slot.22=Position 6
+
+xiyi.vehicle.hud.custom.slot.23=Position 7
+
+xiyi.vehicle.hud.custom.slot.26=Position 8
+
+
+xiyi.vehicle.hud.custom.slot.36=Position 10
+
+xiyi.vehicle.hud.custom.slot.37=Position 11
+
+xiyi.vehicle.hud.custom.slot.46=Position 12
+
+xiyi.vehicle.hud.custom.slot.47=Position 13
+xiyi.vehicle.hud.custom.slot.0=Left group top left
+xiyi.vehicle.hud.custom.slot.1=Left group top middle
+xiyi.vehicle.hud.custom.slot.2=Left group top right
+xiyi.vehicle.hud.custom.slot.10=Left group bottom left
+xiyi.vehicle.hud.custom.slot.11=Left group bottom middle
+xiyi.vehicle.hud.custom.slot.12=Left group bottom right
+xiyi.vehicle.hud.custom.slot.7=Right group top left
+xiyi.vehicle.hud.custom.slot.8=Right group top right
+xiyi.vehicle.hud.custom.slot.17=Right group middle left
+xiyi.vehicle.hud.custom.slot.18=Right group middle right
+xiyi.vehicle.hud.custom.slot.27=Right group bottom left
+xiyi.vehicle.hud.custom.slot.28=Right group bottom right

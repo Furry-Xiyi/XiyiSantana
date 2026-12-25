@@ -326,7 +326,7 @@
             ],
             "min_rider_count": 0,
             "max_rider_count": 4,
-            "lock_rider_rotation": 190
+            "lock_rider_rotation": 90
           },
           {
             "position": [
@@ -336,7 +336,7 @@
             ],
             "min_rider_count": 0,
             "max_rider_count": 4,
-            "lock_rider_rotation": 190
+            "lock_rider_rotation": 90
           },
           {
             "position": [
@@ -346,7 +346,7 @@
             ],
             "min_rider_count": 0,
             "max_rider_count": 4,
-            "lock_rider_rotation": 190
+            "lock_rider_rotation": 90
           },
           {
             "position": [
@@ -356,7 +356,7 @@
             ],
             "min_rider_count": 0,
             "max_rider_count": 4,
-            "lock_rider_rotation": 190
+            "lock_rider_rotation": 90
           }
         ]
       },

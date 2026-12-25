@@ -1,10 +1,11 @@
+import { HUD_ACTIONS, HUD_SLOTS, HUD_SIZES, HUD_OPACITIES, defaultHudLayout, loadHudLayout, saveHudLayout, changeHudButton, hudButtons } from "./hud-layout.js";
 import { createVehicleHud } from "./vehicle-hud.js";
 import { cityPoleBoxes } from "./city-pole-boxes.js";
 import { isNonCollidingBlock, isNonCollidingEntity, firstPhysicalRay } from "./physical-contact.js";
 import { createNativeSeatRouter } from "./native-seats.js";
 import { captureBrittleDrive, observeBrittleDrive, breakBrittleContact } from "./fragile-impact.js";
 import { rememberFragileTravel, settleFragileTravel } from "./fragile-contact.js";
-import { system, world, InputPermissionCategory, ItemStack, CameraShakeType , BlockPermutation, PlayerPermissionLevel, MolangVariableMap } from "@minecraft/server";
+import { system, world, InputPermissionCategory, ItemStack, CameraShakeType , BlockPermutation, PlayerPermissionLevel, MolangVariableMap, EquipmentSlot } from "@minecraft/server";
 import { ActionFormData, CustomForm, ObservableNumber, uiManager } from "@minecraft/server-ui";
 import { IDS, DOOR_IDS, SEAT_IDS, START_TICKS, IGNITION_SOUND_TICKS, EXHAUST_TIP, WHEEL_ANCHORS, HAZARD_TARGET, HEAD_TARGETS, FOLLOW_TARGETS, STALK_HITBOX, STALK_SEGMENTS, WHEEL_CONTROLS } from "./pack-data.js";
 import { CAR_TYPES, CAR_BADGES, isVehicle, profileFor, followerDef, seatAnchor } from "./vehicle-profiles.js";
@@ -179,7 +180,7 @@ function regionLevel(w){return w>=25?3:w>=12?2:w>.01?1:0;}
 function syncDamageVisual(car,s,paint=paintIndex(car)){
  const mask=(s.regionWear??[0,0,0,0]).reduce((n,v,i)=>n+regionLevel(v)*4**i,0);
  // Legacy expansion entities may still declare the pre-extension range.
- const packed=paint+7*mask+((car.typeId===NS+"santana"||car.typeId==="xiyi_jetta:gli_2025")&&s.durability<50?1792:0);
+ const packed=paint+7*mask+((car.typeId===NS+"santana"||car.typeId==="xiyi_jetta:gli_2025")&&s.durability<=85?1792:0);
  if(car.getProperty(NS+"paint_style")!==packed)car.setProperty(NS+"paint_style",packed);
 }
 function saveRegionWear(car,s){
@@ -353,17 +354,19 @@ function changeDurability(car,s,delta,weights=uniformWear){
  }
  return next-current;
 }
-function fuelUsed(blocks,throttle,dt=1/20,starting=false){
+function fuelUsed(car,blocks,throttle,dt=1/20,starting=false){
  const distance=clamp(blocks,0,MAX_VALID_TRAVEL)/WORLD_SCALE;
- const demand=clamp(throttle,0,1);
- // Factory 60 L tank and ~6.9–10 L/100 km economy, plus idle/crank use.
- // Demand, actual travel and seconds, not client FPS or button frequency.
- return distance*(6.9+3.8*demand)/100000+(starting?1.5:.8+1.1*demand)*dt/3600;
+ const demand=clamp(throttle,0,1),gli=car.typeId==="xiyi_jetta:gli_2025";
+ // Game-balance consumption: actual distance and elapsed ticks, never FPS.
+ // GLI has higher full-load demand; parked and switched-off vehicles do not burn fuel.
+ const roadBase=gli?7.1:6.9,roadDemand=gli?4.6:3.8;
+ const idle=gli?.85:.8,rev=gli?1.35:1.1,crank=gli?1.65:1.5;
+ return 5*distance*(roadBase+roadDemand*demand)/100000+4*(starting?crank:idle+rev*demand)*dt/3600;
 }
 function stopForCondition(car,s,rider,reason){
  const wreck=reason==="durability_empty"||isWreck(s);
  if(s.phase==="off"){if(wreck)requestWreckKeyReturn(car,s);return;}
- abortIgnition(s);finishEngineAudio(car,s);s.phase="off";s.beamFlashUntil=undefined;s.coasting=true;
+ beginGliShutdownLamps(car,s,wreck);abortIgnition(s);finishEngineAudio(car,s);s.phase="off";s.beamFlashUntil=undefined;s.coasting=true;
  s.coastStarted=system.currentTick;s.parkedSince=undefined;
  // A wreck must never persist an inserted key with a non-retryable "off".
  // Persist the pending return before running unrelated visual/audio events.
@@ -380,7 +383,7 @@ function tickVehicleCondition(car,s,rider,displacement,throttle){
  ensureHealth20(car,s);
  syncWreckVisual(car,s);
  if(s.phase==="running"||s.phase==="starting"){
-  s.fuel=Math.max(0,(s.fuel??0)-fuelUsed(displacement<MAX_VALID_TRAVEL?displacement:0,throttle,1/20,s.phase==="starting"));
+  s.fuel=Math.max(0,(s.fuel??0)-fuelUsed(car,displacement<MAX_VALID_TRAVEL?displacement:0,throttle,1/20,s.phase==="starting"));
   if(system.currentTick-(s.fuelSavedAt??-999)>=10)saveFuel(car,s);
   if(s.fuel<=.000001){s.fuel=0;stopForCondition(car,s,rider,"fuel_empty");}
   else if(isWreck(s))stopForCondition(car,s,rider,"durability_empty");
@@ -532,7 +535,7 @@ function calibratedMount(car,s,target,at,height,custom=false,shape=""){
  if(!target?.isValid||!Number.isFinite(height)||height<=0)return at;
  const now=system.currentTick,cache=s.mountHeightCache??=new WeakMap(),old=cache.get(target),changed=!old||old.shape!==shape;
  let measurement,attempted=false;
- if(changed||now-(old.checked??0)>=200){
+ if(changed||now-(old.checked??0)>=(old.source==="unavailable"?(old.retry??2):200)){
    measurement=mountCenterY(target,height);if(custom&&old?.source==="engine_ray"&&measurement?.source!=="selection"&&!changed)measurement=undefined;
    // getHitboxes is optional in stable 2.11. For custom multi-box wheel
    // targets, validate the true native interaction via stable ray at rest.
@@ -545,7 +548,10 @@ function calibratedMount(car,s,target,at,height,custom=false,shape=""){
     const delta=target.location.y+height/2-measurement.y;
     if(Math.abs(delta)<=.26)cache.set(target,{shape,dy:Math.abs(delta)<.003?0:delta,source:measurement.source,checked:now,rayChecked:measurement.source==="engine_ray"||attempted||(!changed&&!!old?.rayChecked)});
    }
-   if(attempted){const saved=cache.get(target);if(saved)saved.rayChecked=true;else cache.set(target,{shape,dy:0,source:"unavailable",checked:now,rayChecked:true});} if(!measurement&&old&&!changed)old.checked=now;
+   if(attempted){const saved=cache.get(target);if(saved?.shape===shape)saved.rayChecked=true;else cache.set(target,{shape,dy:0,source:"unavailable",checked:now,rayChecked:true,retry:2});}
+   const saved=cache.get(target);
+   if(!saved||saved.shape!==shape)cache.set(target,{shape,dy:0,source:"unavailable",checked:now,rayChecked:false,retry:2});
+   else if(saved===old&&!changed){saved.checked=now;if(saved.source==="unavailable")saved.retry=Math.min(20,(saved.retry??1)*2);}
  }else if(custom&&old.source!=="selection"&&!old.rayChecked&&s.driver&&Math.abs(s.speedCommand??0)<.03&&Math.abs(s.steer??0)<.02&&now>=(s.mountNextProbe??0)){
    s.mountNextProbe=now+6;const probe=mountRayCenterY(car,target,height);
    if(probe){const delta=target.location.y+height/2-probe.y;if(Math.abs(delta)<=.26)cache.set(target,{shape,dy:Math.abs(delta)<.003?0:delta,source:probe.source,checked:now,rayChecked:true});}
@@ -779,10 +785,30 @@ function movementBounds(entity,isKnown){
  }
  return {at:{x:at.x,y:at.y+h/2,z:at.z},ey:h/2,ex:w/2,ez:w/2};
 }
+// Cache candidate references, never cached poses, velocities, health or SAT.
+const bumperCells=new Map();let bumperCellTick=-1;
+function clearBumperCells(){bumperCells.clear();bumperCellTick=system.currentTick;}
+function bumperCandidates(car){
+ const now=system.currentTick;if(bumperCellTick!==now)clearBumperCells();
+ const p=car.location,d=car.dimension,cell=6,idx=[p.x,p.y,p.z].map(v=>Math.floor(v/cell));
+ const key=d.id+":"+idx.join(":"),radius=13;
+ let rows=bumperCells.get(key);
+ if(!rows){
+  const [x,y,z]=idx.map(n=>(n+.5)*cell);
+  // Cell half-diagonal + 2 blocks of in-tick scripted movement. The actual
+  // search radius below stays 13. Unusually large vehicle teleports flush.
+  rows=d.getEntities({location:{x,y,z},maxDistance:radius+Math.sqrt(3)*cell/2+2,excludeFamilies:["xiyi_santana_support","xiyi_santana_interaction"]});
+  bumperCells.set(key,rows);
+ }
+ return rows.filter(e=>{try{
+  if(!e.isValid||e.dimension.id!==d.id)return false;
+  const q=e.location;return Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z)<=radius;
+ }catch{return false;}});
+}
 function nearbyBumperTargets(car,livingTargets){
  const targets=[];
  try{
-  for(const e of car.dimension.getEntities({location:car.location,maxDistance:13,excludeFamilies:["xiyi_santana_support","xiyi_santana_interaction"]})){
+  for(const e of bumperCandidates(car)){
    if(e.id===car.id||!e.isValid||IDS.includes(e.typeId)||FOLLOW_TARGETS[e.typeId])continue;
    try{
     const rider=riddenEntity(e);
@@ -980,14 +1006,118 @@ function sweptCells(c,dir,right,extent,width,distance,visit){
   }
  return true;
 }
-function blockBumperRoom(car,origin,dir,right,length,distance,meta={},skin=.018){
- const depth=.96,extent=depth*.5,width=profileFor(car).halfWidth+.008;
- const c={x:origin.x+dir.x*(length-extent),z:origin.z+dir.z*(length-extent)};
+
+// Block broad phase follows the same measured bevelled silhouette as vehicle SAT.
+// Only the leading .96 block band needs new-cell checks for straight travel.
+// The actual polygon (not its bounding rectangle) decides contact.
+function collisionPolygon(axis,dir,band=Infinity){
+ const full=outlineSupports(axis);
+ if(!Number.isFinite(band))return full;
+ const front=Math.max(...full.map(p=>planarDot(p,dir))),cut=front-band;
+ const out=[];
+ for(let i=0;i<full.length;i++){
+  const a=full[i],b=full[(i+1)%full.length],u=planarDot(a,dir)-cut,v=planarDot(b,dir)-cut;
+  if(u>=0)out.push(a);
+  if((u>=0)!==(v>=0)){const t=u/(u-v);out.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t});}
+ }
+ return out;
+}
+function polygonSweepHull(points){
+ const axes=[{x:1,z:0},{x:0,z:1}];
+ for(let i=0;i<points.length;i++){
+  const a=points[i],b=points[(i+1)%points.length],n=unitXZ(b.z-a.z,a.x-b.x);
+  if(n&&!axes.some(q=>Math.abs(planarDot(q,n))>1-1e-9))axes.push(n);
+ }
+ const spans=axes.map(n=>{
+  const values=points.map(p=>planarDot(p,n));return {n,lo:Math.min(...values),hi:Math.max(...values)};
+ });
+ return {spans,minX:spans[0].lo,maxX:spans[0].hi,minZ:spans[1].lo,maxZ:spans[1].hi};
+}
+function polygonCellRoom(hull,origin,dir,distance,bounds,staticOverlap=false){
+ const center={x:(bounds.minX+bounds.maxX)*.5-origin.x,z:(bounds.minZ+bounds.maxZ)*.5-origin.z};
+ const ex=(bounds.maxX-bounds.minX)*.5,ez=(bounds.maxZ-bounds.minZ)*.5;
+ let enter=-Infinity,leave=Infinity,shallow=Infinity,closing=0;
+ for(const {n,lo,hi} of hull.spans){
+  const r=ex*Math.abs(n.x)+ez*Math.abs(n.z),v=planarDot(n,dir),d=planarDot(n,center);
+  const lower=lo-r,upper=hi+r;
+  const left=d-lower,right=upper-d,penetration=Math.min(left,right);
+  if(staticOverlap&&distance===0){if(penetration<=.0005)return;continue;}
+  if(penetration<shallow){shallow=penetration;closing=right<left?v:-v;}
+  if(Math.abs(v)<1e-8){if(penetration<=.0005)return;continue;}
+  const t0=(d-upper)/v,t1=(d-lower)/v;
+  enter=Math.max(enter,Math.min(t0,t1));leave=Math.min(leave,Math.max(t0,t1));
+  if(enter>leave)return;
+ }
+ if(staticOverlap&&distance===0)return 0;
+ if(leave<0||enter>distance+.0001)return;
+ // A grazing side already parallel to a wall must not lock a car in place.
+ // Static overlap mode is used for raised landings, where exit is irrelevant.
+ if(enter<=0&&!staticOverlap&&closing<=.0001)return;
+ return Math.max(0,enter);
+}
+function polygonCells(hull,origin,dir,distance,visit){
+ for(let x=Math.floor(origin.x+hull.minX+Math.min(0,dir.x*distance));x<=Math.floor(origin.x+hull.maxX+Math.max(0,dir.x*distance));x++)
+  for(let z=Math.floor(origin.z+hull.minZ+Math.min(0,dir.z*distance));z<=Math.floor(origin.z+hull.maxZ+Math.max(0,dir.z*distance));z++){
+   const bounds={minX:x,maxX:x+1,minZ:z,maxZ:z+1};
+   if(visit(x,z,bounds)===false)return false;
+  }
+ return true;
+}
+// Reject *new* side/corner overlap during yaw, rather than testing only forward bumper.
+// Existing overlap may be relieved by steering out; no forced snap or teleport.
+function polygonOverlapDepth(hull,origin,bounds){
+ const delta={x:(bounds.minX+bounds.maxX)*.5-origin.x,z:(bounds.minZ+bounds.maxZ)*.5-origin.z};
+ const ex=(bounds.maxX-bounds.minX)*.5,ez=(bounds.maxZ-bounds.minZ)*.5;
+ let depth=Infinity;
+ for(const {n,lo,hi} of hull.spans){
+  const d=planarDot(n,delta),r=Math.abs(n.x)*ex+Math.abs(n.z)*ez;
+  depth=Math.min(depth,d-lo+r,hi+r-d);
+  if(depth<=.0005)return 0;
+ }
+ return depth;
+}
+function turningBodyClear(car,oldAxis,newAxis,sense){
+ const o=car.location,dir={x:newAxis.forward.x*sense,z:newAxis.forward.z*sense};
+ const old=polygonSweepHull(collisionPolygon(oldAxis,dir)),next=polygonSweepHull(collisionPolygon(newAxis,dir));
+ const minY=o.y+.68,maxY=o.y+1.15;
+ const blocks=new Map(),get=(x,y,z)=>{
+  const k=x+','+y+','+z;if(!blocks.has(k))blocks.set(k,car.dimension.getBlock({x,y,z}));return blocks.get(k);
+ };
+ try{
+  return polygonCells(next,o,dir,0,(x,z,cell)=>{
+   for(let y=Math.floor(minY)-1;y<=Math.floor(maxY);y++){
+    const b=get(x,y,z);if(!b||b.isAir||b.isLiquid||drivePassable(b))continue;
+    const shapes=cityPoleBoxes(b);
+    const boxes=shapes??(y>=Math.floor(minY)&&knownFullBlock(b)&&!oneBlockTread(car,o,b,dir)?[cell]:[]);
+    for(const box of boxes){
+     if(shapes&&(box.maxY<=minY||box.minY>=maxY))continue;
+     if(polygonOverlapDepth(next,o,box)>polygonOverlapDepth(old,o,box)+.002)return false;
+    }
+   }
+  });
+ }catch{return false;}
+}
+function noseRayTip(points,dir,right,side){
+ let tip=-Infinity;
+ for(let i=0;i<points.length;i++){
+  const a=points[i],b=points[(i+1)%points.length],u=planarDot(a,right),v=planarDot(b,right);
+  if(side<Math.min(u,v)-1e-8||side>Math.max(u,v)+1e-8)continue;
+  const f=planarDot(a,dir),g=planarDot(b,dir);
+  if(Math.abs(u-v)<1e-8){tip=Math.max(tip,f,g);continue;}
+  tip=Math.max(tip,f+(g-f)*clamp((side-u)/(v-u),0,1));
+ }
+ return tip;
+}
+function knownFullBlock(b){return b.typeId.startsWith("minecraft:")&&b.isSolid&&!partialStep.test(b.typeId);}
+function blockBumperRoom(car,origin,axis,dir,distance,meta={},skin=.004){
+ const points=collisionPolygon(axis,dir,.96),hull=polygonSweepHull(points);
+ meta.points=points;
  let limit=distance;
  const minY=origin.y+.68,maxY=origin.y+1.15,y0=Math.floor(minY),y1=Math.floor(maxY);
- sweptCells(c,dir,right,extent,width,distance+skin,(x,z,lo)=>{
-  if(lo>limit+skin)return;
-  // Include the preceding cell for 24-unit authored collision boxes.
+ polygonCells(hull,origin,dir,distance+skin,(x,z,cell)=>{
+  const cellRoom=polygonCellRoom(hull,origin,dir,limit+skin,cell);
+  // Authored city boxes may extend beyond their block; still read neighboring
+  // candidates but never infer an unknown full voxel from mere selectability.
   for(let y=y0-1;y<=y1;y++)try{
    const b=car.dimension.getBlock({x,y,z});
    if(!b||b.isAir||b.isLiquid||drivePassable(b))continue;
@@ -995,15 +1125,13 @@ function blockBumperRoom(car,origin,dir,right,length,distance,meta={},skin=.018)
    if(shape){
     for(const bounds of shape){
      if(bounds.maxY<=minY||bounds.minY>=maxY)continue;
-     const t=cellSweep(c,dir,right,extent,width,x,z,limit+skin,bounds);
-     if(t!==undefined)limit=Math.min(limit,Math.max(0,t-skin));
+     const t=polygonCellRoom(hull,origin,dir,limit+skin,bounds);
+     if(t!==undefined){if(t-skin<limit)meta.blockHit={id:b.typeId,x,y,z,source:"box",travel:t};limit=Math.min(limit,Math.max(0,t-skin));}
     }
-   }else if(y>=y0){
-    // isSolid is not proof of a full voxel for add-on blocks.
-    // Only known ordinary vanilla full cubes take the early-stop path.
-    if(b.typeId.startsWith("minecraft:")&&b.isSolid&&!partialStep.test(b.typeId)){
+   }else if(y>=y0&&y+1>minY+.003&&y<maxY-.003&&cellRoom!==undefined){
+    if(knownFullBlock(b)){
      if(oneBlockTread(car,origin,b,dir))continue;
-     limit=Math.min(limit,Math.max(0,lo-skin));
+     if(cellRoom-skin<limit)meta.blockHit={id:b.typeId,x,y,z,source:"voxel",travel:cellRoom};limit=Math.min(limit,Math.max(0,cellRoom-skin));
     }else meta.unknown=true;
    }
    if(limit<.004){limit=0;return false;}
@@ -1014,7 +1142,9 @@ function blockBumperRoom(car,origin,dir,right,length,distance,meta={},skin=.018)
 function raisedFootprintClear(car,origin,dir,right,base,distance,leadAxle){
  try{
   const landing={x:origin.x+dir.x*distance,z:origin.z+dir.z*distance};
-  return sweptCells(origin,dir,right,profileFor(car).halfLength,profileFor(car).halfWidth,distance,(x,z)=>{
+  const hull=polygonSweepHull(collisionPolygon(aim(car),dir));
+  return polygonCells(hull,origin,dir,distance,(x,z,bounds)=>{
+   if(polygonCellRoom(hull,origin,dir,distance,bounds,true)===undefined)return;
    const reach=.5*(Math.abs(dir.x)+Math.abs(dir.z));
    const centerAlong=(x+.5-origin.x)*dir.x+(z+.5-origin.z)*dir.z;
    const along=centerAlong-reach;
@@ -1023,8 +1153,8 @@ function raisedFootprintClear(car,origin,dir,right,base,distance,leadAxle){
    // car's motion and not in its actual destination. Only waive that
    // already-overlapping trailing overhang, never a new or cabin obstacle.
    const exiting=centerAlong+reach<-1.40&&
-     cellSweep(origin,dir,right,profileFor(car).halfLength,profileFor(car).halfWidth,x,z,0)!==undefined&&
-     cellSweep(landing,dir,right,profileFor(car).halfLength-.10,profileFor(car).halfWidth,x,z,0)===undefined;
+     polygonCellRoom(hull,origin,dir,0,bounds,true)!==undefined&&
+     polygonCellRoom(hull,landing,dir,0,bounds,true)===undefined;
    if(exiting)return;
    for(const y of [base+1,base+2]){
     const b=car.dimension.getBlock({x,y,z});
@@ -1051,7 +1181,118 @@ function highSpeedStepLimit(car,axis,speed){
  });
  return step?sense*Math.min(distance,1.05):speed;
 }
-function bumperClearance(car,axis,speed,targets=[],sensor=false){
+// City3 road collision consists of eighth-block strips, but its selection
+// box is the highest enclosing rectangle. Resolve the authored physical
+// surface from the permutation (not the ray's enclosing box height).
+function authoredRoadShape(b){
+ if(!b||!/^crm:(?:asphalt(?:_old|_curb(?:_old)?)?|m_[0-9a-f]{12})$/.test(b.typeId))return;
+ try{
+  const layers=b.permutation.getState("crm:layers");let slope=b.permutation.getState("crm:slope");
+  if(!Number.isInteger(layers)||layers<1||layers>8||!Number.isInteger(slope)||slope<0||slope>4)return;
+  if(slope&&b.typeId.includes("_curb")){
+   const cardinal=b.permutation.getState("minecraft:cardinal_direction");
+   const shift={north:0,west:1,south:2,east:3}[cardinal];
+   if(shift===undefined)return;
+   slope=1+(slope-1+shift)%4;
+  }
+  return {layers,slope};
+ }catch{}
+}
+function authoredRoadTop(b,x,z){
+ const q=authoredRoadShape(b);if(!q)return;
+ const {layers,slope}=q;
+ const local=slope===1||slope===3?z-b.location.z:x-b.location.x;
+ const i=Math.max(0,Math.min(7,Math.floor(local*8)));
+ return b.location.y+layers/8+(slope===0?0:(slope<=2?7-i:i)/64);
+}
+// A City3 ray returns the selection box; resolve the exact 8 collision
+// strips instead of stopping at the selected enclosing rectangle.
+function roadRayContact(b,p,dir,maxDistance){
+ const shape=authoredRoadShape(b);if(!shape)return undefined;
+ const {layers,slope}=shape, l=b.location;let best=Infinity;
+ const count=slope?8:1;
+ for(let i=0;i<count;i++){
+  const x0=l.x+(slope===2||slope===4?i/8:0),x1=l.x+(slope===2||slope===4?(i+1)/8:1);
+  const z0=l.z+(slope===1||slope===3?i/8:0),z1=l.z+(slope===1||slope===3?(i+1)/8:1);
+  const top=l.y+layers/8+(slope?(slope<=2?7-i:i)/64:0);
+  if(p.y<l.y+.001||p.y>=top-.002)continue;
+  let enter=0,exit=maxDistance;
+  for(const [v,d,lo,hi] of [[p.x,dir.x,x0,x1],[p.z,dir.z,z0,z1]]){
+   if(Math.abs(d)<1e-8){if(v<lo-.0001||v>hi+.0001){enter=Infinity;break;}continue;}
+   const t0=(lo-v)/d,t1=(hi-v)/d;
+   enter=Math.max(enter,Math.min(t0,t1));exit=Math.min(exit,Math.max(t0,t1));
+  }
+  if(enter<=exit&&exit>=0)best=Math.min(best,enter);
+ }
+ return best;
+}
+function isNativeIncline(b){
+ return /^minecraft:.*(?:stairs|slab)$/.test(b?.typeId??"");
+}
+function inclineSurface(dim,x,z,ref){
+ // Ray only supplies the candidate physical block; the City3 selection
+ // envelope is not an exact top. Also check the block one cell below,
+ // since the eighth layer can physically extend across the cell ceiling.
+ const hit=driveRay(dim,{x,y:ref+1.015,z},{x:0,y:-1,z:0},
+  {maxDistance:3,includeLiquidBlocks:false,includePassableBlocks:false});
+ if(!hit?.block||hit.face!=="Up"||hit.block.isLiquid||drivePassable(hit.block))return;
+ const b=hit.block, fy=hit.faceLocation?.y;
+ let top=authoredRoadTop(b,x,z);
+ const isRoad=Number.isFinite(top);
+ if(!isRoad){if(!Number.isFinite(fy))return;top=b.location.y+(Math.abs(fy)<1e-6?1:fy);}
+ // On a road or its continuation, include the genuine 1+ height from
+ // the immediately lower road block. Never substitute road for a wall's
+ // own ray hit; only another authored road can correct an authored road.
+ if(isRoad){
+  try{
+   const below=dim.getBlock({x:b.location.x,y:b.location.y-1,z:b.location.z});
+   const q=authoredRoadTop(below,x,z);
+   if(Number.isFinite(q))top=Math.max(top,q);
+  }catch{}
+ }
+ return {top,road:isRoad,native:isNativeIncline(b),block:b};
+}
+function followsDriveableIncline(car,origin,dir,axis,side,tip,b,surfaceCache=new Map()){
+ // Only vetted road shapes or native stair/slab shapes are candidates.
+ // A real wall, panel, fence, pole or other custom object cannot take this
+ // exemption. The complete path must be physically supported and bounded.
+ const road=Number.isFinite(authoredRoadTop(b,b.location.x+.5,b.location.z+.5));
+ if(!road&&!isNativeIncline(b))return false;
+ const dim=car.dimension, length=Math.max(.1,tip),n=Math.ceil(length/.20);
+ let previous, seen=false;
+ try{
+  for(let i=0;i<=n;i++){
+   const along=length*i/n;
+   const x=origin.x+dir.x*along+axis.right.x*side,z=origin.z+dir.z*along+axis.right.z*side;
+   const ref=previous===undefined?origin.y:previous.top;
+   const key=x.toFixed(5)+","+z.toFixed(5)+","+ref.toFixed(5);
+   if(!surfaceCache.has(key))surfaceCache.set(key,inclineSurface(dim,x,z,ref));
+   const row=surfaceCache.get(key);
+   if(!row)return false;
+   if(previous===undefined){if(Math.abs(row.top-origin.y)>.62)return false;}
+   else{
+    const delta=row.top-previous.top;
+    // Fractional road strips and contiguous roads allow modest rise;
+    // half-height native steps are only tolerated at a stair/slab seam.
+    // A road layer transition can legitimately rise by 3/8 or 1/2 block.
+    // A full-block cliff is still rejected, including one formed of asphalt.
+    const limit=(row.native||previous.native||row.road||previous.road) ? .52 : .20;
+    if(Math.abs(delta)>limit+1e-5)return false;
+   }
+   if(row.road||row.native)seen=true;
+   previous=row;
+  }
+  // A flat floor beneath a raised wall is not a connected incline.
+  // The contacted block itself must end on this sampled support surface.
+  const x=origin.x+dir.x*length+axis.right.x*side,z=origin.z+dir.z*length+axis.right.z*side;
+  if(Math.floor(x)!==b.location.x||Math.floor(z)!==b.location.z)return false;
+  const top=authoredRoadTop(b,x,z);
+  if(road){if(Math.abs(previous.top-top)>.13)return false;}
+  else if(!previous.native||previous.block.location.x!==b.location.x||previous.block.location.y!==b.location.y||previous.block.location.z!==b.location.z)return false;
+  return seen;
+ }catch{return false;}
+}
+function bumperClearance(car,axis,speed,targets=[],sensor=false,trace){
  if(Math.abs(speed)<.004)return speed;
  const sense=Math.sign(speed), distance=Math.abs(speed);
  // Authored bumper tips (front 2.93, rear 2.91 blocks from the root).
@@ -1060,35 +1301,60 @@ function bumperClearance(car,axis,speed,targets=[],sensor=false){
  const gap=sensor?.002:.004,length=(sense>0?profileFor(car).front:profileFor(car).rear)-stopInset,inset=.96,startLong=length-inset;
  const origin=car.location, dir={x:axis.forward.x*sense,y:0,z:axis.forward.z*sense};
  const carHit=vehicleContact(origin,axis,sense,distance,targets,stopInset);
- let allowed=Math.min(carHit?.room??distance,entityMotionRoom(origin,axis,sense,length,distance,targets.filter(b=>!b.car)));
+ let allowed=carHit?.room??distance;
+ for(const b of targets)if(!b.car&&b.at.y+b.ey>=origin.y+.25&&b.at.y-b.ey<=origin.y+1.42){
+  const hit=sweptBodyContact(origin,axis,dir,allowed,b);
+  if(hit)allowed=Math.min(allowed,Math.max(0,hit.room-.004));
+ }
  if(allowed<.004)return 0;
  const meta={};
- allowed=blockBumperRoom(car,origin,dir,axis.right,length,allowed,meta,gap);
+ allowed=blockBumperRoom(car,origin,axis,dir,allowed,meta,gap);
+ if(trace&&meta.blockHit)trace.blockHit=meta.blockHit;
  if(allowed<.004)return 0;
- const w=profileFor(car).halfWidth,lanes=meta.unknown?Array.from({length:Math.ceil(2*w/.12)+1},(_,i)=>-w+2*w*i/Math.ceil(2*w/.12)).flatMap(x=>[[x,.70],[x,1.15]]):[[-w,.70],[-w*.5,.70],[0,.70],[w*.5,.70],[w,.70],[-w,1.15],[0,1.15],[w,1.15]];
+ const sides=meta.points.map(p=>planarDot(p,axis.right)),min=Math.min(...sides),max=Math.max(...sides);
+ const n=meta.unknown?Math.ceil((max-min)/.10):4;
+ const inclineSurfaceCache=new Map();
+ const lanes=Array.from({length:n+1},(_,i)=>min+(max-min)*i/n).flatMap(x=>[[x,.70],[x,1.15]]);
+ // Include every authored contour corner even if it falls between ray lanes.
+ if(meta.unknown)for(const side of sides)lanes.push([side,.70],[side,1.15]);
  for(const [side,high] of lanes){
-  const start={x:origin.x+dir.x*startLong+axis.right.x*side,y:origin.y+high,
-               z:origin.z+dir.z*startLong+axis.right.z*side};
+  const tip=noseRayTip(meta.points,dir,axis.right,side)-stopInset;
+  if(!Number.isFinite(tip))continue;
+  // Do not raycast through almost one full block of already occupied side body.
+  // A thin fence alongside a bevel can lie behind the actual advancing nose.
+  // The full-voxel and authored collision boxes are handled by the swept polygon.
+  const probeInset=.018,rayBase=tip-probeInset;
+  const start={x:origin.x+dir.x*rayBase+axis.right.x*side,y:origin.y+high,
+               z:origin.z+dir.z*rayBase+axis.right.z*side};
   try{
    let offset=0;
    // An ignorable low tread must not mask a real wall/pane behind it.
    // Advance beyond the tread's exact grid cell and continue the same ray.
-   for(let i=0;i<8&&offset<=inset+allowed+gap;i++){
+   for(let i=0;i<8&&offset<=probeInset+allowed+gap;i++){
     const p={x:start.x+dir.x*offset,y:start.y,z:start.z+dir.z*offset};
-    const hit=driveRay(car.dimension,p,dir,{maxDistance:Math.max(1,Math.ceil(inset+allowed+gap-offset)),includeLiquidBlocks:false,includePassableBlocks:false});
+    const hit=driveRay(car.dimension,p,dir,{maxDistance:Math.max(1,Math.ceil(probeInset+allowed+gap-offset)),includeLiquidBlocks:false,includePassableBlocks:false});
     if(!hit)break;
     const w=hit.block.location,f=hit.faceLocation;
-    if(drivePassable(hit.block)||cityPoleBoxes(hit.block)||oneBlockTread(car,origin,hit.block,dir)){
+    const hx=w.x+(hit.face==="East"&&Math.abs(f.x)<1e-6?1:f.x);
+    const hz=w.z+(hit.face==="South"&&Math.abs(f.z)<1e-6?1:f.z);
+    const nativeTravel=(hx-start.x)*dir.x+(hz-start.z)*dir.z;
+    const roadContact=roadRayContact(hit.block,p,dir,Math.max(0,probeInset+allowed+gap-offset));
+    // Unknown native blocks remain subject to the raw ray. Only known authored
+    // road shapes can replace selectable geometry with exact physical strips.
+    const roadMiss=roadContact===Infinity;
+    const travel=roadContact===undefined?nativeTravel:offset+roadContact;
+    const inclineDistance=rayBase+travel+.025;
+    const incline=!roadMiss&&inclineDistance>=0&&inclineDistance<=tip+allowed+gap+.08&&
+       followsDriveableIncline(car,origin,dir,axis,side,inclineDistance,hit.block,inclineSurfaceCache);
+    if(drivePassable(hit.block)||cityPoleBoxes(hit.block)||knownFullBlock(hit.block)||oneBlockTread(car,origin,hit.block,dir)||roadMiss||incline){
      const exit=(v,d,k)=>Math.abs(d)<1e-7?Infinity:((k+(d>0?1:0))-v)/d;
      const next=Math.min(exit(start.x,dir.x,w.x),exit(start.z,dir.z,w.z))+.002;
      if(!Number.isFinite(next)||next<=offset)break;
      offset=next;continue;
     }
-    // Preserve actual fractions for non-full blocks.
-    const fx=hit.face==="East"&&Math.abs(f.x)<1e-6?1:f.x;
-    const fz=hit.face==="South"&&Math.abs(f.z)<1e-6?1:f.z;
-    const travel=(w.x+fx-start.x)*dir.x+(w.z+fz-start.z)*dir.z;
-    if(Number.isFinite(travel))allowed=Math.max(0,Math.min(allowed,travel-inset-gap));
+    if(trace&&Number.isFinite(travel)&&travel-probeInset-gap<allowed)
+     trace.blockHit={id:hit.block.typeId,x:w.x,y:w.y,z:w.z,source:roadContact===undefined?"ray":"road_strip",travel};
+    if(Number.isFinite(travel))allowed=Math.max(0,Math.min(allowed,travel-probeInset-gap));
     break;
    }
   }catch{}
@@ -1157,34 +1423,6 @@ function tryFullBlockClimb(car,s,axis,speed,targets=[]){
  const blockCache=new Map(),topCache=new Map();
  const scan=(f,side,y)=>{const x=Math.floor(o.x+dir.x*f+axis.right.x*side),z=Math.floor(o.z+dir.z*f+axis.right.z*side),key=x+","+y+","+z;if(!blockCache.has(key))blockCache.set(key,dim.getBlock({x,y,z}));return blockCache.get(key);};
  try{
-  // Ground is a support surface, not a requirement that two exact block cells
-  // under the trailing axle both be solid and empty above on the same tick.
-  // A tyre at an edge or over a fractional block can miss its centre cell.
-  const wheelGround=(f,side)=>{
-   const lower=scan(f,side,base-1),above=scan(f,side,base);
-   if(lower?.isSolid&&!drivePassable(lower)&&clear(above))return true;
-   const p={x:o.x+dir.x*f+axis.right.x*side,y:base+.64,z:o.z+dir.z*f+axis.right.z*side};
-   try{
-    const hit=driveRay(dim,p,{x:0,y:-1,z:0},{maxDistance:2,includeLiquidBlocks:false,includePassableBlocks:false});
-    if(!hit?.block||hit.face!=="Up"||drivePassable(hit.block))return false;
-    const fy=hit.faceLocation?.y;
-    if(!Number.isFinite(fy))return false;
-    const top=hit.block.location.y+(Math.abs(fy)<1e-6?1:fy);
-    return top>=base-.51&&top<=base+.12;
-   }catch{return false;}
-  };
-  // A grounded vehicle at lower road height is also valid. Otherwise require
-  // at least one real rear contact, or verified floor at the centre of the hull.
-  let supported=car.isOnGround===true&&Math.abs(o.y-base)<=.15;
-  if(!supported){
-   for(const f of [axle,axle+.28,axle-.22,0]){
-    for(const side of f===0?[0,-.40,.40]:[-.80,.80,-.58,.58,0]){
-     if(wheelGround(f,side)){supported=true;break;}
-    }
-    if(supported)break;
-   }
-  }
-  if(!supported)return reject("trailing");
   // Use the complete leading bumper span to find a riser, independent
   // of the shorter collision sweep. A diagonal approach need not hit the centre first.
   const bumper=sense>0?profileFor(car).front:profileFor(car).rear;
@@ -1226,6 +1464,35 @@ function tryFullBlockClimb(car,s,axis,speed,targets=[]){
   const near=leading.filter(w=>[w.right,w.right-.10,w.right+.10].some(side=>
    fullTop(leadAxle,side)||findLip(side,Math.max(.54,leadAxle-.38),leadAxle+wheelReach)!==undefined));
   if(!near.length)return reject("approach");
+  // Measure wheel support at actual root height, not the integer step base.
+  // Fractional roads can legitimately support an axle at root y=56.31.
+  // A tread must have a physical Up surface close beneath the root; no air,
+  // liquid, or noncolliding overlay counts. A real raised riser is still
+  // required by near/tireTop and the entire raised footprint is checked.
+  const wheelGround=(f,side)=>{
+   const p={x:o.x+dir.x*f+axis.right.x*side,y:o.y+.14,z:o.z+dir.z*f+axis.right.z*side};
+   try{
+    const hit=driveRay(dim,p,{x:0,y:-1,z:0},{maxDistance:1,includeLiquidBlocks:false,includePassableBlocks:false});
+    if(!hit?.block||hit.face!=="Up"||hit.block.isLiquid||drivePassable(hit.block))return false;
+    const fy=hit.faceLocation?.y;
+    if(!Number.isFinite(fy))return false;
+    const top=hit.block.location.y+(Math.abs(fy)<1e-6?1:fy);
+    // Enforce the real bounded interval even if the native ray rounds up.
+    return top>=o.y-.51&&top<=o.y+.12;
+   }catch{return false;}
+  };
+  let supported=false;
+  for(const w of lagging){
+   for(const f of [w.forward*sense,w.forward*sense+.22,w.forward*sense-.22]){
+    for(const side of [w.right,w.right-.10,w.right+.10]){
+     if(wheelGround(f,side)){supported=true;break;}
+    }
+    if(supported)break;
+   }
+   if(supported)break;
+  }
+  if(!supported)for(const side of [0,-.40,.40])if(wheelGround(0,side)){supported=true;break;}
+  if(!supported)return reject("trailing");
   let forward;
   // Preserve proven straight two-wheel climbs. For one-wheel climbs, the
   // smallest verified nudge is enough; no centre or opposite tyre condition.
@@ -1427,7 +1694,9 @@ function sweptImpactRoom(car,dir,distance,sourceId,orientation,ignoreConfirmedPa
  if(room<.004)return 0;
  // Conservative for partial solid blocks too: never slide a car into
  // a fence, wall, difficult slope or another parked car.
- const bx=vehicleExtent(a,xAxis), bz=vehicleExtent(a,zAxis);
+ const hull=polygonSweepHull(collisionPolygon(a,dir));
+ const bx=Math.max(-hull.minX,hull.maxX), bz=Math.max(-hull.minZ,hull.maxZ);
+ const blockTest=bounds=>{const hit=polygonCellRoom(hull,p,dir,room+.002,bounds);if(hit!==undefined)room=Math.min(room,Math.max(0,hit-.002));};
  try{
   for(let x=Math.floor(p.x-bx+Math.min(0,dir.x*distance));x<=Math.floor(p.x+bx+Math.max(0,dir.x*distance));x++)
    for(let z=Math.floor(p.z-bz+Math.min(0,dir.z*distance));z<=Math.floor(p.z+bz+Math.max(0,dir.z*distance));z++)
@@ -1437,9 +1706,8 @@ function sweptImpactRoom(car,dir,distance,sourceId,orientation,ignoreConfirmedPa
      const shapes=cityPoleBoxes(b);
      if(shapes){for(const shape of shapes){
       if(shape.maxY<=p.y+(pose?Math.max(.06,pose.min+.025):.65)||shape.minY>=p.y+(pose?.max??1.4))continue;
-      const center={x:(shape.minX+shape.maxX)*.5,z:(shape.minZ+shape.maxZ)*.5};
-      test(center,[forward,right,xAxis,zAxis],n=>Math.abs(n.x)*(shape.maxX-shape.minX)*.5+Math.abs(n.z)*(shape.maxZ-shape.minZ)*.5);
-     }}else if(b.isSolid||partialStep.test(b.typeId))test({x:x+.5,z:z+.5},[forward,right,xAxis,zAxis],n=>.5*(Math.abs(n.x)+Math.abs(n.z)));
+      blockTest(shape);
+     }}else if(b.isSolid||partialStep.test(b.typeId))blockTest({minX:x,maxX:x+1,minZ:z,maxZ:z+1});
      if(room<.004)return 0;
     }
  }catch{return 0;}
@@ -1455,6 +1723,14 @@ function vehicleImpactVelocities(v1,v2,normal){
 function vehicleSkid(v,sourceId,response){
  const mag=Math.hypot(v.x,v.z);
  return mag<.009?undefined:{sourceId,dir:unitXZ(v.x,v.z),mag:Math.min(MAX_DRIVE_COMMAND,mag),decay:Math.max(.84,response.decay),duration:response.duration+6,paired:true};
+}
+// Contact confirmation stays in the real SAT hull skin, measured in game
+// blocks. The extra .002 only avoids native drag converging on a tiny residual.
+const VEHICLE_CONTACT_EPS=.006;
+function retainVehiclePrediction(pending,nextContact,now){
+ return !!pending?.sourceId&&now-pending.tick<=5&&!!nextContact&&
+  nextContact.b.car.id===pending.sourceId&&
+  nextContact.room<=(pending.lastRoom??pending.room)+.006;
 }
 function queueVehicleHit(e,s,actual,requested,allowed,contact){
  if(!contact||Math.abs(requested)<.004||
@@ -1479,7 +1755,7 @@ function queueVehicleHit(e,s,actual,requested,allowed,contact){
  const normal=unitXZ(n.x,n.z)??dir;
  const record={speed:toward,sourceId:hit.car.id,normal,sourceVelocity:{x:dir.x*approach,z:dir.z*approach},targetVelocity:{x:otherV.x,z:otherV.z},
    offset:planarDot({x:e.location.x-hit.car.location.x,z:e.location.z-hit.car.location.z},aim(hit.car).right)};
- if(contact.room<=.004)record.committed=commitVehicleHit(e,s,sense,record);
+ if(contact.room<=VEHICLE_CONTACT_EPS)record.committed=commitVehicleHit(e,s,sense,record);
  return record;
 }
 function crashHeadroom(e,dir={x:0,z:0},distance=.28,height=3.20){
@@ -1547,6 +1823,33 @@ function stepCollisionYaw(e,s,hit,allowed){
  if(room<Math.max(.02,allowed-.02))return allowed;
  try{e.setRotation({x:0,y:yaw});return Math.min(allowed,room);}catch{return allowed;}
 }
+// A paired collision has two model-specific local axes but shared game logic.
+function frontalPairContact(a,b,normal){
+ const delta={x:b.at.x-a.at.x,z:b.at.z-a.at.z};
+ const reverse={x:-delta.x,z:-delta.z};
+ // Face-to-face nose contacts remain bounce/impact only, including the
+ // bevelled front corners (whose SAT normal can have a lateral component).
+ return planarDot(a.axis.forward,b.axis.forward)<-.78 &&
+  planarDot(delta,a.axis.forward)>a.axis.profile.front*.53 &&
+  planarDot(reverse,b.axis.forward)>b.axis.profile.front*.53 &&
+  Math.abs(planarDot(delta,a.axis.right))<a.axis.profile.halfWidth+b.axis.profile.halfWidth &&
+  Math.abs(planarDot(reverse,b.axis.right))<a.axis.profile.halfWidth+b.axis.profile.halfWidth;
+}
+function pairedRollStrength(hit,lateral,overturned=false){
+ if(hit.frontalPair)return undefined;
+ const side=clamp(Math.abs(lateral),0,1);
+ const ordinary=rolloverImpactStrength(hit.speed,side,overturned);
+ if(ordinary!==undefined||overturned||side<.45)return ordinary;
+ // Arcade roll assistant: a confirmed sideways contact may convert some
+ // EXISTING chassis slide energy into the authored roll animation. No new
+ // momentum, no new damage, no acceleration, and no activation on slow touch.
+ const closingKph=Math.abs(hit.speed)*KPH_PER_BLOCK_TICK;
+ const slideKph=(hit.pairPlanarSpeed??0)*KPH_PER_BLOCK_TICK;
+ if(closingKph<18||slideKph<70||Math.abs(hit.yawRate??0)<.6)return undefined;
+ const score=closingKph*.67+clamp((slideKph-60)*.35,0,32)*side*clamp(Math.abs(hit.yawRate)/2,0,1);
+ const minimum=50+38*Math.pow(1-side,1.15);
+ return score<minimum?undefined:clamp((score-minimum)/Math.max(10,100-minimum),0,1);
+}
 function commitVehicleHit(e,s,sense,record){
  const rec=cars.get(record.sourceId);
  if(!rec?.e.isValid||(s.impactUntil??0)>system.currentTick||(rec.s.impactUntil??0)>system.currentTick)return false;
@@ -1558,7 +1861,11 @@ function commitVehicleHit(e,s,sense,record){
  const sourceVelocity=record.sourceVelocity??{x:record.normal.x*v+targetVelocity.x,z:record.normal.z*v+targetVelocity.z};
  const result=vehicleImpactVelocities(sourceVelocity,targetVelocity,record.normal);
  const sourceMotion=vehicleSkid(result.source,target.id,response),targetMotion=vehicleSkid(result.target,e.id,response);
- const yaw=impactYawRates({at:e.location,axis:aim(e)},{at:target.location,axis:aim(target)},record.normal,v);
+ const sourceAxis={at:e.location,axis:aim(e)},targetAxis={at:target.location,axis:aim(target)};
+ const yaw=impactYawRates(sourceAxis,targetAxis,record.normal,v);
+ const frontalPair=frontalPairContact(sourceAxis,targetAxis,record.normal);
+ const sourcePlanarSpeed=Math.hypot(sourceVelocity.x,sourceVelocity.z);
+ const targetPlanarSpeed=Math.hypot(targetVelocity.x,targetVelocity.z);
  s.collisionYawRate=sourceMotion?yaw.source:0;s.collisionYawTick=undefined;
  s.collisionRebound=undefined;s.pendingSourceImpact=undefined;s.freeImpactApproach=undefined;s.impactApproach=undefined;
  s.collisionSkid=sourceMotion?{...sourceMotion,until:system.currentTick+sourceMotion.duration}:undefined;
@@ -1567,10 +1874,10 @@ function commitVehicleHit(e,s,sense,record){
  setParkedCollision(e,s,false);
  const sourceDir={x:-record.normal.x,z:-record.normal.z};
   const oldSource=pendingVehicleHits.get(e.id);
-  if(!oldSource||v>oldSource.speed)pendingVehicleHits.set(e.id,{sourceId:target.id,dir:sourceDir,mag:sourceMotion?.mag??0,speed:v,offset:planarDot({x:target.location.x-e.location.x,z:target.location.z-e.location.z},aim(e).right),motion:sourceMotion,yawRate:yaw.source,role:"source",pairedContact:true,decay:response.decay,duration:response.duration});
- if(!sourceMotion){useMotionOwner(s,"skid");s.speedCommand=0;applyHorizontalVelocity(e,0,0);}
+  if(!oldSource||v>oldSource.speed)pendingVehicleHits.set(e.id,{sourceId:target.id,dir:sourceDir,mag:sourceMotion?.mag??0,speed:v,offset:planarDot({x:target.location.x-e.location.x,z:target.location.z-e.location.z},aim(e).right),motion:sourceMotion,yawRate:yaw.source,role:"source",frontalPair,pairPlanarSpeed:sourcePlanarSpeed,pairedContact:true,decay:response.decay,duration:response.duration});
+ // applyVehicleHits owns the single initial paired impulse, including zero-output.
  const old=pendingVehicleHits.get(target.id);
- if(!old||v>old.speed)pendingVehicleHits.set(target.id,{sourceId:e.id,dir:record.normal,mag:targetMotion?.mag??0,speed:v,offset:record.offset,motion:targetMotion,yawRate:yaw.target,role:"target",pairedContact:true,decay:response.decay,duration:response.duration});
+ if(!old||v>old.speed)pendingVehicleHits.set(target.id,{sourceId:e.id,dir:record.normal,mag:targetMotion?.mag??0,speed:v,offset:record.offset??planarDot({x:e.location.x-target.location.x,z:e.location.z-target.location.z},targetAxis.axis.right),motion:targetMotion,yawRate:yaw.target,role:"target",frontalPair,pairPlanarSpeed:Math.max(targetPlanarSpeed,sourcePlanarSpeed),pairedContact:true,decay:response.decay,duration:response.duration});
  // Lock both ends of this same contact, so the other car cannot replay it
  // in its own update tick. Only one confirmed impact issues an impulse.
  s.impactUntil=system.currentTick+15;rec.s.impactUntil=system.currentTick+15;
@@ -1600,6 +1907,10 @@ function impactMotion(e,s){
  if(!hit){s.collisionYawRate=0;return false;}
  const mag=hit.mag;
  if(mag<.009||system.currentTick>hit.until){s.collisionSkid=undefined;s.collisionYawRate=0;return false;}
+ // A source may commit during drive, while paired results are processed after
+ // all vehicles. Never decay/apply the same skid more than once per tick.
+ if(s.impactMotionTick===system.currentTick)return true;
+ s.impactMotionTick=system.currentTick;
  useMotionOwner(s,"skid");
  s.collisionRebound=undefined;s.pendingSourceImpact=undefined;
  const allowed=stepCollisionYaw(e,s,hit,sweptImpactRoom(e,hit.dir,mag,hit.sourceId));
@@ -1612,7 +1923,7 @@ function impactMotion(e,s){
   const partner=cars.get(hit.sourceId),p=e.location,q=partner?.e.location;
   const movingPartner=partner&&(partner.s.collisionSkid||partner.s.rollover||pendingVehicleHits.has(hit.sourceId));
   const waitingForPartner=!speed&&hit.paired&&movingPartner&&q&&
-   planarDot({x:q.x-p.x,z:q.z-p.z},hit.dir)>0&&(hit.waitTicks??0)<2;
+   planarDot({x:q.x-p.x,z:q.z-p.z},hit.dir)>0&&(hit.waitTicks??0)<5;
   if(waitingForPartner)hit.waitTicks=(hit.waitTicks??0)+1;
   else {hit.mag*=hit.decay;hit.waitTicks=0;}
  }
@@ -1696,7 +2007,7 @@ function rolloverImpactStrength(speed,lateral,overturned=false){
 }
 function startSideRollover(e,s,hit){
  const lateral=planarDot(hit.dir,aim(e).right);
- const strength=rolloverImpactStrength(hit.speed,lateral,!!s.overturned);
+ const strength=hit.pairedContact?pairedRollStrength(hit,lateral,!!s.overturned):rolloverImpactStrength(hit.speed,lateral,!!s.overturned);
  if(s.rollover||strength===undefined||!rolloverClearance(e,hit))return false;
  const sign=Math.abs(lateral)>.08?Math.sign(lateral):Math.sign(hit.offset??0)||((Math.random()<.5)?-1:1);
  const plan=s.overturned?secondaryRollPlan(s.overturned,sign,strength):rolloverPlan(strength);
@@ -2091,19 +2402,24 @@ function moveByInput(e,active,throttle,steer,coast=false,s={},brake=0){
  const pending=s.pendingSourceImpact;
  if(pending){
   s.pendingSourceImpact=undefined;
-  if(system.currentTick===pending.tick+1){
+  if(system.currentTick===pending.tick+1||(pending.sourceId&&system.currentTick-pending.tick<=5)){
    const o=e.location;
    const travelled=(o.x-pending.x)*pending.dir.x+(o.z-pending.z)*pending.dir.z;
    const axis=aim(e);
    // A predicted swept collision is resolved only after the source reaches
    // the contact band; otherwise it would visually bounce before hitting.
    const targets=nearbyBumperTargets(e);
-   const targetContact=pending.sourceId?vehicleContact(o,axis,pending.sign,.018,targets):undefined;
-   const reached=pending.sourceId?!!targetContact&&targetContact.room<=.004:Math.abs(bumperClearance(e,axis,pending.sign*.035,targets,true))<.012;
+   // Use the original swept distance only to observe the SAME predicted
+   // target. No impact is issued before the actual hull reaches the tiny band.
+   const targetContact=pending.sourceId?vehicleContact(o,axis,pending.sign,Math.max(.018,(pending.lastRoom??pending.room)+.025),targets):undefined;
+   const reached=pending.sourceId?!!targetContact&&targetContact.b.car.id===pending.sourceId&&targetContact.room<=VEHICLE_CONTACT_EPS:Math.abs(bumperClearance(e,axis,pending.sign*.035,targets,true))<.012;
+   if(!reached&&retainVehiclePrediction(pending,targetContact,system.currentTick)){
+    pending.lastRoom=targetContact.room;s.pendingSourceImpact=pending;
+   }
    const validTarget=!pending.sourceId||(reached&&targetContact?.b.car?.id===pending.sourceId&&
-      commitVehicleHit(e,s,pending.sign,{sourceId:pending.sourceId,speed:pending.speed,normal:pending.normal??targetContact.normal,sourceVelocity:pending.sourceVelocity,targetVelocity:pending.targetVelocity}));
+      commitVehicleHit(e,s,pending.sign,{sourceId:pending.sourceId,speed:pending.speed,normal:pending.normal??targetContact.normal,sourceVelocity:pending.sourceVelocity,targetVelocity:pending.targetVelocity,offset:pending.offset}));
    if(reached&&validTarget){
-    if(pending.sourceId){impactMotion(e,s);return;}
+    if(pending.sourceId)return; // paired queue owns both initial impulses
     if(!pending.sourceId)pumpImpactExplosion(e,s,axis,pending.sign,pending.speed);
     if(!pending.sourceId)breakBrittleContact(e,s,system.currentTick,axis,pending.sign,canCrush,
       (b,dir)=>drivePassable(b)||oneBlockTread(e,e.location,b,dir));
@@ -2169,7 +2485,7 @@ function moveByInput(e,active,throttle,steer,coast=false,s={},brake=0){
  }
  const requested=speed;
  const contact=Math.abs(requested)>=.004?vehicleContact(e.location,axis,Math.sign(requested),Math.abs(requested),targets):undefined;
- speed=bumperClearance(e,axis,speed,targets);
+ speed=bumperClearance(e,axis,speed,targets,false,s.stepTrace);
  let collisionRoom=speed;
  if(s.stepTrace?.reason==="headroom"&&Number.isFinite(s.stepTrace.nudge)){
   const lead=Math.max(...profileFor(e).wheels.filter(w=>w.forward*Math.sign(requested)>0).map(w=>Math.abs(w.forward)));
@@ -2178,12 +2494,16 @@ function moveByInput(e,active,throttle,steer,coast=false,s={},brake=0){
  }
  const incoming=preGuardSpeed*Math.sign(requested)>actual*Math.sign(requested)?preGuardSpeed:actual;
  const carHit=queueVehicleHit(e,s,incoming,requested,speed,contact);
- if(carHit?.committed){impactMotion(e,s);return;}
+ if(carHit?.committed)return; // paired queue owns both initial impulses
  const carClosing=carHit?.speed??0;
- const immediateClosing=carClosing&&contact.room<=.004?carClosing:0;
+ const immediateClosing=carClosing&&contact.room<=VEHICLE_CONTACT_EPS?carClosing:0;
  if(carHit&&carClosing>=.045&&!immediateClosing){
   const o=e.location;
-  s.pendingSourceImpact={tick:system.currentTick,x:o.x,z:o.z,dir:contact.dir,sign:Math.sign(requested),room:contact.room,speed:carClosing,sourceId:contact.b.car.id,normal:carHit.normal,sourceVelocity:carHit.sourceVelocity,targetVelocity:carHit.targetVelocity};
+  // Retain measured pre-contact approach, rather than overwrite it with the
+  // smaller command resulting from each successive bumper-limited step.
+  const saved=s.pendingSourceImpact;
+  if(!saved||saved.sourceId!==contact.b.car.id||carClosing>saved.speed)
+   s.pendingSourceImpact={tick:system.currentTick,x:o.x,z:o.z,dir:contact.dir,sign:Math.sign(requested),room:contact.room,speed:carClosing,sourceId:contact.b.car.id,normal:carHit.normal,sourceVelocity:carHit.sourceVelocity,targetVelocity:carHit.targetVelocity,offset:carHit.offset};
  }
  if(Math.abs(incoming)>.035)s.impactApproach={tick:system.currentTick,speed:incoming};
  if(!contact&&Math.abs(speed)>=Math.abs(requested)-.04&&Math.abs(incoming)>.06)
@@ -2201,7 +2521,7 @@ function moveByInput(e,active,throttle,steer,coast=false,s={},brake=0){
   const previous=e.getRotation().y;
   const yaw=angle(previous-steer*steeringRate(speed)*(speed<0?-1:1)-drift.yawBoost);
   const t=yaw*Math.PI/180, axis={forward:{x:-Math.sin(t),z:Math.cos(t)},right:{x:-Math.cos(t),z:-Math.sin(t)},profile:profileFor(e)};
-  const room=bumperClearance(e,axis,speed,targets);
+  const room=turningBodyClear(e,aim(e),axis,Math.sign(speed))?bumperClearance(e,axis,speed,targets):0;
   if(Math.abs(room)>.015){e.setRotation({x:0,y:yaw});s.actualTurn=angle(yaw-previous)*Math.sign(room);s.turnSteeredYaw=s.actualTurn;if(Math.abs(room)<Math.abs(speed)){collisionRoom=room;s.brakeSlipAngle=0;}speed=room;}else s.brakeSlipAngle=0;
  }
  // The sensor reaches the authored bumper; the physical stop is .04 blocks
@@ -2212,7 +2532,14 @@ function moveByInput(e,active,throttle,steer,coast=false,s={},brake=0){
  const touching=sign=>!!sign&&Math.abs(bumperClearance(e,finalAxis,sign*.018,targets,true))<.009;
  const hitTouch=touching(hitSense);
  const struckContact=hitSense?vehicleContact(e.location,finalAxis,hitSense,.018,targets):undefined;
- const struckNow=struckContact&&struckContact.room<=.004?struckContact.b.car:undefined;
+ const struckNow=struckContact&&struckContact.room<=VEHICLE_CONTACT_EPS?struckContact.b.car:undefined;
+ // Steering may bring a different corner into the confirmed SAT band
+ // AFTER the first sweep. Previously this path saw struckNow but assigned
+ // impactSpeed=0 because immediateClosing was computed before steering.
+ if(struckNow&&(!carHit||!carHit.committed)&&!pendingVehicleHits.has(e.id)){
+  const post=queueVehicleHit(e,s,incoming,requested,speed,struckContact);
+  if(post?.committed)return; // paired queue owns both initial impulses
+ }
  const isVehicleImpact=!!struckNow||immediateClosing>.035;
  const impactSpeed=isVehicleImpact?immediateClosing:Math.max(0,actual*hitSense,preGuardSpeed*hitSense,recentApproach*hitSense,(s.impactTravel??0)*hitSense);
  const bumperLimited=hitSense&&Math.abs(requested)-Math.abs(collisionRoom)>.016&&s.stepTrace?.reason!=="ok";
@@ -2296,12 +2623,12 @@ function serviceBrakeDive(vehicle,pressure,longitudinal){
  if(pressure<=.08||Math.abs(longitudinal)<=.022)return 0;
  const wheels=profileFor(vehicle).wheels,forward=longitudinal>0;
  const compress=wheelCompression(vehicle,wheels[forward?0:2]);
- const unloaded=vehicle.typeId==="xiyi_jetta:gli_2025"?.080:.070;
+ const unloaded=vehicle.typeId==="xiyi_jetta:gli_2025"?.030:.025;
  const wheelbase=Math.abs(wheels[0].forward-wheels[2].forward);
  // For flat ground the difference in loaded/unloaded hub heights is
  // wheelbase*sin(pitch). loadedHeave may raise the chassis only enough
  // to keep the compressed wheel within its arch. Budget 2mm for quantization.
- const pitchLimit=Math.asin(clamp((compress+unloaded-.002)/wheelbase,0,.15))*180/Math.PI;
+ const pitchLimit=Math.asin(clamp((compress*.60+unloaded-.002)/wheelbase,0,.15))*180/Math.PI;
  const load=Math.pow(clamp((pressure-.08)/.92,0,1),1.5);
  return Math.sign(longitudinal)*pitchLimit*load*clamp(Math.abs(longitudinal)/.13,0,1);
 }
@@ -2353,12 +2680,31 @@ function suspensionTravel(sample,hub,grounded,droop){
  if(!grounded)return Math.max(hub-droop,-.035);
  return sample===undefined?hub-droop:Math.max(sample,hub-droop);
 }
-function landingRebound(s,t){
+// Visual damping only. Keep ride height, compression/rebound stops, crash
+// hold/impulse, and rollover path unchanged. GLI responds more firmly.
+function chassisDamping(e){
+ return e.typeId==="xiyi_jetta:gli_2025"?
+  {body:.61,corner:.58,brakeAttack:.43,brakeRelease:.48,impactRelease:.37,landingDecay:.59,landingTicks:11,stepTicks:11}:
+  {body:.67,corner:.66,brakeAttack:.37,brakeRelease:.41,impactRelease:.32,landingDecay:.68,landingTicks:14,stepTicks:13};
+}
+function chassisDiveStep(e,dive,goal,impact){
+ const d=chassisDamping(e);
+ // Preserve initial heavy-impact attack; only shorten its recovery.
+ const gain=Math.abs(goal)>Math.abs(dive)?(impact?.47:d.brakeAttack):(Math.abs(dive)>2||impact?d.impactRelease:d.brakeRelease);
+ const value=dive+(goal-dive)*gain;
+ return Math.abs(value)<.012?0:value;
+}
+function landingRebound(e,s,t){
  const b=s.landingBounce;
  if(!b)return {pitch:0,heave:0};
  const age=t-b.tick;
- if(age>=22){s.landingBounce=undefined;return {pitch:0,heave:0};}
- const wave=Math.sin(age*2*Math.PI/7)*Math.pow(.86,age);
+ const d=chassisDamping(e),end=d.landingTicks;
+ if(age>=end){s.landingBounce=undefined;return {pitch:0,heave:0};}
+ // Identical first compression peak to the old response. Dampen the
+ // secondary oscillations and blend the small residual to zero smoothly.
+ const damping=Math.pow(.86,Math.min(age,2))*Math.pow(d.landingDecay,Math.max(0,age-2));
+ const u=Math.min(1,Math.max(0,(end-age)/3)),fade=u*u*(3-2*u);
+ const wave=Math.sin(age*2*Math.PI/7)*damping*fade;
  return {pitch:b.pitch*wave,heave:-b.heave*wave};
 }
 function startLandingBounce(s,t,strength){
@@ -2407,8 +2753,10 @@ function suspension(e,s,moving,parkQuiet=false){
   return;
  }
  if(!parkQuiet&&s.suspensionQuiet)s.suspensionAt=t;
+ if(s.suspensionSettling&&s.suspensionAt>t+2)s.suspensionAt=t+2;
  if(t<(s.suspensionAt??0))return;
- const cadence=s.landingBounce||s.impactPose||t<(s.crashLanding?.until??0)||Math.abs(s.contactDive??0)>.05||s.landingFall?1:moving?2:parkQuiet?20:6;
+ const damping=chassisDamping(e);
+ const cadence=s.landingBounce||s.impactPose||t<(s.crashLanding?.until??0)||Math.abs(s.contactDive??0)>.05||s.landingFall?1:(moving||s.suspensionSettling||Math.abs(s.diveNow??0)>.012||s.stepArticulation)?2:parkQuiet?20:6;
  s.suspensionQuiet=parkQuiet;
  s.suspensionAt=t+cadence;
  const a=aim(e),at=e.location,h=[];
@@ -2473,19 +2821,22 @@ function suspension(e,s,moving,parkQuiet=false){
  const step=s.stepArticulation;
  if(step){
   const age=t-step.tick;
-  if(age>=16)s.stepArticulation=undefined;
+  if(age>=damping.stepTicks)s.stepArticulation=undefined;
   else{
-   const pulse=12*Math.min(1,(age+2)/4)*Math.max(0,1-Math.max(0,age-4)/12);
+   const pulse=12*Math.min(1,(age+2)/4)*Math.max(0,1-Math.max(0,age-4)/(damping.stepTicks-4));
    const physical=blended.body_pitch;
    if(physical*step.sign>=0)blended.body_pitch=step.sign*Math.max(Math.abs(physical),pulse);
    else if(age<5)blended.body_pitch=step.sign*pulse;
   }
  }
  const turn=s.cornerRoll??0;
- const goal=grounded&&contact.length>=2?clamp(-(s.actualTurn??0)*8*Math.min(Math.abs(s.speedCommand??0),1.9),-4.5,4.5):0;
- s.cornerRoll=turn+(goal-turn)*(1-Math.pow(.76,cadence));
+ const isGli=e.typeId==="xiyi_jetta:gli_2025";
+ // Stiffer anti-roll response only: do not change support-plane, braking, crash or rollover.
+ const turnGain=isGli?3.6:4.7,turnLimit=isGli?2.0:2.7,turnMemory=isGli?.43:.51;
+ const goal=grounded&&contact.length>=2?clamp(-(s.actualTurn??0)*turnGain*Math.min(Math.abs(s.speedCommand??0),1.9),-turnLimit,turnLimit):0;
+ s.cornerRoll=turn+(goal-turn)*(1-Math.pow(turnMemory,Math.min(cadence,2)));
  blended.body_roll=clamp(blended.body_roll+s.cornerRoll,-MAX_CHASSIS_ROLL,MAX_CHASSIS_ROLL);
- const gain=1-Math.pow(.75,cadence),cache=(s.suspension??={});
+ const gain=1-Math.pow(damping.body,Math.min(cadence,2)),cache=(s.suspension??={});
  const rebase=moving&&Math.abs(rootDelta)>.14&&Math.abs(rootDelta)<1.21;
  // Solve body first. A wheel's droop must be measured relative to the
  // actual (smoothed) body position to avoid extra extension on a step.
@@ -2494,10 +2845,11 @@ function suspension(e,s,moving,parkQuiet=false){
   if(k==="body_heave"&&rebase)last=clamp(last-rootDelta,HEAVE_MIN,HEAVE_MAX);
   cache[k]=Math.abs(blended[k]-last)<.004?blended[k]:last+(blended[k]-last)*gain;
  }
+ s.suspensionSettling=Math.abs(goal-s.cornerRoll)>.004||["body_pitch","body_roll","body_heave"].some(k=>Math.abs(blended[k]-cache[k])>.004);
  // Keep the terrain support cache separate from temporary braking/landing
  // compression. The final pose below already solves loaded heave once.
  const roll=cache.body_roll;
- const bounce=landingRebound(s,t);
+ const bounce=landingRebound(e,s,t);
  const bodyPitch=clamp(cache.body_pitch+bounce.pitch,-15,15),pitch=bodyPitch-(s.brake_dive??0);
  let bodyHeave=clamp(cache.body_heave+bounce.heave,HEAVE_MIN,HEAVE_MAX);
  if(grounded)bodyHeave=loadedHeave(h,pitch,roll,bodyHeave,profileFor(e).wheels,e);
@@ -2619,6 +2971,38 @@ function effectiveHeadlight(s,mode,now=system.currentTick){
  }
  return mode===0?0:mode===3||!loadReliefPowered(s)?3:mode;
 }
+const GLI_SHUTDOWN_LIGHT_MS=10000, GLI_SHUTDOWN_LIGHT_KEY=NS+"gli_shutdown_lamps_until_ms";
+function gliShutdownDeadline(car,s){
+ if(s.shutdownLampUntil===undefined){
+  let value=0;try{value=Number(car.getDynamicProperty(GLI_SHUTDOWN_LIGHT_KEY))||0;}catch{}
+  s.shutdownLampUntil=value;
+ }
+ return s.shutdownLampUntil;
+}
+function setGliShutdownDeadline(car,s,until){
+ if(car.typeId!=="xiyi_jetta:gli_2025")return;
+ if(s.shutdownLampUntil===until)return;
+ s.shutdownLampUntil=until;
+ try{car.setDynamicProperty(GLI_SHUTDOWN_LIGHT_KEY,until||undefined);}catch{}
+}
+function beginGliShutdownLamps(car,s,wreck=false,now=Date.now()){
+ if(car.typeId!=="xiyi_jetta:gli_2025")return;
+ const mode=lightSwitch(car,s);
+ setGliShutdownDeadline(car,s,!wreck&&mode!==0?now+GLI_SHUTDOWN_LIGHT_MS:0);
+}
+function vehicleHeadlight(car,s,mode,tick=system.currentTick,now=Date.now()){
+ if(isWreck(s))return 0;
+ if(car.typeId!=="xiyi_jetta:gli_2025")return effectiveHeadlight(s,mode,tick);
+ if(ignitionPowered(s)){
+  if(gliShutdownDeadline(car,s))setGliShutdownDeadline(car,s,0);
+  return effectiveHeadlight(s,mode,tick);
+ }
+ if(beamFlash(s,tick))return mode===0||now>=gliShutdownDeadline(car,s)?6:2;
+ const until=gliShutdownDeadline(car,s);
+ if(mode!==0&&now<until)return 3;
+ if(until)setGliShutdownDeadline(car,s,0);
+ return 0;
+}
 function wiperSweepState(s,now){
  const requested=!isWreck(s)&&s.phase==="running"&&wiperSwitch(s);
  if(s.wiperSweepStart===undefined){if(!requested)return {moving:false,back:false};s.wiperSweepStart=now;}
@@ -2646,10 +3030,12 @@ function wiperAudioTick(car,s){
 }
 function vehicleVisualBits(s,now,car){
  const unlock=s.unlockFlashPending===true||
-  (s.unlockFlashStart!==undefined&&now-s.unlockFlashStart>=0&&now-s.unlockFlashStart<HAZARD_PERIOD*2);
+  (s.unlockFlashStart!==undefined&&now-s.unlockFlashStart>=0&&now-s.unlockFlashStart<HAZARD_PERIOD*(s.unlockFlashPulses??2));
  // Both Santana and GLI use the same outbound/return bits (2 and 4).
  const phase=wiperSweepState(s,now);
- return (unlock?1:0)+(phase.moving?2:0)+(phase.back?4:0);
+ // GLI daytime running strip follows engine run state, independent of the headlight switch.
+ const drl=car.typeId==="xiyi_jetta:gli_2025"&&s.phase==="running"&&!isWreck(s)&&!s.overturned;
+ return (unlock?1:0)+(phase.moving?2:0)+(phase.back?4:0)+(drl?8:0);
 }
 function syncVehicleVisualFlags(car,s){
  // mark_variant is the existing, client-visible unlock indication. Reuse
@@ -2665,7 +3051,7 @@ function syncVehicleVisualFlags(car,s){
 }
 function syncElectrical(car,s){
  syncVehicleVisualFlags(car,s);
- const mode=isWreck(s)?0:effectiveHeadlight(s,lightSwitch(car,s));
+ const mode=vehicleHeadlight(car,s,lightSwitch(car,s));
  set(car,s,"headlights",mode);
  const turn=!isWreck(s)&&ignitionPowered(s)?turnSwitch(car,s):0;
  if(s.electricalTurn!==turn||turnSide(car)!==turn){
@@ -2739,6 +3125,7 @@ function drive(e,s){
   const resume=stored==="on"&&!!inserted&&inserted.key===e.getDynamicProperty(VEHICLE_KEY)&&!isWreck(s)&&!s.overturned&&(s.fuel??0)>0;
   s.phase=resume?"running":"off";
   s.startedAt=resume?now-IGNITION_SOUND_TICKS:now;
+  s.resumedEngineAudio=resume; // Persisted running state must recreate audio, not replay ignition.
   e.triggerEvent(NS+(resume?"unlock_drive":"lock_drive"));
   // Old worlds may already contain a wreck with an escrow but "off".
   // Resume its pending return without reviving the engine.
@@ -2823,7 +3210,7 @@ function drive(e,s){
 
  // Replicate physical brightness, rather than making the render pass appear
  // or disappear as soon as a Boolean is delivered to the client.
- const roadLamps=!isWreck(s)&&lightSwitch(e,s)!==0;
+ const roadLamps=!isWreck(s)&&(e.typeId==="xiyi_jetta:gli_2025"?([1,2,3,4,5].includes(vehicleHeadlight(e,s,lightSwitch(e,s)))):lightSwitch(e,s)!==0);
  const dimRed=7/15; // Texture indices 0-15 correspond to frames 1-16.
  const gliLed=e.typeId==="xiyi_jetta:gli_2025";
  for(const [k,goal] of [["brake_filament",braking?1:(roadLamps?dimRed:0)],
@@ -2854,8 +3241,8 @@ function drive(e,s){
  if(s.overturned&&s.phase!=="off")stopForCondition(e,s,rider,"overturned_hint");
  if(s.overturned||s.nativeRollBox)setParkedCollision(e,s,false);
  const impactPose=crashPoseGoal(s),bodyDiveGoal=s.rollover||s.overturned?0:impactPose||s.contactDive||diveGoal,dive=s.diveNow??0;
- s.diveNow=dive+(bodyDiveGoal-dive)*(Math.abs(bodyDiveGoal)>Math.abs(dive)?.47:.24);
- if(Math.abs(s.diveNow)<.012)s.diveNow=0;
+ const impactDive=!!(impactPose||s.contactDive);
+ s.diveNow=chassisDiveStep(e,dive,bodyDiveGoal,impactDive);
  set(e,s,"brake_dive",Math.round(s.diveNow*256)/256);
  suspension(e,s,!parkQuiet&&(active&&!!id||s.coasting||horizontal>.025||Math.abs(vel.y)>.01),parkQuiet);
  landingContactAudio(e,s,now);
@@ -2869,7 +3256,8 @@ function drive(e,s){
   s.stepBlockedTicks=(s.stepBlockedTicks??0)+1;
   if(s.stepBlockedTicks>=9&&now-(s.stepHudAt??-999)>=20){
    s.stepHudAt=now;
-   const q=s.stepTrace, f=v=>Number.isFinite(v)?v.toFixed(2):"—";
+   const q=s.stepTrace; if(q.reason==="approach"&&Math.abs(q.allowed??0)<.004&&q.blockHit&&now-(s.lastTerrainBlockLog??-999)>100){s.lastTerrainBlockLog=now;console.warn("[Vehicle slope contact] "+JSON.stringify({y:q.rootY,edge:q.edge,block:q.blockHit}));}
+   const f=v=>Number.isFinite(v)?v.toFixed(2):"—";
    try{rider.onScreenDisplay.setActionBar({translate:"xiyi_santana.step."+q.reason,
                 with:[f(q.rootY),f(q.edge),f(Math.abs(q.allowed??0))]});}catch{}
   }
@@ -2939,6 +3327,7 @@ function syncDoorTarget(car,part){
 function toggle(car,k,actor){
  const opened=!car.getProperty(NS+k);
  car.setProperty(NS+k,opened);
+ const closeState=cars.get(car.id)?.s;if(closeState){closeState.doorCloseUntil??={};if(opened)delete closeState.doorCloseUntil[k];else closeState.doorCloseUntil[k]=system.currentTick+(k==="trunk"?10:6);}
  if(actor)actionHint(actor,k+(opened?"_opened":"_closed"));
  if(k!=="trunk"){
   const latch=vehicleParts(car).find(p=>DOOR_IDS[p.typeId]===k);
@@ -2958,7 +3347,7 @@ function findSeat(car,k){
  return vehicleParts(car).find(x=>SEAT_IDS[x.typeId]===k);
 }
 function seatsOccupied(car,k){
- if(nativeSeats.enabled(car))return {mount:car,taken:seatOccupants(car).some(x=>x.door===k)};
+ if(nativeSeats.enabled(car))return {mount:car,taken:nativeSeats.taken(car,k)};
  const mount=findSeat(car,k);
  return {mount,taken:mount?.getComponent(RIDE)?.getRiders().some(x=>x.typeId==="minecraft:player")};
 }
@@ -2967,13 +3356,14 @@ const nativeSeats=createNativeSeatRouter({
  system,proxyIds:IDS,fillerType:NATIVE_FILL,ride:RIDE,seatOffsets:car=>profileFor(car).nativeSeats,
  mountedOn:riddenEntity,
  sameMount:(player,car)=>riddenEntity(player)?.id===car.id,
- verifyPosition:(car,player,offset)=>{
+ // TODO: native rideable API has no exposed player-to-seat index. Boarding
+ // is now logical first-free (driver first), not a physical position guess.
+ unrequestedDoor:(car,p,logicalSlot,slots)=>{
   try{
-   const v=car.getVelocity();if(Math.hypot(v.x,v.z)>.055)return true;
-   const a=aim(car),o=car.location,p=player.location,dx=p.x-o.x,dz=p.z-o.z;
-   const x=-(dx*a.right.x+dz*a.right.z),z=dx*a.forward.x+dz*a.forward.z;
-   return Math.abs(x-offset[0])<=.47&&Math.abs(z-offset[2])<=.52;
-  }catch{return false;}
+   const state=cars.get(car.id)?.s;
+   if(!state?.ready||isWreck(state)||state.rollover||state.overturned||lockedCar(car))return;
+   return slots[logicalSlot];
+  }catch{return undefined;}
  },
  preventTransition:car=>{
   const st=cars.get(car.id)?.s,v=car.getVelocity();
@@ -3003,7 +3393,7 @@ function boardSeat(p,car,door,success){
  if(nativeSeats.enabled(car))return nativeSeats.board(car,p,door,success);
  const {mount,taken}=seatsOccupied(car,door);
  if(!mount||taken||!mount.getComponent(RIDE)?.addRider(p))return false;
- success?.();return true;
+ success?.(door);return true;
 }
 function actionHint(p,k){
  if(!p)return;
@@ -3016,39 +3406,39 @@ function gearHint(p,selected,wait=false){
 // The GLI knob is assembled from four visible cuboids. Transform their
 // actual authored corners through the lever pivot and chassis, then place
 // the native collision box by its bottom instead of by the top cap.
-function gliGearBounds(car,s){
+function gliGearBounds(car,s,pose=interactionPose(car,s)){
  const pr=profileFor(car),[px,py,pz]=pr.gearPivot,g=Number(car.getProperty(NS+"gear"))||0;
  const rx=(g<0?-12:g>0?12:0)*Math.PI/180,cos=Math.cos(rx),sin=Math.sin(rx);
  const vertices=pr.gearKnobCorners.map(([x,y,z])=>{
-  const dy=y-py,dz=z-pz;return chassisPoint(car,s,[x,py+dy*cos+dz*sin,pz-dy*sin+dz*cos]);
+  const dy=y-py,dz=z-pz;return chassisPoint(car,s,[x,py+dy*cos+dz*sin,pz-dy*sin+dz*cos],pose);
  });
  const min={},max={},center={};for(const k of ["x","y","z"]){min[k]=Math.min(...vertices.map(v=>v[k]));max[k]=Math.max(...vertices.map(v=>v[k]));center[k]=(min[k]+max[k])/2;}
  return {min,max,center,bottom:{...center,y:center.y-pr.gearHitSize.height/2}};
 }
-function santanaGearBounds(car,s){
+function santanaGearBounds(car,s,pose=interactionPose(car,s)){
  const pr=profileFor(car),[px,py,pz]=pr.santanaGearPivot,g=Number(car.getProperty(NS+"gear"))||0;
  const rx=(g<0?12:g===0?0:g%2>0?-12:12)*Math.PI/180,rz=(g<0?-13:g===0?0:g<3?9:g>4?-9:0)*Math.PI/180;
  const vertices=pr.santanaGearKnobCorners.map(([x,y,z])=>{
   const dx=x-px,dy=y-py,dz=z-pz,Y=dy*Math.cos(rx)+dz*Math.sin(rx),Z=dz*Math.cos(rx)-dy*Math.sin(rx);
-  return chassisPoint(car,s,[px+dx*Math.cos(rz)-Y*Math.sin(rz),py+dx*Math.sin(rz)+Y*Math.cos(rz),pz+Z]);
+  return chassisPoint(car,s,[px+dx*Math.cos(rz)-Y*Math.sin(rz),py+dx*Math.sin(rz)+Y*Math.cos(rz),pz+Z],pose);
  });
  const min={},max={},center={};for(const k of ["x","y","z"]){min[k]=Math.min(...vertices.map(v=>v[k]));max[k]=Math.max(...vertices.map(v=>v[k]));center[k]=(min[k]+max[k])/2;}
  return {min,max,center,bottom:{...center,y:center.y-pr.gearHitSize.height/2}};
 }
-function gearLeverWorldBottom(car,s){
- const pr=profileFor(car);if(pr.santanaGearKnobCorners)return santanaGearBounds(car,s).bottom;if(pr.gearKnobCorners)return gliGearBounds(car,s).bottom;
+function gearLeverWorldBottom(car,s,pose){
+ const pr=profileFor(car);if(pr.santanaGearKnobCorners)return santanaGearBounds(car,s,pose).bottom;if(pr.gearKnobCorners)return gliGearBounds(car,s,pose).bottom;
  // Follow the actual knob cuboid and the exact gear_lever rotation curve.
  const gear=Number(car.getProperty(NS+"gear"))||0, rx=(gear<0?-12:gear===0?0:gear%2>0?12:-12)*Math.PI/180, rz=(gear<0?13:gear===0?0:gear<3?-9:gear>4?9:0)*Math.PI/180;
  const py=10.12,pz=-5.74,dy=13.965-py,dz=-6.18-pz;
  const y1=dy*Math.cos(rx)-dz*Math.sin(rx),z1=dy*Math.sin(rx)+dz*Math.cos(rx);
  const x=-y1*Math.sin(rz),y=py+y1*Math.cos(rz),z=pz+z1;
- const at=chassisPoint(car,s,[x/16,y/16-.065,-z/16]);return {...at,y:at.y-.0425};
+ const at=chassisPoint(car,s,[x/16,y/16-.065,-z/16],pose);return {...at,y:at.y-.0425};
 }
 function looksAtShifter(p,car){
  const h=p.getHeadLocation(),v=p.getViewDirection(),o=car.location,a=aim(car);
- if(car.typeId===NS+"santana"||profileFor(car).gearPivot){const row=cars.get(car.id)?.s;if(!row)return false;const b=gearLeverWorldBottom(car,row),pr=profileFor(car);
-  if(pr.gearKnobCorners||pr.santanaGearKnobCorners){const shape=pr.santanaGearKnobCorners?santanaGearBounds(car,row):gliGearBounds(car,row),pad=.012;let lo=0,hi=1.65;for(const k of ["x","y","z"]){const a=shape.min[k]-pad,c=shape.max[k]+pad,q=h[k],d=v[k];if(Math.abs(d)<1e-7){if(q<a||q>c)return false;continue;}const t1=(a-q)/d,t2=(c-q)/d;lo=Math.max(lo,Math.min(t1,t2));hi=Math.min(hi,Math.max(t1,t2));if(lo>hi)return false;}return true;}
-  return rayCabinBox(h,v,b,.092,.085,1.65)!==undefined;}
+ if(car.typeId===NS+"santana"||profileFor(car).gearPivot){const row=cars.get(car.id)?.s;if(!row)return false;const pose=interactionPose(car,row),pr=profileFor(car);
+  if(pr.gearKnobCorners||pr.santanaGearKnobCorners){const shape=pr.santanaGearKnobCorners?santanaGearBounds(car,row,pose):gliGearBounds(car,row,pose),pad=.012;let lo=0,hi=1.65;for(const k of ["x","y","z"]){const a=shape.min[k]-pad,c=shape.max[k]+pad,q=h[k],d=v[k];if(Math.abs(d)<1e-7){if(q<a||q>c)return false;continue;}const t1=(a-q)/d,t2=(c-q)/d;lo=Math.max(lo,Math.min(t1,t2));hi=Math.min(hi,Math.max(t1,t2));if(lo>hi)return false;}return true;}
+  return rayCabinBox(h,v,gearLeverWorldBottom(car,row,pose),.092,.085,1.65)!==undefined;}
  const dx=h.x-o.x,dz=h.z-o.z;
  const x=dx*a.right.x+dz*a.right.z,z=dx*a.forward.x+dz*a.forward.z;
  const vx=v.x*a.right.x+v.z*a.right.z,vz=v.x*a.forward.x+v.z*a.forward.z;
@@ -3060,17 +3450,23 @@ function looksAtShifter(p,car){
  }
  return true;
 }
-function chassisPoint(car,s,pos){
- const [left,up,forward]=pos, origin=car.location, a=aim(car);
+function interactionPose(car,s){
+ const origin=car.location,rotation=car.getRotation(), t=rotation.y*Math.PI/180;
+ const a={forward:{x:-Math.sin(t),z:Math.cos(t)},right:{x:-Math.cos(t),z:-Math.sin(t)}};
  const flipping=!!(s.rollover||s.overturned),pivot=flipping?.95:(profileFor(car).bodyPivot??6.12/16), rad=Math.PI/180;
  const degrees=s.rollover?rolloverAngle(s.rollover,system.currentTick):s.overturned??s.body_roll??0;
  const pitch=flipping?0:((s.body_pitch??0)-(s.brake_dive??0))*rad;
  const roll=degrees*rad;
- const right=-left, y0=up-pivot;
- const afterX=right*Math.cos(roll)+y0*Math.sin(roll);
- const afterY=y0*Math.cos(roll)-right*Math.sin(roll);
- const afterZ=forward*Math.cos(pitch)-afterY*Math.sin(pitch);
- const h=pivot+(flipping?rolloverLift(degrees)+(s.rollover?rolloverShake(s.rollover,system.currentTick).heave:0):s.body_heave??0)+afterY*Math.cos(pitch)+forward*Math.sin(pitch);
+ const lift=flipping?rolloverLift(degrees)+(s.rollover?rolloverShake(s.rollover,system.currentTick).heave:0):s.body_heave??0;
+ return {origin,rotation,a,pivot,lift,rollCos:Math.cos(roll),rollSin:Math.sin(roll),pitchCos:Math.cos(pitch),pitchSin:Math.sin(pitch)};
+}
+function chassisPoint(car,s,pos,pose=interactionPose(car,s)){
+ const [left,up,forward]=pos,{origin,a,pivot,lift,rollCos,rollSin,pitchCos,pitchSin}=pose;
+ const right=-left,y0=up-pivot;
+ const afterX=right*rollCos+y0*rollSin;
+ const afterY=y0*rollCos-right*rollSin;
+ const afterZ=forward*pitchCos-afterY*pitchSin;
+ const h=pivot+lift+afterY*pitchCos+forward*pitchSin;
  return {x:origin.x+afterX*a.right.x+afterZ*a.forward.x,y:origin.y+h,
          z:origin.z+afterX*a.right.z+afterZ*a.forward.z};
 }
@@ -3079,16 +3475,17 @@ function chassisPoint(car,s,pos){
 // in Script API, so the same seat entity changes its component group.
 const SEAT_ARTICULATION={"xiyi_santana:seat_front_l":{"anchor":[0.514,0.554,0.185],"base":[0,-0.29,-0.09375],"limit":16},"xiyi_santana:seat_front_r":{"anchor":[-0.514,0.554,0.185],"base":[0,-0.29,-0.09375],"limit":16},"xiyi_santana:seat_rear_l":{"anchor":[0.493,0.591,-1.05],"base":[0,-0.335,-0.09375],"limit":20},"xiyi_santana:seat_rear_r":{"anchor":[-0.493,0.591,-1.05],"base":[0,-0.335,-0.09375],"limit":20}};
 const seatPosePending=new Map(),seatPoseDisabled=new Set(),seatRestoreHold=new Map();
-function seatPoseTarget(car,s,def){
+function hasPendingSeatPose(car){for(const p of seatPosePending.values())if(p.owner===car.id)return true;return false;}
+function seatPoseTarget(car,s,def,pose=interactionPose(car,s)){
  const base=def.base,nominal=[def.anchor[0]+base[0],def.anchor[1]+base[1],def.anchor[2]+base[2]];
- const at=chassisPoint(car,s,nominal),o=car.location,a=aim(car);
+ const at=chassisPoint(car,s,nominal,pose),o=pose.origin,a=pose.a;
  const f=(at.x-o.x)*a.forward.x+(at.z-o.z)*a.forward.z;
  // Same transformed hip position as the visible chassis. The ordinary
  // player stays upright; no forced head rotation or custom camera.
  return {dy:clamp(at.y-o.y-nominal[1],-def.limit/16,def.limit/16),dz:clamp(f-nominal[2],-.125,.125)};
 }
 function reconcileSeatPose(car,s){
- if(!seatPosePending.size||isWreck(s))return;
+ if(!hasPendingSeatPose(car)||isWreck(s))return;
  const now=system.currentTick;
  for(const seat of vehicleParts(car)){
   const pending=seatPosePending.get(seat.id);
@@ -3112,20 +3509,25 @@ function reconcileSeatPose(car,s){
 }
 function articulateSeats(car,s,parts){
  if(system.currentTick%2!==0)return;
+ const native=nativeSeats.enabled(car);let pose;
  for(const seat of parts??vehicleParts(car)){
   const rawDef=SEAT_ARTICULATION[seat.typeId],def=rawDef?{...rawDef,anchor:seatAnchor(car,seat.typeId,rawDef.anchor)}:undefined;
   if(!def||seatPoseDisabled.has(seat.id)||seatPosePending.has(seat.id)||(seatRestoreHold.get(seat.id)??0)>system.currentTick)continue;
   seatRestoreHold.delete(seat.id);
   try{
-   const rc=seat.getComponent(RIDE),current=rc?.getSeats()[0]?.position;
+   const rc=seat.getComponent(RIDE);
+   // On native four-seat cars the support entities are not the actual rider mounts. Preserve old live proxy occupants, but never articulate an empty support.
+   const legacyRider=native?rc?.getRiders().find(p=>p.typeId==="minecraft:player"):undefined;
+   if(native&&!legacyRider)continue;
+   const current=rc?.getSeats()[0]?.position;
    if(!current)continue;
-   const target=seatPoseTarget(car,s,def),cy=current.y-def.base[1],cz=current.z-def.base[2];
+   const target=seatPoseTarget(car,s,def,pose??=interactionPose(car,s)),cy=current.y-def.base[1],cz=current.z-def.base[2];
    const iy=Math.abs(target.dy-cy)<.042?Math.round(cy*16):Math.round(target.dy*16);
    const iz=Math.abs(target.dz-cz)<.084?Math.round(cz*8):Math.round(target.dz*8);
    const y=clamp(iy,-def.limit,def.limit),zz=clamp(iz,-1,1);
    if(Math.abs(y/16-cy)<.005&&Math.abs(zz/8-cz)<.005)continue;
-   const rider=rc.getRiders().find(p=>p.typeId==="minecraft:player");
-   if(rider)seatPosePending.set(seat.id,{player:rider,tick:system.currentTick,at:{...rider.location}});
+   const rider=native?legacyRider:rc.getRiders().find(p=>p.typeId==="minecraft:player");
+   if(rider)seatPosePending.set(seat.id,{owner:car.id,player:rider,tick:system.currentTick,at:{...rider.location}});
    seat.triggerEvent(NS+"seat_pose_"+(y+20)+"_"+(zz+1));
   }catch(err){
    seatPosePending.delete(seat.id);seatPoseDisabled.add(seat.id);
@@ -3145,22 +3547,22 @@ function handlePosition(s,car,def){
 }
 // The source BB arm rests are X=±14.93, Y=13.16, Z=-7.975/12.025.
 // Model coordinates are 1/16 block; the animation uses the same door pivot.
-function innerDoorPoint(car,s,door,longitudinal=0){
+function innerDoorPoint(car,s,door,longitudinal=0,pose){
  const side=door.endsWith("_l")?1:-1, rear=door.includes("_rear_");
  const slot=["door_front_l","door_front_r","door_rear_l","door_rear_r"].indexOf(door),a0=profileFor(car).innerDoorPoints?.[slot]??[side*14.93/16,13.16/16,(rear?12.025:-6.475)/16], [cx,cy,z0]=a0,cz=z0+longitudinal; // front grip rearward 1.50 model units
  const def=followerDef(car,NS+"follow_latch_"+door)?.handle;
- if(!def)return chassisPoint(car,s,[cx,cy,-cz]);
+ if(!def)return chassisPoint(car,s,[cx,cy,-cz],pose);
  const f=s.handlePose?.[door]??Number(!!car.getProperty(NS+door));
  const [px,,pz]=def.pivot,a=def.angle*f*Math.PI/180;
  const x=cx-px,z=cz-pz;
- return chassisPoint(car,s,[px+x*Math.cos(a)+z*Math.sin(a),cy,-(pz-x*Math.sin(a)+z*Math.cos(a))]);
+ return chassisPoint(car,s,[px+x*Math.cos(a)+z*Math.sin(a),cy,-(pz-x*Math.sin(a)+z*Math.cos(a))],pose);
 }
 function looksAtInnerDoor(p,car,s,door){
  if(!nativeSeats.enabled(car)||!door||door==="trunk")return false;
- const h=p.getHeadLocation(),v=p.getViewDirection();
+ const h=p.getHeadLocation(),v=p.getViewDirection(),pose=interactionPose(car,s);
  // Sample along the visible inner pull/armrest, not the whole door.
  for(const offset of car.typeId===NS+"santana"?[-.19,-.095,0,.095,.19]:[-.10,0,.10]){
-  const q=innerDoorPoint(car,s,door,offset),dx=q.x-h.x,dy=q.y-h.y,dz=q.z-h.z;
+  const q=innerDoorPoint(car,s,door,offset,pose),dx=q.x-h.x,dy=q.y-h.y,dz=q.z-h.z;
   const t=dx*v.x+dy*v.y+dz*v.z;
   if(t>=.08&&t<=2.1&&Math.hypot(dx-v.x*t,dy-v.y*t,dz-v.z*t)<=.095)return true;
  }
@@ -3183,7 +3585,7 @@ function parkedProxyRefresh(car,s,now=system.currentTick){
  const sig=[o.x,o.y,o.z,r.y,s.body_pitch??0,s.body_roll??0,s.brake_dive??0,s.body_heave??0,+lockedCar(car),+isWreck(s),...doors.map(Number)];
  const prev=s.proxySnapshot, changed=!prev||sig.some((v,i)=>Math.abs(v-prev[i])>(i<3?.001:i<8?.015:0));
  const invalid=Object.values(s.followers??{}).some(p=>typeof p==="object"&&!p?.isValid);
- if(open||animating||changed||invalid||seatPosePending.size||s.proxyRefreshAt===undefined||now>=s.proxyRefreshAt){
+ if(open||animating||changed||invalid||hasPendingSeatPose(car)||s.proxyRefreshAt===undefined||now>=s.proxyRefreshAt){
   s.proxySnapshot=sig;s.proxyRefreshAt=now+10;return true;
  }
  return false;
@@ -3201,18 +3603,18 @@ function gliCabinPoint(car,type){
  const p=profile.hazard,shift=car.getProperty(NS+"hazard_on")?profile.hazardPress:undefined;
  return shift?p.map((v,i)=>v+shift[i]):p;
 }
-function gliCabinBottom(car,s,type){
+function gliCabinBottom(car,s,type,pose){
  const point=gliCabinPoint(car,type);
- if(type!==HAZARD&&type!==IGNITION&&type!==HEADLIGHT)return chassisPoint(car,s,point);
+ if(type!==HAZARD&&type!==IGNITION&&type!==HEADLIGHT)return chassisPoint(car,s,point,pose);
  const profile=profileFor(car),half=(type===IGNITION?profile.hornSize:type===HEADLIGHT?profile.headSize:profile.hazardSize).height/2;
- const center=chassisPoint(car,s,[point[0],point[1]+half,point[2]]);
+ const center=chassisPoint(car,s,[point[0],point[1]+half,point[2]],pose);
  return {...center,y:center.y-half};
 }
 function gliHeadlightAim(p,car,s){
- const h=p.getHeadLocation(),d=p.getViewDirection(),faces=profileFor(car).headFaces;
+ const h=p.getHeadLocation(),d=p.getViewDirection(),faces=profileFor(car).headFaces,pose=interactionPose(car,s);
  let nearest;const dot=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z,sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y,z:a.z-b.z});
  for(const face of faces){
-  const [x,y,z]=face.point,o=chassisPoint(car,s,face.point),a=sub(chassisPoint(car,s,[x+1,y,z]),o),b=sub(chassisPoint(car,s,[x,y+1,z]),o),n=sub(chassisPoint(car,s,[x,y,z+1]),o);
+  const [x,y,z]=face.point,o=chassisPoint(car,s,face.point,pose),a=sub(chassisPoint(car,s,[x+1,y,z],pose),o),b=sub(chassisPoint(car,s,[x,y+1,z],pose),o),n=sub(chassisPoint(car,s,[x,y,z+1],pose),o);
   const den=dot(d,n);if(Math.abs(den)<1e-7)continue;const dist=dot(sub(o,h),n)/den;if(dist<0||dist>2.1)continue;
   const q=sub({x:h.x+d.x*dist,y:h.y+d.y*dist,z:h.z+d.z*dist},o);
   if(Math.abs(dot(q,a))>face.width/2+.003||Math.abs(dot(q,b))>face.height/2+.003)continue;
@@ -3225,8 +3627,9 @@ function hazardFaceDistance(p,car,s){
  if(!f)return undefined;
  const shift=car.getProperty(NS+"hazard_on")?pr.hazardPress:undefined;
  const [x,y,z]=shift?f.point.map((v,i)=>v+shift[i]):f.point,tilt=f.tilt*Math.PI/180;
- const o=chassisPoint(car,s,[x,y,z]),dot=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z,sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y,z:a.z-b.z});
- const ax=sub(chassisPoint(car,s,[x+1,y,z]),o),ay=sub(chassisPoint(car,s,[x,y+Math.cos(tilt),z-Math.sin(tilt)]),o),n=sub(chassisPoint(car,s,[x,y+Math.sin(tilt),z+Math.cos(tilt)]),o);
+ const pose=interactionPose(car,s),o=chassisPoint(car,s,[x,y,z],pose),dot=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z,sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y,z:a.z-b.z});
+ const yaw=(f.yaw||0)*Math.PI/180, c=Math.cos(yaw), sn=Math.sin(yaw), local=(a,b,c0)=>chassisPoint(car,s,[x+a*c-c0*sn,y+b,z+a*sn+c0*c],pose);
+ const ax=sub(local(1,0,0),o),ay=sub(local(0,Math.cos(tilt),-Math.sin(tilt)),o),n=sub(local(0,Math.sin(tilt),Math.cos(tilt)),o);
  const den=dot(d,n);if(Math.abs(den)<1e-7)return undefined;
  const distance=dot(sub(o,h),n)/den;if(distance<0||distance>2.1)return undefined;
  const q=sub({x:h.x+d.x*distance,y:h.y+d.y*distance,z:h.z+d.z*distance},o);
@@ -3246,11 +3649,12 @@ function followInteractionTargets(car,s,parts){
  const follow=(s.followers??={active:false});
  follow.active=load>=(follow.active?.25:.55);
  const velocity=car.getVelocity(), stopped=Math.hypot(velocity.x,velocity.z)<=.03;
+ const pose=interactionPose(car,s),dim=car.dimension,origin=pose.origin,rotation=pose.rotation;let lockState;
  const hiddenSeats=(s.hiddenSeatTargets??=new Set());
  for(const part of parts??vehicleParts(car)){
   if(part.typeId===STALK){if(s.oldStaticStalk!==part.id)try{part.triggerEvent(NS+"fallback_hide");s.oldStaticStalk=part.id;}catch{}continue;}
   if(part.typeId===SHIFTER&&nativeSeats.enabled(car)){
-   if(!s.nativeShifterFollowersCleared){for(const old of car.dimension.getEntities({type:NS+"follow_shifter",location:car.location,maxDistance:8}))if(old.getDynamicProperty(NS+"owner")===car.id)old.remove();delete follow[SHIFTER];s.nativeShifterFollowersCleared=true;}
+   if(!s.nativeShifterFollowersCleared){for(const old of dim.getEntities({type:NS+"follow_shifter",location:origin,maxDistance:8}))if(old.getDynamicProperty(NS+"owner")===car.id)old.remove();delete follow[SHIFTER];s.nativeShifterFollowersCleared=true;}
    continue;
   }
   const k=part.typeId,type=FOLLOW_BY_SOURCE[k],def=followerDef(car,type);
@@ -3268,11 +3672,11 @@ function followInteractionTargets(car,s,parts){
     // Never show a boarding proxy to passengers in a moving car, for an
     // occupied seat, or while the corresponding door is closed.
     const eligible=stopped&&!s.rollover&&!s.overturned&&!isWreck(s)&&
-       !lockedCar(car)&&car.getProperty(NS+door)===true&&
+       car.getProperty(NS+door)===true&&!(lockState??=lockedCar(car))&&
        !seatsOccupied(car,door).taken;
     if(!eligible){
      if(target?.isValid)target.remove();
-     if(firstSeatTarget&&!target)for(const orphan of car.dimension.getEntities({type,location:car.location,maxDistance:8}))
+     if(firstSeatTarget&&!target)for(const orphan of dim.getEntities({type,location:origin,maxDistance:8}))
       if(orphan.getDynamicProperty(NS+"owner")===car.id)orphan.remove();
      delete follow[k];
      continue;
@@ -3283,16 +3687,15 @@ function followInteractionTargets(car,s,parts){
     if(target){delete follow[k];part.triggerEvent(NS+"fallback_show");syncDoorTarget(car,part);syncGliCabinControl(car,s,part,k,true);}
     continue;
    }
-   let at=profileFor(car).headSize&&(k===HAZARD||k===HEADLIGHT)?gliCabinBottom(car,s,k):chassisPoint(car,s,def.handle?handlePosition(s,car,def):def.point);
+   let at=profileFor(car).headSize&&(k===HAZARD||k===HEADLIGHT)?gliCabinBottom(car,s,k,pose):chassisPoint(car,s,def.handle?handlePosition(s,car,def):def.point,pose);
    if(!target?.isValid){
-    if(!proxyLocationLoaded(car.dimension,at))continue;
-    target=car.dimension.getEntities({type,location:car.location,maxDistance:8}).find(row=>row.getDynamicProperty(NS+"owner")===car.id);
+    if(!proxyLocationLoaded(dim,at))continue;
+    target=dim.getEntities({type,location:origin,maxDistance:8}).find(row=>row.getDynamicProperty(NS+"owner")===car.id);
     if(!target){
-     target=car.dimension.spawnEntity(type,at);
+     target=dim.spawnEntity(type,at);
      target.setDynamicProperty(NS+"owner",car.id);
     }
-    hideProxyShadow(target);
-    target.setRotation(car.getRotation());
+    target.setRotation(rotation);
     syncDoorTarget(car,target);
     if(!s.nativeInteriorLatch?.has(part.id)){
       if(def.handle)part.triggerEvent(NS+"latch_closed");
@@ -3304,8 +3707,8 @@ function followInteractionTargets(car,s,parts){
    if(k===HAZARD||k===HEADLIGHT||def.handle)at=calibratedMount(car,s,target,at,def.handle?.4:cabinMountHeight(car,k),false,k);
    hideProxyShadow(target);
    const last=target.location;
-   if((Math.hypot(at.x-last.x,at.y-last.y,at.z-last.z)>((k===HAZARD||k===HEADLIGHT)&&car.typeId==="xiyi_jetta:gli_2025"?.002:.009)||Math.abs(angle(target.getRotation().y-car.getRotation().y))>.3)&&proxyLocationLoaded(car.dimension,at))
-    target.teleport(at,{dimension:car.dimension,rotation:car.getRotation(),checkForBlocks:false});
+   if((Math.hypot(at.x-last.x,at.y-last.y,at.z-last.z)>((k===HAZARD||k===HEADLIGHT)&&car.typeId==="xiyi_jetta:gli_2025"?.002:.009)||Math.abs(angle(target.getRotation().y-rotation.y))>.3)&&proxyLocationLoaded(dim,at))
+    target.teleport(at,{dimension:dim,rotation:rotation,checkForBlocks:false});
   }catch(err){
    if(!s.followerWarn){s.followerWarn=true;console.warn("[Santana follow pivot] "+err);}
   }
@@ -3315,23 +3718,23 @@ function followInteractionTargets(car,s,parts){
  // never exposes a steering target that could intercept boarding.
  try{
   if(!s.oldStalkRemoved){
-   for(const old of car.dimension.getEntities({type:NS+"follow_beam_stalk",location:car.location,maxDistance:8}))try{
+   for(const old of dim.getEntities({type:NS+"follow_beam_stalk",location:origin,maxDistance:8}))try{
     if(old.getDynamicProperty(NS+"owner")===car.id)old.remove();
    }catch{}
    delete follow[STALK];s.oldStalkRemoved=true;
   }
   for(const [source,type] of [[IGNITION,NS+"follow_ignition_switch"],[IGNITION_LOCK,NS+"follow_ignition_lock"],
-   [TURN_UPPER,NS+"follow_turn_stalk_upper"],[TURN_LOWER,NS+"follow_turn_stalk_lower"],[WIPER_STALK,NS+"follow_wiper_stalk"],[STALK,NS+"follow_beam_stalk"]]){
+   [TURN_UPPER,NS+"follow_turn_stalk_upper"],[TURN_LOWER,NS+"follow_turn_stalk_lower"],[WIPER_STALK,NS+"follow_wiper_stalk"]]){
    let target=follow[source];
-   if(!s.driver||(source===STALK&&!wheelControlRow(car,source))){
+   if(!s.driver){
     if(target?.isValid)target.remove();
     if(target){s.wheelTargetBins?.delete(target.id);delete follow[source];}
    }else{
-    const def=followerDef(car,type),wheel=wheelControlRow(car,source);let at=wheel||stalkAction(source)!==undefined?stalkWorldBottom(car,s,def.point,source):profileFor(car).hornSize&&source===IGNITION?gliCabinBottom(car,s,source):chassisPoint(car,s,def.point);
+    const def=followerDef(car,type),wheel=wheelControlRow(car,source);let at=wheel||stalkAction(source)!==undefined?stalkWorldBottom(car,s,def.point,source,0,pose):profileFor(car).hornSize&&source===IGNITION?gliCabinBottom(car,s,source,pose):chassisPoint(car,s,def.point,pose);
     if(!target?.isValid){
-     if(!proxyLocationLoaded(car.dimension,at))continue;
-     target=car.dimension.getEntities({type,location:car.location,maxDistance:8}).find(row=>row.getDynamicProperty(NS+"owner")===car.id);
-     if(!target){target=car.dimension.spawnEntity(type,at);target.setDynamicProperty(NS+"owner",car.id);}
+     if(!proxyLocationLoaded(dim,at))continue;
+     target=dim.getEntities({type,location:origin,maxDistance:8}).find(row=>row.getDynamicProperty(NS+"owner")===car.id);
+     if(!target){target=dim.spawnEntity(type,at);target.setDynamicProperty(NS+"owner",car.id);}
      follow[source]=target;
     }
     if(wheel)syncWheelTargetShape(car,s,target,source);
@@ -3339,8 +3742,8 @@ function followInteractionTargets(car,s,parts){
     at=calibratedMount(car,s,target,at,cabinMountHeight(car,source),!!wheel&&!wheel.fixed,source);
     hideProxyShadow(target);
     const last=target.location;
-    if((Math.hypot(at.x-last.x,at.y-last.y,at.z-last.z)>.006||Math.abs(angle(target.getRotation().y-car.getRotation().y))>.3)&&proxyLocationLoaded(car.dimension,at))
-     target.teleport(at,{dimension:car.dimension,rotation:car.getRotation(),checkForBlocks:false});
+    if((Math.hypot(at.x-last.x,at.y-last.y,at.z-last.z)>.006||Math.abs(angle(target.getRotation().y-rotation.y))>.3)&&proxyLocationLoaded(dim,at))
+     target.teleport(at,{dimension:dim,rotation:rotation,checkForBlocks:false});
    }
   }
  }catch(err){if(!s.ignitionTargetWarn){s.ignitionTargetWarn=true;console.warn("[Santana ignition target] "+err);}}
@@ -3354,7 +3757,7 @@ function syncExteriorPrompts(car,s,parts){
  const painting=stopped&&!s.overturned&&!s.rollover&&!lockedCar(car);
  const righting=!!s.overturned&&!s.rollover&&stopped;
  const mask=(painting?1:0)|(righting?2:0), known=s.exteriorPrompts??=new Map(),seen=new Set();
- const targets=[car,...(parts??vehicleParts(car)),...Object.values(s.followers??{}).filter(e=>e?.isValid)];
+ const targets=[car,...(parts??vehicleParts(car)),...Object.values(s.followers??{})];
  for(const e of targets){
   if(!e?.isValid||seen.has(e.id))continue;seen.add(e.id);
   if(known.get(e.id)===mask)continue;
@@ -3375,7 +3778,7 @@ function looksAtIgnition(p,car,s,point=profileFor(car).ignition,radius=.105){
  return along>=0&&along<=2.1&&dx*dx+dy*dy+dz*dz-along*along<=radius*radius;
 }
 function stalkAction(type){
- return type===TURN_UPPER?-1:type===TURN_LOWER?1:type===WIPER_STALK?"wiper":type===STALK?"cancel":undefined;
+ return type===TURN_UPPER?-1:type===TURN_LOWER?1:type===WIPER_STALK?"wiper":undefined;
 }
 function steeringWheelAngle(car,s){
  const now=system.currentTick,go=clamp(Number(s.steer??car.getProperty(NS+"steer"))||0,-1,1)*(profileFor(car).wheelMaxAngle??112)*(profileFor(car).wheelInputSign??1),old=s.wheelTargetAngle;
@@ -3383,23 +3786,23 @@ function steeringWheelAngle(car,s){
  const value=profileFor(car).wheelPlaques?go:old?old.value+(go-old.value)*(1-Math.pow(.4,Math.max(1,now-old.tick))):go;
  s.wheelTargetAngle={tick:now,value};return value;
 }
-function wheelControlRow(car,type){return profileFor(car).wheelControls?.[type]??(car.typeId===NS+"santana"?WHEEL_CONTROLS[type]:undefined);}
-function wheelWorldPoint(car,s,point,type){
- if(type&&wheelControlRow(car,type)?.fixed)return chassisPoint(car,s,point);
+function wheelControlRow(car,type){if(type===STALK)return undefined;return profileFor(car).wheelControls?.[type]??(car.typeId===NS+"santana"?WHEEL_CONTROLS[type]:undefined);}
+function wheelWorldPoint(car,s,point,type,pose){
+ if(type&&wheelControlRow(car,type)?.fixed)return chassisPoint(car,s,point,pose);
  const [x0,y0,z0]=point,[px,py,pz]=profileFor(car).wheelPivot??[8.2/16,17.24/16,8.51/16],t=steeringWheelAngle(car,s)*Math.PI/180,tilt=(profileFor(car).wheelTilt??24)*Math.PI/180;
  const dx=x0-px,dy=y0-py,dz=z0-pz,x=dx*Math.cos(t)-dy*Math.sin(t),y=dx*Math.sin(t)+dy*Math.cos(t);
- return chassisPoint(car,s,[px+x,py+y*Math.cos(tilt)+dz*Math.sin(tilt),pz+dz*Math.cos(tilt)-y*Math.sin(tilt)]);
+ return chassisPoint(car,s,[px+x,py+y*Math.cos(tilt)+dz*Math.sin(tilt),pz+dz*Math.cos(tilt)-y*Math.sin(tilt)],pose);
 }
-function wheelControlBottom(car,s,type,offset=0){
+function wheelControlBottom(car,s,type,offset=0,pose){
  const row=wheelControlRow(car,type),h=row.height,[x,y,z]=row.point;
- const t=(row.localTilt??0)*Math.PI/180;const at=wheelWorldPoint(car,s,[x+offset*Math.cos(t),y+h/2+offset*Math.sin(t),z],type);return {...at,y:at.y-h/2};
+ const t=(row.localTilt??0)*Math.PI/180;const at=wheelWorldPoint(car,s,[x+offset*Math.cos(t),y+h/2+offset*Math.sin(t),z],type,pose);return {...at,y:at.y-h/2};
 }
 function wheelRayDistance(car,s,type,head,dir){
- const row=wheelControlRow(car,type);if(!row)return undefined;const c=[row.point[0],row.point[1]+row.height/2,row.point[2]],o=wheelWorldPoint(car,s,c,type);
+ const row=wheelControlRow(car,type),pose=interactionPose(car,s);if(!row)return undefined;const c=[row.point[0],row.point[1]+row.height/2,row.point[2]],o=wheelWorldPoint(car,s,c,type,pose);
  const rel={x:head.x-o.x,y:head.y-o.y,z:head.z-o.z},ext=[Math.max(...row.offsets.map(Math.abs))+row.width/2,row.height/2,row.width/2];
  let lo=0,hi=2.1;
  for(let i=0;i<3;i++){
-  const q=[...c],t=(row.localTilt??0)*Math.PI/180;if(i===0){q[0]+=Math.cos(t);q[1]+=Math.sin(t);}else if(i===1){q[0]-=Math.sin(t);q[1]+=Math.cos(t);}else q[2]++;const p=wheelWorldPoint(car,s,q,type),axis={x:p.x-o.x,y:p.y-o.y,z:p.z-o.z};
+  const q=[...c],t=(row.localTilt??0)*Math.PI/180;if(i===0){q[0]+=Math.cos(t);q[1]+=Math.sin(t);}else if(i===1){q[0]-=Math.sin(t);q[1]+=Math.cos(t);}else q[2]++;const p=wheelWorldPoint(car,s,q,type,pose),axis={x:p.x-o.x,y:p.y-o.y,z:p.z-o.z};
   const u=rel.x*axis.x+rel.y*axis.y+rel.z*axis.z,v=dir.x*axis.x+dir.y*axis.y+dir.z*axis.z,e=ext[i];
   if(Math.abs(v)<1e-7){if(Math.abs(u)>e)return undefined;continue;}
   const a=(-e-u)/v,b=(e-u)/v;lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));if(lo>hi)return undefined;
@@ -3411,10 +3814,10 @@ function syncWheelTargetShape(car,s,entity,type){
  if(ids.get(entity.id)===bin)return;
  try{entity.triggerEvent(NS+(car.typeId==="xiyi_jetta:gli_2025"?"gli_wheel_target_":"wheel_target_")+bin);ids.set(entity.id,bin);}catch(err){if(!s.wheelTargetWarn){s.wheelTargetWarn=true;console.warn("[Santana wheel hitbox] "+err);}}
 }
-function stalkWorldBottom(car,state,point,type,offset=0){
- if(wheelControlRow(car,type))return wheelControlBottom(car,state,type,offset);
+function stalkWorldBottom(car,state,point,type,offset=0,pose){
+ if(wheelControlRow(car,type))return wheelControlBottom(car,state,type,offset,pose);
  const height=STALK_HITBOX[type]?.height??.08;
- const at=chassisPoint(car,state,[point[0]+offset,point[1]+height/2,point[2]]);
+ const at=chassisPoint(car,state,[point[0]+offset,point[1]+height/2,point[2]],pose);
  return {...at,y:at.y-height/2};
 }
 function stalkDetents(s){
@@ -3435,15 +3838,17 @@ function syncMovingStalkTargets(car,s){
  // Even ticks already run the normal follower update; odd ticks only move
  // existing small cockpit hit targets, not all 19 exterior/seat proxies.
  if(!profileFor(car).wheelPlaques&&system.currentTick%2===0)return;
- for(const type of [TURN_UPPER,TURN_LOWER,WIPER_STALK,STALK,IGNITION_LOCK]){const target=s.followers?.[type],def=followerDef(car,FOLLOW_BY_SOURCE[type]);if(!target?.isValid||!def)continue;
-  let at=stalkWorldBottom(car,s,def.point,type);const old=target.location;syncWheelTargetShape(car,s,target,type);at=calibratedMount(car,s,target,at,cabinMountHeight(car,type),!wheelControlRow(car,type)?.fixed,type);if(Math.hypot(at.x-old.x,at.y-old.y,at.z-old.z)>.003&&proxyLocationLoaded(car.dimension,at))try{target.teleport(at,{dimension:car.dimension,rotation:car.getRotation(),checkForBlocks:false});}catch{}
+ const pose=interactionPose(car,s),dim=car.dimension,rotation=pose.rotation;
+ for(const type of [TURN_UPPER,TURN_LOWER,WIPER_STALK,IGNITION_LOCK]){const target=s.followers?.[type],def=followerDef(car,FOLLOW_BY_SOURCE[type]);if(!target?.isValid||!def)continue;
+  let at=stalkWorldBottom(car,s,def.point,type,0,pose);const old=target.location;syncWheelTargetShape(car,s,target,type);at=calibratedMount(car,s,target,at,cabinMountHeight(car,type),!wheelControlRow(car,type)?.fixed,type);if(Math.hypot(at.x-old.x,at.y-old.y,at.z-old.z)>.003&&proxyLocationLoaded(dim,at))try{target.teleport(at,{dimension:dim,rotation,checkForBlocks:false});}catch{}
  }
 }
 function syncGliGearLever(car,s){
  if(!profileFor(car).gearHitSize||!s.driver)return;
  const p=s.nativeParts?.get(SHIFTER);if(!p?.isValid)return;
- const at=calibratedMount(car,s,p,gearLeverWorldBottom(car,s),cabinMountHeight(car,SHIFTER),false,SHIFTER),o=p.location;
- if(Math.hypot(at.x-o.x,at.y-o.y,at.z-o.z)>.002&&proxyLocationLoaded(car.dimension,at))try{p.teleport(at,{dimension:car.dimension,rotation:car.getRotation(),checkForBlocks:false});}catch{}
+ const pose=interactionPose(car,s),dim=car.dimension,rotation=pose.rotation;
+ const at=calibratedMount(car,s,p,gearLeverWorldBottom(car,s,pose),cabinMountHeight(car,SHIFTER),false,SHIFTER),o=p.location;
+ if(Math.hypot(at.x-o.x,at.y-o.y,at.z-o.z)>.002&&proxyLocationLoaded(dim,at))try{p.teleport(at,{dimension:dim,rotation,checkForBlocks:false});}catch{}
 }
 function debugGliWheelTargets(car,s){
  if(!s.driver||system.currentTick%10!==0)return;
@@ -3482,9 +3887,9 @@ function gliPlaqueHit(p,car,state){
   if(distance<0||distance>2.1)continue;
   const q={x:h.x+d.x*distance,y:h.y+d.y*distance,z:h.z+d.z*distance},v=sub(q,o),u=dot(v,a),w=dot(v,b);
   const pad=.003;if(Math.abs(u)>plate.width/2+pad||Math.abs(w)>plate.height/2+pad)continue;
-  // Three horizontal bands run across the entire left spoke. In the
-  // wheel's own plane, only height chooses the left-side action.
-  const type=side==="right"?WIPER_STALK:w>plate.height/6?TURN_LOWER:w<-plate.height/6?TURN_UPPER:STALK;
+  // Two contiguous bands across the entire spoke: the centre line belongs
+  // to the upper physical band; re-clicking that band cancels its direction.
+  const type=side==="right"?WIPER_STALK:w>=-1e-7?TURN_LOWER:TURN_UPPER;
   if(!best||distance<best.distance)best={type,distance};
  }
  return best;
@@ -3493,7 +3898,7 @@ function preciseStalkTarget(p,car,state){
  if(profileFor(car).wheelPlaques)return gliPlaqueHit(p,car,state)?.type;
  const profile=profileFor(car),head=p.getHeadLocation(),dir=p.getViewDirection();
  let best;
- for(const [type,point] of [[TURN_UPPER,profile.turnUpper],[TURN_LOWER,profile.turnLower],[WIPER_STALK,profile.wiper],[STALK,profile.turnCancel]]){
+ for(const [type,point] of [[TURN_UPPER,profile.turnUpper],[TURN_LOWER,profile.turnLower],[WIPER_STALK,profile.wiper]]){
   if(!point)continue;
   const wheel=wheelControlRow(car,type);
   if(wheel){const distance=wheelRayDistance(car,state,type,head,dir);if(distance!==undefined&&(!best||distance<best.distance))best={type,distance};continue;}
@@ -3522,10 +3927,16 @@ function santanaCabinAim(p,car,s){
  if(ok)test(SHIFTER,lo);
  return best?.type;
 }
-function runSantanaCabinControl(type,p,car,s){
+function physicalWheelControl(p,car,s,keyAtClick,emptyAtClick,now=system.currentTick){
+ if(holdingMatchingKey(p,car)||(s.phase==="off"&&insertedIgnitionKey(car)?.holder===p.id)){toggleIgnition(p,car,s);return "ignition";}
+ if(keyAtClick||heldKey(p)){actionHint(p,"ignition_key_required");return "key";}
+ if(emptyAtClick&&emptyMainHand(p)&&now-(s.lastIgnitionClick??-999)>=8){honk(p,car,s);return "horn";}
+ return "ignored";
+}
+function runSantanaCabinControl(type,p,car,s,keyAtClick,emptyAtClick){
  if(stalkAction(type)!==undefined){runStalkAction(type,p,car,s);return;}
  if(type===IGNITION_LOCK){toggleIgnition(p,car,s);return;}
- if(type===IGNITION){if(holdingMatchingKey(p,car)||(s.phase==="off"&&insertedIgnitionKey(car)?.holder===p.id))toggleIgnition(p,car,s);else if(heldKey(p))actionHint(p,"ignition_key_required");else honk(p,car,s);return;}
+ if(type===IGNITION){physicalWheelControl(p,car,s,keyAtClick,emptyAtClick);return;}
  if(type===HAZARD){toggleHazard(car,s,p);return;}
  if(type===HEADLIGHT){setHeadlightControl(car,s,"power",p);return;}
  if(type===SHIFTER){shiftDriver(p,car,s);return;}
@@ -3537,8 +3948,7 @@ function looksAtWheelKey(p,car,state){
 function runStalkAction(type,p,car,state){
  const action=stalkAction(type);
  if(action==="wiper")toggleWiper(car,state,p);
- else if(action==="cancel"){const current=turnSwitch(car,state);if(current)toggleTurn(car,state,current,p);}
- else if(action!==undefined&&turnSwitch(car,state)!==action)toggleTurn(car,state,action,p);
+ else if(action!==undefined)toggleTurn(car,state,action,p);
 }
 function looksAtCabinTarget(p,car,center){
  const h=p.getHeadLocation(),v=p.getViewDirection(),o=car.location,a=aim(car);
@@ -3602,8 +4012,9 @@ function playEngineTransition(car,s,clip,driverId){
  const voices=[],at=chassisPoint(car,s,[0,.70,profileFor(car).front*.58]);
  const occupants=engineOccupants(car),heard=new Set();
  const gliStart=clip===START_ENGINE_SOUND&&car.typeId==="xiyi_jetta:gli_2025";
- const local=clip===START_ENGINE_SOUND?NS+(gliStart?"gli_engine_start_cabin":"engine_start_cabin"):clip===CRANK?CRANK:NS+"engine_stop_cabin";
- const outside=gliStart?NS+"gli_engine_start":clip===CRANK?NS+"ignition_buzz_exterior":clip;
+ const gliStop=clip===STOP_ENGINE_SOUND&&car.typeId==="xiyi_jetta:gli_2025";
+ const local=clip===START_ENGINE_SOUND?NS+(gliStart?"gli_engine_start_cabin":"engine_start_cabin"):clip===CRANK?CRANK:NS+(gliStop?"gli_engine_stop_cabin":"engine_stop_cabin");
+ const outside=gliStart?NS+"gli_engine_start":gliStop?NS+"gli_engine_stop":clip===CRANK?NS+"ignition_buzz_exterior":clip;
  const level=clip===CRANK?.71:.88;
  // A personal 2D clip mirrors the proven idle route. Never rely solely
  // on a cached camera/seat record or the listener's world-space distance.
@@ -3646,7 +4057,18 @@ function deliverEngineStart(car,s,now){
 function finishEngineAudio(car,s){
  // A cancelled crank is not a shutdown. Do not emit a tail for an unlit engine.
  if(!engineLoopReady(s,system.currentTick))return;
+ const gli=car.typeId==="xiyi_jetta:gli_2025";
+ if(gli&&s.engineStopSoundAt!==undefined)return;
  s.engineStopSoundAt=system.currentTick;
+ // The GLI shutdown recording includes naturally decaying engine RPM. Stop
+ // any fallback voice that cannot fade; fade-capable handles retain the
+ // brief three-tick crossfade rather than playing two engines at full level.
+ if(gli){
+  const row=sound.get(car.id);
+  for(const v of row?.listeners?.values()??[])if(v.fallback&&typeof v.handle?.setVolume!=="function"&&typeof v.handle?.stop==="function"){
+   try{v.handle.stop();v.handle=undefined;}catch{}
+  }
+ }
  s.engineStopVoices=playEngineTransition(car,s,STOP_ENGINE_SOUND);
 }
 const ENGINE_START_CUE_TICKS=18;
@@ -3784,7 +4206,7 @@ function toggleIgnition(p,car,s){
  // Stop is possible without a key; starting is a bearer-key action.
  if(s.phase==="running"||s.phase==="starting"){
   s.lastIgnitionClick=now;
-  abortIgnition(s);finishEngineAudio(car,s);saveFuel(car,s);s.phase="off";s.speedCommand=0;s.beamFlashUntil=undefined;
+  beginGliShutdownLamps(car,s);abortIgnition(s);finishEngineAudio(car,s);saveFuel(car,s);s.phase="off";s.speedCommand=0;s.beamFlashUntil=undefined;
   car.triggerEvent(NS+"lock_drive");syncElectrical(car,s);
   saveIgnitionState(car,"return");
   const returned=returnParkedIgnitionKey(car,s);
@@ -3808,7 +4230,7 @@ function toggleIgnition(p,car,s){
  saveIgnitionState(car,"on");
  s.lastIgnitionClick=now;
  loadDriverConfig(car,s);
- s.driver=p.id;s.coasting=false;s.phase="starting";s.startedAt=now;s.speedCommand=0;
+ s.driver=p.id;s.coasting=false;s.phase="starting";s.startedAt=now;s.speedCommand=0;s.resumedEngineAudio=false;
  car.triggerEvent(NS+"lock_drive");syncElectrical(car,s);startIgnition(car,s,p.id);
  actionHint(p,"ignition_starting");return true;
 }
@@ -3867,7 +4289,7 @@ function setHeadlightControl(car,s,which,p){
  const next=mode!==0&&!loadReliefPowered(s)?0:cycleLightMode(mode,car);
  if(next!==0&&!requireRunning(p,s))return;
  if(now-(s.lastLightControl??-99)<5)return;
- s.lastLightControl=now;s.lightSwitch=next;s.beamFlashUntil=undefined;
+ s.lastLightControl=now;s.lightSwitch=next;s.beamFlashUntil=undefined;if(next===0)setGliShutdownDeadline(car,s,0);
  syncElectrical(car,s);saveDriverConfig(car,s,{light:next});
  actionHint(p,next===0?"all_lights_off_done":next===1?"cycle_low_active":
     next===2?"cycle_high_active":next===4?"cycle_low_fog_active":"cycle_high_fog_active");
@@ -3937,9 +4359,17 @@ function openSpray(p,car,s){
   token.applying=true;
   try{
    if(car.id!==token.carId||car.typeId!==token.carType||!palette.styles.includes(style)||!sprayEligible(p,car)||!holdingSpray(p))return;
+   // A same-colour confirmation is a no-op. Play only after a real set succeeded.
+   if(paintIndex(car)===style)return;
    const state=cars.get(car.id)?.s;
    if(state){ensureHealth20(car,state);syncDamageVisual(car,state,style);}
    else {const packed=car.getProperty(NS+"paint_style");car.setProperty(NS+"paint_style",Number.isFinite(packed)?Math.floor(packed/7)*7+style:style);}
+   // Entity property writes become readable next tick. Verify the applied colour
+   // and emit exactly one short spatial effect for all players near the vehicle.
+   system.runTimeout(()=>{try{
+    if(!car.isValid||paintIndex(car)!==style)return;
+    const at=car.location;car.dimension.playSound(NS+"paint_spray",{x:at.x,y:at.y+.8,z:at.z},{volume:.84,pitch:1});
+   }catch{}},2);
   }catch(err){console.warn("[Vehicle paint] "+err);}
   finally{close();}
  };
@@ -4139,9 +4569,59 @@ function updateRolloverCamera(p,car,seat,r){
   if(String(err).indexOf("blocked temporary camera")<0)console.warn("[Santana rollover camera] "+err);
  }
 }
+// Bedrock exposes pitch/yaw only. A settled rollover gets a temporary door
+// overview, not a purported upside-down camera or redirected interaction ray.
+function rescueCameraPose(car,s,door){
+ const q=innerDoorPoint(car,s,door),a=aim(car),o=car.location;
+ const side=door.endsWith("_l")?-1:1;
+ const n=localRollVector(side,0,s.overturned);
+ const positions=[[n.x*2.2,Math.max(.65,n.y*2.2+.75),0],
+   [n.x*1.5,1.8,0],[side*2.5,2.4,0],[-side*2.5,2.4,0],[0,2.7,.7],[0,2.7,-.7]];
+ for(const [x,y,z] of positions){
+  const location={x:q.x+x*a.right.x+z*a.forward.x,y:Math.max(q.y+y,o.y+.65),z:q.z+x*a.right.z+z*a.forward.z};
+  if(!rolloverCameraSafe(car,location)||!rolloverCameraSafe(car,q))continue;
+  const d={x:q.x-location.x,y:q.y-location.y,z:q.z-location.z},dist=Math.hypot(d.x,d.y,d.z);
+  if(dist<.3)continue;
+  try{
+   const hit=car.dimension.getBlockFromRay(location,{x:d.x/dist,y:d.y/dist,z:d.z/dist},
+    {maxDistance:Math.ceil(dist),includeLiquidBlocks:true,includePassableBlocks:false});
+   if(hit?.block){const b=hit.block.location,f=hit.faceLocation??{x:.5,y:.5,z:.5};
+    const along=(b.x+f.x-location.x)*d.x/dist+(b.y+f.y-location.y)*d.y/dist+(b.z+f.z-location.z)*d.z/dist;
+    if(along<=dist+.03)continue;
+   }
+   return {location,facingLocation:q};
+  }catch{}
+ }
+ // A buried door cannot be shown through a solid block. Keep native view;
+ // the explicit escape input is independent of the camera and clicked ray.
+}
+function updateRescueCamera(p,car,seat,door,s){
+ let view=rolloverViews.get(p.id),now=system.currentTick;
+ if(!view?.rescue||view.car!==car.id||view.door!==door){
+  clearRolloverCamera(p);clearChase(p);saveCabinMode(p,"vanilla");
+  view={rescue:true,car:car.id,door,lastHint:-Infinity};rolloverViews.set(p.id,view);
+ }
+ if(now-view.lastHint>=80&&now-(lastVehicleHint.get(p.id)??-999)>=30){
+  actionHint(p,"rollover_rescue");view.lastHint=now;
+ }
+ const pos=car.location,yaw=car.getRotation().y;
+ if(view.tick!==undefined&&now-view.tick<4)return;
+ const old=view.origin;
+ if(old&&Math.hypot(pos.x-old.x,pos.y-old.y,pos.z-old.z)<.045&&Math.abs(yaw-view.yaw)<.5&&view.roll===s.overturned&&now-view.tick<40)return;
+ const pose=rescueCameraPose(car,s,door);
+ view.tick=now;view.origin={...pos};view.yaw=yaw;view.roll=s.overturned;
+ if(!pose){if(savedBool(p,rolloverOwn)){try{p.camera.clear();saveBool(p,rolloverOwn,false);}catch{}}return;}
+ const prev=view.pose;
+ if(prev&&savedBool(p,rolloverOwn)&&Math.hypot(prev.location.x-pose.location.x,prev.location.y-pose.location.y,prev.location.z-pose.location.z)<.03&&Math.hypot(prev.facingLocation.x-pose.facingLocation.x,prev.facingLocation.y-pose.facingLocation.y,prev.facingLocation.z-pose.facingLocation.z)<.03)return;
+ try{p.camera.setCamera(NS+"trailing_camera",{...pose,easeOptions:{easeTime:.18,easeType:"Linear"}});
+  saveBool(p,rolloverOwn,true);view.pose=pose;
+ }catch{try{p.camera.clear();saveBool(p,rolloverOwn,false);}catch{}}
+}
+function rescueSeatState(car){const s=cars.get(car.id)?.s;return s&&(s.rollover||s.overturned)?s:undefined;}
 function updateSeatCamera(p,car,seat,door){
  clearCockpit(p);
- const mode=cabinMode(p),r=cars.get(car.id)?.s.rollover;
+ const state=cars.get(car.id)?.s,mode=cabinMode(p),r=state?.rollover;
+ if(!r&&state?.overturned){updateRescueCamera(p,car,seat,door,state);return;}
  if(r&&!r.recovery&&mode!=="chase"){updateRolloverCamera(p,car,seat,r);return;}
  clearRolloverCamera(p);
  if(mode==="chase"&&door==="door_front_l")updateChase(p,car,seat);
@@ -4178,13 +4658,12 @@ function queueNativeHandRestore(p){
  if(!ride||ride.door!=="door_front_l"||cabinMode(p)!=="vanilla")return;
  const token=(ride.nativeHandsEpoch??0)+1;
  ride.nativeHandsEpoch=token;
- for(const delay of [2,8])system.runTimeout(()=>{
+ for(const delay of [2])system.runTimeout(()=>{
   try{
    if(!p.isValid||onboard.get(p.id)!==ride||ride.nativeHandsEpoch!==token||
       cabinMode(p)!=="vanilla"||savedBool(p,chaseOwn)||savedBool(p,rolloverOwn)||!stillDriver(p,ride.car,ride.seat))return;
-   playNativeDriverHands(p);
-   ride.handSteerBin=undefined;
-   syncSteeringHands(p,ride.car,ride);
+   ride.nativeHandsNext=0;ride.nativePoseNext=0;ride.nativeViewBin=undefined;
+   syncNativeHandView(p,ride.car,ride);
   }catch(err){console.warn("[Santana native hands restore] "+err);}
  },delay);
 }
@@ -4312,48 +4791,134 @@ function releaseTouchDash(p){
  // Only a pending vehicle overlay we own needs closure.
  try{if(typeof uiManager!=="undefined")uiManager.closeAllForms(p);}catch{}
 }
+
+const hudEditors=new Map(), suppressRaceHud=new Set();
+const hudLabel=k=>({translate:"xiyi.vehicle.hud.custom."+k});
+function releaseHudEditor(p){
+ const token=hudEditors.get(p.id);if(!token)return;
+ hudEditors.delete(p.id);
+ try{token.form?.close();}catch{}
+}
+function openHudEditor(p,car,seat,door){
+ if(hudEditors.has(p.id)||!sameSeat(p,car,seat,door))return;
+ const token={form:undefined,screen:0};hudEditors.set(p.id,token);
+ const valid=()=>hudEditors.get(p.id)===token&&sameSeat(p,car,seat,door);
+ const finish=()=>{if(hudEditors.get(p.id)===token){hudEditors.delete(p.id);const dash=touchDash.get(p.id);if(dash)dash.due=system.currentTick+6;}};
+ const replace=(draw)=>{
+  if(!valid()){finish();return;}
+  const stamp=++token.screen;
+  try{token.form?.close();}catch{}
+  system.runTimeout(()=>{
+   if(!valid()||stamp!==token.screen){if(!valid())finish();return;}
+   try{
+    const form=draw();token.form=form;
+    form.show().catch(err=>console.warn("[Vehicle HUD settings] "+err)).finally(()=>{if(stamp===token.screen)finish();});
+   }catch(err){console.warn("[Vehicle HUD settings] "+err);finish();}
+  },3);
+ };
+ const num=v=>new ObservableNumber(v,{clientWritable:true});
+ const buttonLabel=id=>hudLabel("button."+id);
+ function menu(){
+  replace(()=>{
+   const form=new CustomForm(p,hudLabel("title")).closeButton();
+   const config=loadHudLayout(p);
+   for(const id of HUD_ACTIONS){
+    form.button(buttonLabel(id),()=>{if(valid())edit(id);});
+   }
+   form.button(hudLabel("reset_all"),()=>{if(!valid())return;saveHudLayout(p,defaultHudLayout());finish();try{token.form?.close();}catch{}});
+   return form;
+  });
+ }
+ function edit(id){
+  replace(()=>{
+   const current=loadHudLayout(p),entry=current.buttons[id],form=new CustomForm(p,buttonLabel(id)).closeButton();
+   if(id==="settings"){
+    const quick=num(current.quick),top=num(HUD_SIZES.indexOf(current.topSize));
+    form.dropdown(hudLabel("quick_perspective"),quick,[{label:hudLabel("off"),value:0},{label:hudLabel("on"),value:1}]);
+    form.dropdown(hudLabel("native_top_size"),top,HUD_SIZES.map((v,i)=>({label:hudLabel("native_size."+i),value:i})));
+    form.button(hudLabel("apply"),()=>{if(!valid())return;saveHudLayout(p,{...loadHudLayout(p),quick:Math.round(quick.getData()),topSize:HUD_SIZES[Math.round(top.getData())]??18});finish();try{token.form?.close();}catch{}});
+    form.button(hudLabel("back"),()=>{if(valid())menu();});
+    return form;
+   }
+
+   // Use real safe-cell indices. Changing an occupied position swaps buttons, never stacks them.
+   const slots=HUD_SLOTS.filter(s=>s!==6);const slot=num(slots.indexOf(entry.slot)),size=num(HUD_SIZES.indexOf(entry.size)),opacity=num(HUD_OPACITIES.indexOf(entry.opacity));
+   form.dropdown(hudLabel("position"),slot,slots.map((s,i)=>({label:hudLabel("slot."+s),value:i})));
+   form.dropdown(hudLabel("size"),size,HUD_SIZES.map((v,i)=>({label:String(v),value:i})));
+   form.dropdown(hudLabel("opacity"),opacity,HUD_OPACITIES.map((v,i)=>({label:v+"%",value:i})));
+   form.button(hudLabel("apply"),()=>{if(!valid())return;saveHudLayout(p,changeHudButton(loadHudLayout(p),id,{slot:slots[Math.round(slot.getData())]??entry.slot,size:HUD_SIZES[Math.round(size.getData())]??entry.size,opacity:HUD_OPACITIES[Math.round(opacity.getData())]??entry.opacity}));finish();try{token.form?.close();}catch{}});
+   form.button(hudLabel("reset_one"),()=>{if(!valid())return;saveHudLayout(p,changeHudButton(loadHudLayout(p),id,defaultHudLayout().buttons[id]));menu();});
+   form.button(hudLabel("back"),()=>{if(valid())menu();});
+   return form;
+  });
+ }
+ menu();
+}
+
+function hotbarSignature(p){try{const slot=p.selectedSlotIndex,item=p.getComponent("minecraft:inventory")?.container?.getItem(slot);return JSON.stringify([slot,item?.typeId??"",item?.amount??0]);}catch{return "";}}
+function pauseForHotbar(p,dash){dash.hotbarPause={signature:hotbarSignature(p),started:system.currentTick};dash.quiet=true;actionHint(p,"hotbar_release_hint");}
+function resumeAfterHotbar(p,dash){if(!dash.hotbarPause||system.currentTick-dash.hotbarPause.started<4)return;if(hotbarSignature(p)!==dash.hotbarPause.signature){dash.hotbarPause=undefined;dash.quiet=false;dash.due=system.currentTick+8;}}
 function openMobileControls(p,car,seat,s){
  const door=playerSeat(p).door, driver=door==="door_front_l";
- if(!door||mobilePanels.has(p.id)||!sameSeat(p,car,seat,door))return;
+ if(!door||hudEditors.has(p.id)||mobilePanels.has(p.id)||!sameSeat(p,car,seat,door))return;
  const dash=dashState(p,seat,door),token={};
+ if(dash.hotbarPause&&dash.quiet)return;
+ dash.hotbarPause=undefined;
  mobilePanels.set(p.id,token);
  const view=new ActionFormData().title(!driver?"xiyi_santana:touch_passenger_exit":dash.collapsed?"xiyi_santana:touch_controls_collapsed":"xiyi_santana:touch_controls");
  loadDriverConfig(car,s);
  const mode=lightSwitch(car,s),turn=turnSwitch(car,s);
- const actions=[];
- if(driver){actions.push(undefined);view.button("", "textures/ui/"+(dash.collapsed?"dropdown_chevron":"dropdown_chevron_up"));}
- const add=(label,action)=>{view.button(controlText(label));actions.push(action);};
+ const active=[];
+ const icon=(id)=>"textures/ui/xiyi_vehicle/touch/"+id;
+ if(driver)active.push({id:"collapse",icon:icon(dash.collapsed?"s_expand":"s_collapse"),action:()=>{dash.collapsed=!dash.collapsed;saveBool(p,collapsedChoice,dash.collapsed);}});
+ const add=(id,label,glyph,action)=>{active.push({id,icon:icon(glyph),action});};
  if(driver&&!dash.collapsed){
-  add(car.getProperty(NS+"hazard_on")?"hazard_disable":"hazard_enable",()=>toggleHazard(car,s,p));
-  add(s.selector===-1?"panel_gear_d":"panel_gear_r",()=>shiftDriver(p,car,s));
-  // The label previews the next detent of the same dashboard control.
-  add(lightCycleLabel(s,mode,car),()=>setHeadlightControl(car,s,"cycle",p));
-  add("beam_flash",()=>setHeadlightControl(car,s,"flash",p));
-  add(wiperSwitch(s)?"wiper_disable":"wiper_enable",()=>toggleWiper(car,s,p));
-  add(turn===-1?"turn_off":"turn_left",()=>toggleTurn(car,s,-1,p));
-  add(turn===1?"turn_off":"turn_right",()=>toggleTurn(car,s,1,p));
-  add(nextCabinMode(p,true)==="chase"?"camera_chase":"camera_interior",()=>toggleCabinCamera(p,car,seat));
-  add(s.phase==="running"||s.phase==="starting"||insertedIgnitionKey(car)?"ignition_stop":"ignition_start",()=>toggleIgnition(p,car,s));
-  add("horn",()=>honk(p,car,s));
+  // One real native form collection; square icons never create an independent input layer.
+  add("left",turn===-1?"turn_off":"turn_left",turn===-1?"n_left_on":"n_left",()=>toggleTurn(car,s,-1,p));
+  add("right",turn===1?"turn_off":"turn_right",turn===1?"n_right_on":"n_right",()=>toggleTurn(car,s,1,p));
+  const hazard=car.getProperty(NS+"hazard_on");
+  add("hazard",hazard?"hazard_disable":"hazard_enable",hazard?"l_hazard_on":"l_hazard",()=>toggleHazard(car,s,p));
+  const lightIcon=({0:"n_light_off",1:"n_light_low",2:"n_light_high",3:"n_light_position",4:"n_light_low_fog",5:"n_light_high_fog"})[mode]??"n_light_off";
+  add("light",lightCycleLabel(s,mode,car),lightIcon,()=>setHeadlightControl(car,s,"cycle",p));
+  add("flash","beam_flash","n_flash",()=>setHeadlightControl(car,s,"flash",p));
+  add("wiper",wiperSwitch(s)?"wiper_disable":"wiper_enable",wiperSwitch(s)?"n_wiper_on":"n_wiper",()=>toggleWiper(car,s,p));
+  add("gear",s.selector===-1?"panel_gear_d":"panel_gear_r",s.selector===-1?"l_gear_r":"l_gear_d",()=>shiftDriver(p,car,s));
+  const ignition=s.phase==="running"||s.phase==="starting"||insertedIgnitionKey(car);
+  add("ignition",ignition?"ignition_stop":"ignition_start",ignition?"l_ignition_on":"l_ignition_off",()=>toggleIgnition(p,car,s));
+  add("horn","horn","l_horn",()=>honk(p,car,s));
+  const chase=nextCabinMode(p,true)==="chase";
+  add("camera",chase?"camera_chase":"camera_interior",cabinMode(p)==="chase"?"n_camera_chase":"n_camera_interior",()=>toggleCabinCamera(p,car,seat));
  }
- add("door_open_exit",()=>requestDoorExit(p,car,seat,door));
+ add("exit","door_open_exit","l_exit",()=>requestDoorExit(p,car,seat,door));
+ active.push({id:"settings",icon:icon("n_settings"),action:()=>openHudEditor(p,car,seat,door)});
+ const cells=hudButtons(loadHudLayout(p),active);
+ for(const cell of cells){if(cell)view.button(cell.style,cell.icon);else view.button("");}
+
  view.show(p).then(r=>{
   token.settled=true;
   if(mobilePanels.get(p.id)!==token||!sameSeat(p,car,seat,door))return;
   if(r.canceled){
    const busy=String(r.cancelationReason??"").toLowerCase().includes("busy");
    if(busy&&dash.retries<4){dash.retries++;dash.due=system.currentTick+18;}
-   else{dash.retries=0;dash.due=system.currentTick+40;}
+   else{dash.retries=0;dash.quiet=true; // honor explicit/native close; do not steal inventory focus by reopening.
+    dash.due=system.currentTick+4;}
    return;
   }
   dash.retries=0;dash.due=system.currentTick+5;
-  if(driver&&r.selection===0){dash.collapsed=!dash.collapsed;saveBool(p,collapsedChoice,dash.collapsed);return;}
-  actions[r.selection]?.();
+  cells[r.selection]?.action?.();
  }).catch(err=>{token.settled=true;dash.due=system.currentTick+100;if(p.isValid)console.warn("[Santana touch controls] "+err);})
  .finally(()=>{if(mobilePanels.get(p.id)===token)mobilePanels.delete(p.id);});
 }
 system.beforeEvents?.startup?.subscribe(({customCommandRegistry:r})=>{
  if(!r)return;
+ try{r.registerCommand({name:NS+"hud_test",description:"Toggle instruments for input diagnosis while keeping vehicle controls",permissionLevel:0,cheatsRequired:false},origin=>{const p=origin.sourceEntity;if(p?.typeId!=="minecraft:player")return {status:1};system.run(()=>{if(suppressRaceHud.has(p.id)){suppressRaceHud.delete(p.id);p.sendMessage("Vehicle instruments enabled");}else{suppressRaceHud.add(p.id);raceHud.leave(p,system.currentTick);for(const dt of [4,12])system.runTimeout(()=>{if(p.isValid&&suppressRaceHud.has(p.id))raceHud.leave(p,system.currentTick);},dt);p.sendMessage("Vehicle instruments temporarily hidden; control panel still active.");}});return {status:0};});}catch(err){console.warn("[Vehicle HUD test] "+err);}
+ try{r.registerCommand({name:NS+"hud_controls",description:"Reopen vehicle touch controls",permissionLevel:0,cheatsRequired:false},origin=>{const p=origin.sourceEntity;if(p?.typeId!=="minecraft:player")return {status:1};const {car,seat,door}=playerSeat(p);if(!car||!seat||!door)return {status:1,message:"Please sit in a vehicle first."};system.run(()=>{if(!sameSeat(p,car,seat,door))return;const dash=dashState(p,seat,door);dash.quiet=false;dash.due=system.currentTick;const state=cars.get(car.id)?.s;if(state?.ready)openMobileControls(p,car,seat,state);});return {status:0};});}catch(err){console.warn("[Vehicle HUD controls command] "+err);}
+ try{r.registerCommand({name:NS+"hud_settings",description:"Open vehicle HUD customization",permissionLevel:0,cheatsRequired:false},origin=>{
+  const p=origin.sourceEntity;if(p?.typeId!=="minecraft:player")return {status:1,message:"Players only."};
+  const {car,seat,door}=playerSeat(p);if(!car||!door)return {status:1,message:"Please sit in a vehicle first."};
+  system.run(()=>{if(sameSeat(p,car,seat,door)){releaseTouchDash(p);openHudEditor(p,car,seat,door);}});
+  return {status:0};
+ });}catch(err){console.warn("[Vehicle HUD settings command] "+err);}
  try{r.registerCommand({name:NS+"vehicle_camera",description:"Switch vehicle driver camera",permissionLevel:0,cheatsRequired:false},origin=>{
   const p=origin.sourceEntity;
   if(p?.typeId!=="minecraft:player"||playerSeat(p).door!=="door_front_l")
@@ -4366,6 +4931,12 @@ system.beforeEvents?.startup?.subscribe(({customCommandRegistry:r})=>{
   });
   return {status:0};
  });}catch(err){console.warn("[Santana camera command] "+err);}
+ try{r.registerCommand({name:NS+"rescue_exit",description:"Pull your jammed door after a rollover",permissionLevel:0,cheatsRequired:false},origin=>{
+  const p=origin.sourceEntity;if(p?.typeId!=="minecraft:player")return {status:1};
+  const {car,seat,door}=playerSeat(p);if(!car||!seat||!door||!rescueSeatState(car))return {status:1,message:"Only available for a seated rollover occupant."};
+  system.run(()=>{if(sameSeat(p,car,seat,door)&&rescueSeatState(car))requestDoorExit(p,car,seat,door);});
+  return {status:0};
+ });}catch(err){console.warn("[Santana rescue command] "+err);}
 });
 const shiftCameraEdges=new Map();
 function shiftCameraDesktop(p){
@@ -4387,11 +4958,13 @@ function shiftCameraEdge(p,car,seat,pressed,source){
  if(source==="event")row.pressEvent=now;
  if(row.down||now-row.last<3){row.down=true;return false;}
  row.down=true;row.last=now;
- toggleCabinCamera(p,car,seat);
+ const rescue=rescueSeatState(car);
+ if(rescue){const live=playerSeat(p);if(!rescue.rollover&&live.car?.id===car.id&&live.seat?.id===seat.id&&live.door)requestDoorExit(p,car,seat,live.door);else if(rescue.rollover)actionHint(p,"righting_wait");}
+ else toggleCabinCamera(p,car,seat);
  return true;
 }
 function pollShiftCamera(p,car,seat,door){
- if(door!=="door_front_l"||!shiftCameraDesktop(p)){shiftCameraEdges.delete(p.id);return;}
+ if((door!=="door_front_l"&&!rescueSeatState(car))||!shiftCameraDesktop(p)){shiftCameraEdges.delete(p.id);return;}
  let pressed=false;
  try{pressed=p.inputInfo.getButtonState("Sneak")==="Pressed";}catch{}
  try{pressed=pressed||p.isSneaking===true;}catch{}
@@ -4407,7 +4980,7 @@ world.afterEvents?.playerButtonInput?.subscribe(ev=>{
   }
   if(ev.button!=="Sneak")return;
   const {seat,door,car}=playerSeat(p);
-  if(!car||!seat||door!=="door_front_l"||!shiftCameraDesktop(p))return;
+  if(!car||!seat||!door||(door!=="door_front_l"&&!rescueSeatState(car))||!shiftCameraDesktop(p))return;
   shiftCameraEdge(p,car,seat,ev.newButtonState==="Pressed","event");
  }catch(err){console.warn("[Santana view button] "+err);}
 });
@@ -4764,13 +5337,21 @@ world.beforeEvents?.playerInteractWithBlock?.subscribe(ev=>{
 });
 
 function seatClickIntent(p,car,target,type){
- if(!nativeSeats.enabled(car)||p.isSneaking||riddenEntity(p))return;
+ if(!nativeSeats.enabled(car)||p.isSneaking)return;
+ const mount=riddenEntity(p),predicted=mount?.id===car.id&&!nativeSeats.role(car,p);
+ if(mount&&!predicted)return;
  const directSeat=SEAT_IDS[type], directDoor=DOOR_IDS[type];
  if(directDoor&&FOLLOW_TARGETS[target.typeId])return;
- const hit=!directSeat&&!directDoor?section(p,car):undefined;
- const door=directSeat??directDoor??hit?.key;
+ // A client-predicted mount already moved the eye position into seat 0,
+ // so never re-project this changed viewpoint onto the driver's door.
+ const hit=!predicted&&!directSeat&&!directDoor?section(p,car):undefined;
+ let door=directSeat??directDoor??hit?.key;
+ if(predicted&&!door){
+  const open=nativeSeats.slots.filter(k=>car.getProperty(NS+k)&&!nativeSeats.taken(car,k,p));
+  if(open.length===1)door=open[0];
+ }
  if(!door||door==="trunk"||!car.getProperty(NS+door))return;
- if(directSeat||openDoorAim(p,car,door)==="seat"||(!directDoor&&hit?.seat))return door;
+ if(directSeat||predicted||openDoorAim(p,car,door)==="seat"||(!directDoor&&hit?.seat))return door;
 }
 world.beforeEvents.playerInteractWithEntity.subscribe(ev=>{
  const target=ev.target, type=sourceType(target), car=getCar(target);
@@ -4778,11 +5359,14 @@ world.beforeEvents.playerInteractWithEntity.subscribe(ev=>{
  const p=ev.player;
  // Capture ride context at input time, not after a scheduled dismount.
  const mountedAtClick=riddenEntity(p)?.id;
- let keySnapshot, fuelSnapshot, gunSnapshot, wrenchSnapshot;
- try{keySnapshot=heldKey(p);fuelSnapshot=fuelCanHeld(p);gunSnapshot=fuelGunHeld(p);wrenchSnapshot=wrenchHeld(p);}catch{}
+ let keySnapshot, fuelSnapshot, gunSnapshot, wrenchSnapshot,keyAtClick=false,emptyAtClick=false;
+ try{keySnapshot=heldKey(p);keyAtClick=!!keySnapshot||isCarKey(ev.itemStack);emptyAtClick=!ev.itemStack&&emptyMainHand(p);fuelSnapshot=fuelCanHeld(p);gunSnapshot=fuelGunHeld(p);wrenchSnapshot=wrenchHeld(p);}catch{}
  let intendedSeat,capturedGliStalk,capturedGliLight,capturedGliHazard,capturedSantanaControl;
  try{
   intendedSeat=seatClickIntent(p,car,target,type);
+ // Store pure in-memory intent during the read-only before event, before
+ // native prediction or update() can observe an unrequested first rider.
+ if(intendedSeat&&!keySnapshot&&!fuelSnapshot&&!gunSnapshot&&!wrenchSnapshot&&!lockedCar(car))nativeSeats.reserve(car,p,intendedSeat);
   if(car.typeId===NS+"santana"&&mountedAtClick){const live=playerSeat(p),state=cars.get(car.id)?.s;if(state&&live.car?.id===car.id&&live.door==="door_front_l")capturedSantanaControl=santanaCabinAim(p,car,state);}
   if(car.typeId==="xiyi_jetta:gli_2025"&&mountedAtClick){const live=playerSeat(p),state=cars.get(car.id)?.s;if(state&&live.car?.id===car.id&&live.door==="door_front_l"){capturedGliStalk=gliPlaqueHit(p,car,state)?.type;capturedGliLight=gliHeadlightAim(p,car,state);capturedGliHazard=hazardFaceDistance(p,car,state)!==undefined;}}
  }catch{}
@@ -4822,10 +5406,12 @@ world.beforeEvents.playerInteractWithEntity.subscribe(ev=>{
     const live=playerSeat(p);
     // Some client mount paths reserve the first slot before the scheduled
     // handler. Use the captured outside target; never infer driver from it.
-    if(intendedSeat&&!mountedAtClick&&mounted.id===car.id&&!nativeSeats.pending(p)){
-     boardSeat(p,car,intendedSeat,()=>{joinGrace.delete(p.id);saveSeat(p,car,intendedSeat);if(car.getProperty(NS+intendedSeat))toggle(car,intendedSeat);actionHint(p,"board_"+intendedSeat);});
+    if(intendedSeat&&nativeSeats.hasIntent(car,p)&&mounted.id===car.id&&(!mountedAtClick||!live.door)&&!nativeSeats.pending(p)){
+     boardSeat(p,car,intendedSeat,assigned=>{joinGrace.delete(p.id);saveSeat(p,car,assigned);if(car.getProperty(NS+intendedSeat))toggle(car,intendedSeat);actionHint(p,"board_"+assigned);});
      return;
     }
+    // In a settled rollover a real matching door click must not be intercepted by the steering controls.
+    if(state.overturned&&live.car?.id===car.id&&live.door&&(DOOR_IDS[type]===live.door||looksAtInnerDoor(p,car,state,live.door)||(emptyAtClick&&savedBool(p,rolloverOwn)&&rolloverViews.get(p.id)?.rescue===true))){requestDoorExit(p,car,live.seat,live.door);return;}
     const aimedStalk=live.car?.id===car.id&&live.door==="door_front_l"?(capturedGliStalk??preciseStalkTarget(p,car,state)):undefined;
      const explicitStalk=live.door==="door_front_l"&&stalkAction(type)!==undefined;
      const santanaControl=car.typeId===NS+"santana"&&live.car?.id===car.id&&live.door==="door_front_l"?(capturedSantanaControl??santanaCabinAim(p,car,state)):undefined;
@@ -4837,7 +5423,8 @@ world.beforeEvents.playerInteractWithEntity.subscribe(ev=>{
      requestDoorExit(p,car,live.seat,live.door);return;
     }
     if(stillDriver(p,car,mounted)){
-     if(santanaControl){runSantanaCabinControl(santanaControl,p,car,state);return;}
+     if(keyAtClick&&(type===IGNITION||type===IGNITION_LOCK||santanaControl===IGNITION||santanaControl===IGNITION_LOCK||looksAtWheelKey(p,car,state)||(gliDriver?looksAtGliCabinControl(p,car,state,IGNITION):looksAtIgnition(p,car,state)))){physicalWheelControl(p,car,state,keyAtClick,emptyAtClick);return;}
+     if(santanaControl){runSantanaCabinControl(santanaControl,p,car,state,keyAtClick,emptyAtClick);return;}
      // Explicit GLI knob input takes precedence over broad cabin rays.
      // A touch on the physical lever also shifts; the separate touch panel
      // retains its existing gear button.
@@ -4850,6 +5437,7 @@ world.beforeEvents.playerInteractWithEntity.subscribe(ev=>{
      const rayStalk=aimedStalk??preciseStalkTarget(p,car,state);
      const stalkTarget=rayStalk??(stalkAction(type)!==undefined&&(!profileFor(car).wheelPlaques||eligibleTouchPlayer(p))?type:undefined);
      if(stalkTarget){
+      if(stalkTarget===TURN_UPPER||stalkTarget===TURN_LOWER){runStalkAction(stalkTarget,p,car,state);return;}
       if(gliDriver&&rayStalk){runStalkAction(rayStalk,p,car,state);return;}
       if(eligibleTouchPlayer(p)){dashState(p,mounted).quiet=false;openMobileControls(p,car,mounted,state);}
       else runStalkAction(stalkTarget,p,car,state);
@@ -4861,9 +5449,7 @@ world.beforeEvents.playerInteractWithEntity.subscribe(ev=>{
      const gliPrecise=!!profileFor(car).headSize, touchCabin=eligibleTouchPlayer(p);
       const hornAim=gliPrecise?looksAtGliCabinControl(p,car,state,IGNITION):looksAtIgnition(p,car,state);
       if((type===IGNITION&&(!gliPrecise||touchCabin||hornAim))||(hornAim&&(!explicitCabin||holdingMatchingKey(p,car)))){
-      if(holdingMatchingKey(p,car)||(state.phase==="off"&&insertedIgnitionKey(car)?.holder===p.id))toggleIgnition(p,car,state);
-      else if(heldKey(p))actionHint(p,"ignition_key_required");
-      else honk(p,car,state);
+      physicalWheelControl(p,car,state,keyAtClick,emptyAtClick);
       return;
      }
      const hazardAim=gliPrecise?looksAtGliCabinControl(p,car,state,HAZARD):looksAtCabinTarget(p,car,profileFor(car).hazard);
@@ -4899,7 +5485,7 @@ world.beforeEvents.playerInteractWithEntity.subscribe(ev=>{
       (directSeat||aimAt==="seat"||(!directDoor&&hit?.seat));
    if(k==="trunk"||!board){toggle(car,k,p);return;}
    if(isWreck(state)){actionHint(p,"durability_empty");return;}
-   boardSeat(p,car,k,()=>{joinGrace.delete(p.id);saveSeat(p,car,k);if(car.getProperty(NS+k))toggle(car,k);actionHint(p,"board_"+k);});
+   boardSeat(p,car,k,assigned=>{joinGrace.delete(p.id);saveSeat(p,car,assigned);if(car.getProperty(NS+k))toggle(car,k);actionHint(p,"board_"+assigned);});
   }catch(e){console.warn("[Santana interact] "+e);}
  });
 });
@@ -4958,6 +5544,69 @@ function exitTapCount(s,door){
  if((s.impactUntil??0)>system.currentTick||s.collisionRebound||s.collisionSkid||s.crashAirborne)return 3;
  return 1;
 }
+// Door-specific, terrain-supported landing. Never search across to a different door.
+function doorExitCandidates(car,seat,door){
+ const a=aim(car),o=car.location,row=nativeSeats.slotPos(car,door);
+ let side=door.endsWith("_l")?-1:1;
+ const state=cars.get(car.id)?.s;
+ // On the roof, the physical left door is on the right of the upright
+ // chassis. Side rest uses the rolled handle's lateral location, while
+ // retaining the same logical door, ground and headroom validation.
+ if(state?.overturned&&!state.rollover){
+  const n=localRollVector(side,0,state.overturned);
+  if(Math.abs(n.x)>.5)side=Math.sign(n.x);
+  else{const q=innerDoorPoint(car,state,door),offset=(q.x-o.x)*a.right.x+(q.z-o.z)*a.right.z;if(Math.abs(offset)>.025)side=Math.sign(offset);}
+ }
+ const se=nativeSeats.enabled(seat)&&row?{x:o.x+row[2]*a.forward.x-row[0]*a.right.x,z:o.z+row[2]*a.forward.z-row[0]*a.right.z}:seat.location;
+ const fore=(se.x-o.x)*a.forward.x+(se.z-o.z)*a.forward.z;
+ const ox=a.right.x*side,oz=a.right.z*side,dim=car.dimension;
+ const minRadius=Math.max(1.69,(a.profile.halfWidth??1.1)+.46);
+ const opts={includeLiquidBlocks:true,includePassableBlocks:false};
+ const topAt=(x,z)=>{
+  const h=driveRay(dim,{x,y:o.y+1.45,z},{x:0,y:-1,z:0},{...opts,maxDistance:4});
+  if(!h?.block||h.face!=="Up"||h.block.isLiquid||drivePassable(h.block))return undefined;
+  const fy=h.faceLocation?.y;if(!Number.isFinite(fy))return undefined;
+  const y=h.block.location.y+(Math.abs(fy)<1e-6?1:fy);
+  return y>=o.y-1.65&&y<=o.y+1.35?y:undefined;
+ };
+ const result=[];
+ for(const extra of [0,.28,.55])for(const shift of [0,-.32,.32]){
+  try{
+   const radius=minRadius+extra,x=o.x+a.forward.x*(fore+shift)+ox*radius,z=o.z+a.forward.z*(fore+shift)+oz*radius;
+   const feet=[[0,0],[.29,.29],[-.29,.29],[.29,-.29],[-.29,-.29]];
+   const floors=feet.map(([dx,dz])=>topAt(x+dx,z+dz));
+   if(floors.some(v=>v===undefined))continue;
+   const floor=Math.max(...floors);if(floor-Math.min(...floors)>.51)continue;
+   const exit={x,y:floor+.025,z};
+   // Validate standing-height clearance across the complete player footprint.
+   const clear=feet.every(([dx,dz])=>[.075,.85,1.72].every(dy=>{
+    const b=dim.getBlock({x:x+dx,y:exit.y+dy,z:z+dz});
+    if(!b||b.isLiquid)return false;
+    if(b.isAir||drivePassable(b))return true;
+    // Partial ground blocks can legally contain feet above their collision top.
+    return !b.isSolid&&dy===.075&&Math.floor(floors[feet.findIndex(f=>f[0]===dx&&f[1]===dz)])===b.location.y;
+   }));
+   if(!clear)continue;
+   // Ensure the path at door sill height can reach the candidate without crossing a wall.
+   const startRadius=Math.max(.9,minRadius-.55),d=radius-startRadius;
+   let route=true;
+   for(const height of [.45,1.35]){
+    const start={x:o.x+a.forward.x*(fore+shift)+ox*startRadius,y:Math.max(o.y+.3,floor)+height,z:o.z+a.forward.z*(fore+shift)+oz*startRadius};
+    const hit=driveRay(dim,start,{x:ox,y:0,z:oz},{...opts,maxDistance:Math.ceil(d)});
+    if(hit?.block){
+     const bx=hit.block.location.x+(hit.face==="East"?1:hit.face==="West"?0:(hit.faceLocation?.x??.5)),bz=hit.block.location.z+(hit.face==="South"?1:hit.face==="North"?0:(hit.faceLocation?.z??.5));
+     const dist=(bx-start.x)*ox+(bz-start.z)*oz;
+     if(dist>=-.01&&dist<=d+.32){route=false;break;}
+    }
+   }
+   if(route)result.push({exit,ox,oz});
+  }catch{}
+ }
+ return result;
+}
+function blockedDoorExit(p){
+ try{p.onScreenDisplay.setActionBar({rawtext:[{text:"§e"} ,{translate:"action.interact.xiyi_santana.door_exit_blocked"}]});}catch{}
+}
 function requestDoorExit(p,car,seat,door){
  if(!sameSeat(p,car,seat,door))return false;
  const s=cars.get(car.id)?.s, t=system.currentTick;
@@ -4979,8 +5628,10 @@ function requestDoorExit(p,car,seat,door){
  try{
   const ride=seat.getComponent(RIDE);
   if(!ride?.getRiders().some(r=>r.id===p.id))return false;
-  const vel=car.getVelocity();
-  doorExitRequests.set(p.id,{seat,car,door,vx:vel.x,vz:vel.z,until:t+12});
+   const candidates=doorExitCandidates(car,seat,door);
+   // An absent calibrated landing is not a reason to refuse ejection; native placement is the fallback.
+   const vel=car.getVelocity();
+   doorExitRequests.set(p.id,{seat,car,door,vx:vel.x,vz:vel.z,until:t+12,candidates});
   ride.ejectRider(p);
    if(nativeSeats.enabled?.(car)&&seat.id===car.id)nativeSeats.forgetRole?.(car,p);
    return true;
@@ -5151,6 +5802,19 @@ function openAdminClaimForm(p,car,state,held){
  }
  showPage(0);
 }
+const VEHICLE_LOCK_DOORS=["door_front_l","door_front_r","door_rear_l","door_rear_r","trunk"];
+function vehicleReadyToLock(car,s,tick=system.currentTick){
+ return VEHICLE_LOCK_DOORS.every(k=>car.getProperty(NS+k)!==true&&(s.doorCloseUntil?.[k]??0)<=tick);
+}
+function confirmRemoteLock(car,s,locked,now=system.currentTick){
+ s.unlockFlashPulses=locked?1:2;s.unlockFlashPending=false;s.unlockFlashStart=now;
+ syncVehicleVisualFlags(car,s);
+ set(car,s,"hazard_filament",Math.round(hazardCycleFrame(0,car.typeId==="xiyi_jetta:gli_2025")*1024)/1024);
+ {
+  try{car.dimension.playSound(NS+"remote_horn",chassisPoint(car,s,[0,.83,profileFor(car).front*.9]),{volume:.56,pitch:1});}
+  catch{try{car.dimension.playSound(NS+"remote_horn",car.location,{volume:.56,pitch:1});}catch{}}
+ }
+}
 function useCarKey(p,car,state,snapshot){
  if(!p.isValid||!car.isValid||p.dimension.id!==car.dimension.id)return;
  const a=p.location,b=car.location;
@@ -5172,8 +5836,9 @@ function useCarKey(p,car,state,snapshot){
  }
  const refreshed=modernizeCarKey(held.item,car);if(refreshed!==held.item)try{held.inv.setItem(held.slot,refreshed);}catch{}
  const next=!lockedCar(car);
+ if(next&&!vehicleReadyToLock(car,state,now)){actionHint(p,"key_close_doors_first");return;}
  car.setDynamicProperty(KEY_LOCKED,next);
- if(!next){state.unlockFlashPending=true;state.unlockFlashStart=undefined;syncVehicleVisualFlags(car,state);}
+ confirmRemoteLock(car,state,next,now);
  actionHint(p,next?"key_locked":"key_unlocked");
 }
 // Native badge placement stays native. The confirmed block interaction and
@@ -5249,10 +5914,10 @@ function processKeyPlacements(){
 function unlockFlashAge(car,s,now){
  if(s.unlockFlashPending){s.unlockFlashPending=false;s.unlockFlashStart=now;}
  const age=s.unlockFlashStart===undefined?-1:now-s.unlockFlashStart;
- if(age>=0&&age<HAZARD_PERIOD*2)return age;
+ if(age>=0&&age<HAZARD_PERIOD*(s.unlockFlashPulses??2))return age;
  const was=s.unlockFlashStart!==undefined;
- s.unlockFlashStart=undefined;
- // Remove the two-pulse override and resume a fresh normal cycle, if
+ s.unlockFlashStart=undefined;s.unlockFlashPulses=undefined;
+ // Remove the confirmation override and resume a fresh normal cycle, if
  // a regular turn signal/hazard remains enabled.
  if(was)s.hazardEpoch=undefined;
  if(was||((car.getComponent("minecraft:mark_variant")?.value??0)%2===1))
@@ -5292,6 +5957,7 @@ world.afterEvents?.entityDie?.subscribe(({deadEntity})=>{
  if(deadEntity?.typeId==="minecraft:player"){releaseDoorDismount(deadEntity);clearDoorExitState(deadEntity.id);onboard.delete(deadEntity.id);joinGrace.delete(deadEntity.id);forgetSeat(deadEntity);}
 });
 world.afterEvents?.playerSpawn?.subscribe(({player,initialSpawn})=>{
+ resetPlayerEngineAudio(player.id,system.currentTick);
  releaseDoorDismount(player);clearDoorExitState(player.id);
  unlockPaintCamera(player);clearRolloverCamera(player);clearChase(player);clearCockpit(player);
  leavingPlayers.delete(player.id);presentPlayers.add(player.id);
@@ -5304,6 +5970,7 @@ world.beforeEvents?.playerLeave?.subscribe(({player})=>{
  if(player?.id)leavingPlayers.add(player.id);
 });
 world.afterEvents?.playerLeave?.subscribe(({playerId})=>{
+ dropPlayerEngineAudio(playerId);
  clearDoorExitState(playerId);
  for(const [id,f] of fuelSessions)if(f.p.id===playerId)finishFuel(id,"fuel_gun_stopped",false);
  for(const [id,f] of canSessions)if(f.p.id===playerId)finishCan(id,"fuel_gun_stopped",false);
@@ -5333,7 +6000,11 @@ function tryResumeSeat(p,rec){
  if(isWreck(state)){forgetSeat(p);return;}
  if(nativeSeats.enabled(car)){
   const current=riddenEntity(p);
-  if(current?.id===car.id||nativeSeats.pending(p))return;
+  if(nativeSeats.pending(p))return;
+  if(current?.id===car.id){
+   const logical=nativeSeats.role(car,p);if(logical){rec.door=logical;rec.attempted=true;}
+   return;
+  }
   if(current){
    if(SEAT_IDS[current.typeId]!==rec.door)return;
    const owner=current.getDynamicProperty(NS+"owner");
@@ -5342,7 +6013,8 @@ function tryResumeSeat(p,rec){
    try{current.getComponent(RIDE)?.ejectRider(p);}catch{}
    return;
   }
-  boardSeat(p,car,rec.door,()=>{rec.attempted=true;if(car.getProperty(NS+rec.door))toggle(car,rec.door);});
+  const requested=rec.door;
+   boardSeat(p,car,requested,assigned=>{rec.door=assigned;rec.attempted=true;if(car.getProperty(NS+requested))toggle(car,requested);});
   return;
  }
  const {mount}=seatsOccupied(car,rec.door);
@@ -5376,6 +6048,7 @@ function confirmSeatRestore(p,car,seat,door,rec){
  rec.stableSince??=now;
  if(now-rec.stableSince<12)return true;
  seatRestore.delete(p.id);joinGrace.delete(p.id);saveSeat(p,car,door);
+ noteEngineSeatRestored(p.id,now);
  return false;
 }
 const angle=(x)=>((x+180)%360+360)%360-180;
@@ -5389,38 +6062,90 @@ function doorExit(p,v){
    rec.s.parkedSince=undefined;
    setParkedCollision(car,rec.s,false);
   }
-  if(!car.getProperty(NS+v.door))toggle(car,v.door);
-  actionHint(p,"left_vehicle");
-  const a=aim(car), from=car.location, row=nativeSeats.slotPos(car,v.door);
-  const se=nativeSeats.enabled(v.seat)&&row?{x:from.x+row[2]*a.forward.x-row[0]*a.right.x,y:from.y+row[1],z:from.z+row[2]*a.forward.z-row[0]*a.right.z}:v.seat.location, side=v.door.endsWith("_l")?-1:1;
-  const dx=se.x-from.x,dz=se.z-from.z, fore=dx*a.forward.x+dz*a.forward.z;
-  const ox=a.right.x*side,oz=a.right.z*side;
-  const exit={x:from.x+a.forward.x*fore+ox*1.69,y:from.y+.10,z:from.z+a.forward.z*fore+oz*1.69};
-  const speed=Math.hypot(v.vx,v.vz);
-  // Native dismount stays the fallback. Never move the rider into a wall or through a solid midpoint.
-  const mid={x:(se.x+exit.x)/2,y:exit.y+.5,z:(se.z+exit.z)/2};
-  let placedAtDoor=false;
-  if(typeof p.tryTeleport==="function"){
-   try{
-    const legs=p.dimension.getBlock(exit),head=p.dimension.getBlock({...exit,y:exit.y+1}),between=p.dimension.getBlock(mid);
-    // Player teleport rejects keepVelocity; restore motion as a separate step.
-    if(legs?.isAir&&head?.isAir&&between?.isAir)
-     placedAtDoor=p.tryTeleport(exit,{checkForBlocks:true});
-   }catch(e){console.warn("[Santana exit placement] "+e);}
-  }
-  if(speed>.045){
+   const speed=Math.hypot(v.vx,v.vz);
+   let placedAtDoor=false,ox=0,oz=0;
+   // Recalculate against current car position; the native eject can finish one tick later.
+   for(const {exit,ox:dx,oz:dz} of doorExitCandidates(car,v.seat,v.door)){
+    try{if(p.tryTeleport(exit,{dimension:car.dimension,checkForBlocks:true})){placedAtDoor=true;ox=dx;oz=dz;break;}}catch{}
+   }
+   // No safe door landing: keep the native dismount position rather than forcing a remount.
+   if(!car.getProperty(NS+v.door))toggle(car,v.door);
+   actionHint(p,"left_vehicle");
+   if(speed>.045){
    const vel=p.getVelocity(),factor=Math.min(1,1.16/speed);
    const boost=placedAtDoor?clamp(speed*.22,.08,.15):0;
    p.applyImpulse({x:v.vx*factor+ox*boost-vel.x,y:Math.max(0,.135-vel.y),z:v.vz*factor+oz*boost-vel.z});
   }
  }catch(e){console.warn("[Santana exit] "+e);}
 }
+// A rendered player can lose transient playAnimation controllers after the
+// pause/menu or camera transition while the server rider remains unchanged.
+// The role marker runs independently of the visually blended pose.
+function nativeHandsEmpty(p){
+ try{const eq=p.getComponent("minecraft:equippable");return !!eq&&emptyMainHand(p)&&!eq.getEquipment(EquipmentSlot.Offhand);}catch{return false;}
+}
+function playNativeHandRole(p,seat,mode){
+ p.playAnimation("animation.xiyi_santana.native_hand_role_"+mode,{
+  players:[p],controller:"controller.animation.xiyi_santana.native_hand_role",blendOutTime:0,
+  stopExpression:"!query.is_riding_any_entity_of_type('"+seat.typeId+"')"
+ });
+}
+function nativeHandViewBin(p,car){
+ const f=aim(car).forward,rot=p.getRotation(),view=worldViewYaw(p,rot.y);
+ const cy=angle(Math.atan2(-f.x,f.z)*180/Math.PI);
+ if(!Number.isFinite(view)||!Number.isFinite(cy))return 30;
+ // Limit the pose correction to the existing native seat hemisphere, not
+ // a full world heading. This never writes player camera rotation.
+ return Math.round(clamp(angle(view-cy),-90,90)/3)+30;
+}
+function syncNativeHandView(p,car,ride){
+ try{
+  if(ride.door!=="door_front_l"||!stillDriver(p,car,ride.seat))return;
+  const tick=system.currentTick,wall=Date.now(),state=cars.get(car.id)?.s;
+  const paused=ride.nativeHandsWall!==undefined&&wall-ride.nativeHandsWall>350;
+  ride.nativeHandsWall=wall;
+  const native=cabinMode(p)==="vanilla"&&!savedBool(p,chaseOwn)&&!savedBool(p,rolloverOwn)&&!state?.rollover&&!state?.overturned;
+  const mode=native?(nativeHandsEmpty(p)?"empty":"item"):"off";
+  const changed=ride.nativeHandsMode!==mode;
+  const refresh=changed||paused||tick>=(ride.nativeHandsNext??0);
+  const poseRefresh=changed||paused||tick>=(ride.nativePoseNext??0);
+  if(mode!=="empty"){
+   if(refresh){
+    playNativeHandRole(p,ride.seat,mode);
+    ride.nativeHandsMode=mode;ride.nativeHandsNext=tick+20;ride.nativePoseNext=0;ride.nativeViewBin=undefined;
+   }
+   return;
+  }
+  // Initialise the exact current steering and body pose before making the
+  // hands visible. A pause/rejoin may have discarded any of these values.
+  if(poseRefresh){
+   ride.handSteerBin=undefined;ride.bodyYawBin=undefined;
+   syncSeatBodyYaw(p,car,ride);syncSteeringHands(p,car,ride);
+   ride.nativeViewBin=undefined;
+  }
+  const bin=nativeHandViewBin(p,car);
+  if(refresh||poseRefresh||(ride.nativeViewBin!==bin&&tick-(ride.nativeViewTick??-999)>=2)){
+   // One controller now sets both the local driver marker and its measured
+   // vehicle-relative yaw. 0 degrees is the neutral wheel-facing pose.
+   // Looking sideways changes only projection, never the player's camera.
+   p.playAnimation("animation.xiyi_santana.native_view_"+bin,{
+    players:[p],controller:"controller.animation.xiyi_santana.native_hand_role",blendOutTime:0,
+    stopExpression:"!query.is_riding_any_entity_of_type('"+ride.seat.typeId+"')"
+   });
+   ride.nativeViewBin=bin;ride.nativeViewTick=tick;
+  }
+  // Marker/angle maintenance need not restart the visible pose.
+  if(poseRefresh){playNativeDriverHands(p);ride.nativePoseNext=tick+40;}
+  if(refresh||poseRefresh){ride.nativeHandsMode=mode;ride.nativeHandsNext=tick+20;}
+ }catch(err){ride.nativeHandsNext=system.currentTick+20;if(!ride.nativeHandsWarn){ride.nativeHandsWarn=true;console.warn("[Santana native hands recovery] "+err);}}
+}
 function playNativeDriverHands(p){
  const active=playerSeat(p);
  const mountType=active.seat?.typeId??(NS+"seat_front_l");
- p.playAnimation("animation.xiyi_santana.native_driver_hands",{
+ const model=active.car?.typeId==="xiyi_jetta:gli_2025"?"gli":"santana";
+ p.playAnimation("animation.xiyi_santana.native_driver_hands_"+model,{
   players:[p],controller:"controller.animation.xiyi_santana.native_hands",
-  blendOutTime:.10,
+  blendOutTime:0,
   stopExpression:"!query.is_riding_any_entity_of_type('"+mountType+"')"
  });
 }
@@ -5435,8 +6160,9 @@ function playSeatPose(p,door){
    // type is no longer ridden, including ordinary mounts and other mods.
    stopExpression:"!query.is_riding_any_entity_of_type('"+type+"')"
   });
-  if(driver)playNativeDriverHands(p);
-   else p.playAnimation("animation.xiyi_santana.native_passenger_hands_reset",{players:[p],controller:"controller.animation.xiyi_santana.native_hands",blendOutTime:.10,stopExpression:"!query.is_riding_any_entity_of_type('"+type+"')"});
+  if(driver){const ride=onboard.get(p.id);if(ride){syncNativeHandView(p,ride.car,ride);queueNativeHandRestore(p);}}
+   else {const mounted=playerSeat(p).seat;if(mounted)playNativeHandRole(p,mounted,"off");
+    p.playAnimation("animation.xiyi_santana.native_passenger_hands_reset",{players:[p],controller:"controller.animation.xiyi_santana.native_hands",blendOutTime:.10,stopExpression:"!query.is_riding_any_entity_of_type('"+type+"')"});}
  }catch(err){console.warn("[Santana seat pose] "+err);}
 }
 // Source is the car's actual synchronized steering property, not input.
@@ -5571,12 +6297,12 @@ function syncRiders(){
   let v=onboard.get(p.id);
   // Native shape can be temporarily compressed. Do not fire exit logic or
   // write a wrong record until the four slots are again verified.
-  if(car&&!door)continue;
+  if(car&&!door){const pending=seatRestore.get(p.id);if(pending&&restoreCarMatches(car,pending))tryResumeSeat(p,pending);continue;}
   if(!car){
    const posePending=v&&seatPosePending.get(v.seat.id);
    if(posePending?.player.id===p.id&&system.currentTick<=posePending.tick+1)continue;
-   raceHud.leave(p);
-   clearRolloverCamera(p);clearChase(p);releaseTouchDash(p);clearCockpit(p);
+   raceHud.leave(p,system.currentTick);
+   clearRolloverCamera(p);clearChase(p);releaseTouchDash(p);releaseHudEditor(p);clearCockpit(p);
    releaseDoorDismount(p);
    const deliberate=doorExitRequests.get(p.id);
    clearDoorExitState(p.id);
@@ -5607,7 +6333,7 @@ function syncRiders(){
    }
    continue;
   }
-  if(system.currentTick%4===0||!v){const s=cars.get(car.id)?.s;if(s?.conditionLoaded){let gear=0;try{gear=Number(car.getProperty(NS+"gear"))||0;}catch{}raceHud.tick(p,s,gear,system.currentTick,profileFor(car).maxSpeedKph);}}
+  if(!suppressRaceHud.has(p.id)&&(system.currentTick%4===0||!v)){const s=cars.get(car.id)?.s;if(s?.conditionLoaded){let gear=0;try{gear=Number(car.getProperty(NS+"gear"))||0;}catch{}raceHud.tick(p,s,gear,system.currentTick,profileFor(car).maxSpeedKph);}}
   unlockPaintCamera(p); // Release only our own stale paint-panel camera lock.
   holdDoorDismount(p);
   if((doorExitRequests.get(p.id)?.until??Infinity)<system.currentTick)doorExitRequests.delete(p.id);
@@ -5627,15 +6353,16 @@ function syncRiders(){
   updateSeatCamera(p,car,seat,door);
   syncSeatViewYaw(p,car,v);
   syncSeatBodyYaw(p,car,v);
-  if(door==="door_front_l")syncSteeringHands(p,car,v);
+  if(door==="door_front_l"){syncSteeringHands(p,car,v);syncNativeHandView(p,car,v);}
   if(retainTouchDash(p)){
    const dash=dashState(p,seat,door),s=cars.get(car.id)?.s;
-   if(s?.ready&&!dash.quiet&&dash.due<=system.currentTick)openMobileControls(p,car,seat,s);
+   resumeAfterHotbar(p,dash);
+   if(s?.ready&&!dash.quiet&&!dash.hotbarPause&&dash.due<=system.currentTick)openMobileControls(p,car,seat,s);
   }else if(touchDash.has(p.id))releaseTouchDash(p);
   const n=car.getVelocity();v.vx=n.x;v.vz=n.z;
  }
- for(const id of presentPlayers)if(!online.has(id)){
-  clearDoorExitState(id);presentPlayers.delete(id);joinGrace.delete(id);onboard.delete(id);seatRestore.delete(id);clearRideLater.delete(id);rolloverViews.delete(id);
+ for(const id of presentPlayers)if(!online.has(id)){suppressRaceHud.delete(id);
+  hudEditors.delete(id);clearDoorExitState(id);presentPlayers.delete(id);joinGrace.delete(id);onboard.delete(id);seatRestore.delete(id);clearRideLater.delete(id);rolloverViews.delete(id);
  }
  raceHud.prune(online);
 }
@@ -5643,6 +6370,40 @@ function syncRiders(){
 function stopEngineVoice(voice){
  try{voice?.handle?.stop?.();}catch{}
  if(voice?.listeners){for(const v of voice.listeners.values())stopEngineVoice(v);voice.listeners.clear();}
+}
+// SoundInstance is scoped to the live client session; server tracking is not
+// confirmation that a player who is still loading the world heard the packet.
+const engineAudioSessions=new Map();
+function forgetEngineListener(playerId){
+ for(const row of sound.values()){
+  const voice=row.listeners?.get(playerId);
+  if(voice){stopEngineVoice(voice);row.listeners.delete(playerId);}
+ }
+}
+function resetPlayerEngineAudio(playerId,now){
+ forgetEngineListener(playerId);
+ const session={spawnAt:now,readyAt:now+30,seatRestored:false};
+ engineAudioSessions.set(playerId,session);return session;
+}
+function noteEngineSeatRestored(playerId,now){
+ const session=engineAudioSessions.get(playerId)??resetPlayerEngineAudio(playerId,now);
+ if(session.seatRestored)return;
+ session.seatRestored=true;
+ // Native seat restore settles after initial spawn; renew the listener once.
+ session.readyAt=Math.max(session.readyAt,now+8);
+ forgetEngineListener(playerId);
+}
+function dropPlayerEngineAudio(playerId){
+ forgetEngineListener(playerId);engineAudioSessions.delete(playerId);
+}
+function engineAudioSession(playerId,now){
+ return engineAudioSessions.get(playerId)??resetPlayerEngineAudio(playerId,now);
+}
+function makeEngineListener(s,session){
+ // Resume the exact same native infinite-loop source as ordinary ignition.
+ // Old forced section playback causes audible decoder/tick boundary transients.
+ // Only use finite sections if the native SoundInstance actually lacks controls.
+ return {resume:!!(s.resumedEngineAudio||s.startedAt<session.spawnAt)};
 }
 function engineLoopReady(s,now){return s.phase==="running"&&now-s.startedAt>=IGNITION_SOUND_TICKS;}
 const ENGINE_PHASES=30,ENGINE_RADIUS=16;
@@ -5657,21 +6418,28 @@ function engineGain(player,car,pos){
  const p=player.location,dist=Math.hypot(p.x-pos.x,p.y-pos.y,p.z-pos.z);
  return dist>=ENGINE_RADIUS?0:clamp((ENGINE_RADIUS-dist)/4,0,1)/(1+(Math.max(0,dist-.25)/4)**2);
 }
-function tickEngineListener(row,p,pitch,volume,now){
+function tickEngineListener(row,p,pitch,volume,now,clip=CLIP){
  if(!row.fallback){
-  if(!row.handle||row.handle.durationInfo?.isActive===false){
+  let needsVoice=!row.handle;
+  if(!needsVoice&&now-(row.voiceAt??now)>=8)try{needsVoice=row.handle.durationInfo?.isActive===false;}catch{needsVoice=true;}
+  if(needsVoice){
    stopEngineVoice(row);
    try{
-    row.handle=p.playSound(CLIP,{pitch,volume,loopCount:-1});
+    const initialVolume=row.resume?volume*.12:volume;
+    row.handle=p.playSound(clip,{pitch,volume:initialVolume,loopCount:-1});
+    row.voiceAt=now;
     if(typeof row.handle?.setPitch!=="function"||typeof row.handle?.setVolume!=="function"){
      stopEngineVoice(row);row.handle=undefined;row.fallback=true;
-    }else{row.lastPitch=pitch;row.lastVolume=volume;}
+    }else{row.lastPitch=pitch;row.lastVolume=initialVolume;}
    }catch{row.fallback=true;}
   }
   if(!row.fallback){
    try{
     if(Math.abs(pitch-row.lastPitch)>.006){row.handle.setPitch(pitch);row.lastPitch=pitch;}
-    if(Math.abs(volume-row.lastVolume)>.025){row.handle.setVolume(volume);row.lastVolume=volume;}
+    const ramp=row.resume?Math.min(1,.12+.88*(now-row.voiceAt)/5):1;
+    const audible=volume*ramp;
+    if(Math.abs(audible-row.lastVolume)>.025){row.handle.setVolume(audible);row.lastVolume=audible;}
+    if(ramp===1)row.resume=false;
     return;
    }catch{stopEngineVoice(row);row.handle=undefined;row.fallback=true;}
   }
@@ -5680,7 +6448,8 @@ function tickEngineListener(row,p,pitch,volume,now){
  const [span,ticks]=engineSpan(pitch);
  // Pre-rendered exact PCM durations; no decoder delay or API pitch rounding.
  // Do not stop/clip a naturally ending prior section at every boundary.
- row.handle=p.playSound(CLIP+"_section_"+(row.index??0)+"_"+span+"_"+ticks,{pitch:1,volume});
+ row.handle=p.playSound(clip+"_section_"+(row.index??0)+"_"+span+"_"+ticks,{pitch:1,volume});
+ if(clip===NS+"gli_engine")row.shutdownInitialVolume=volume;
  row.index=((row.index??0)+span)%ENGINE_PHASES;row.next=now+ticks;
 }
 function responsiveEnginePitch(current,target){
@@ -5688,8 +6457,57 @@ function responsiveEnginePitch(current,target){
  // pitch following shortens the audible lag without resetting the voice.
  return current+(target-current)*(target>current?.42:.30);
 }
+// Single-tick listener index: actual rider is keyed independently of location.
+ // No persistent snapshots, nor changes to the phase/handle state machine.
+function engineListenerIndex(players){
+ const dims=new Map();
+ const cell=(x,z)=>Math.floor(x/ENGINE_RADIUS)+":"+Math.floor(z/ENGINE_RADIUS);
+ for(const p of players){
+  try{
+   const dim=p.dimension.id;
+   let group=dims.get(dim);
+   if(!group){group={players:[],rows:[],cells:new Map(),cabins:new Map()};dims.set(dim,group);}
+   group.players.push(p);
+  }catch{}
+ }
+ return dims;
+}
+function hydrateEngineListenerGroup(group){
+ if(group.hydrated)return;
+ group.hydrated=true;
+ const cell=(x,z)=>Math.floor(x/ENGINE_RADIUS)+":"+Math.floor(z/ENGINE_RADIUS);
+ for(const p of group.players){
+  try{
+   let cabin;try{cabin=playerSeat(p).car?.id;}catch{}
+   let pos;try{pos=p.location;}catch{}
+   const snap={p,pos,cabin};group.rows.push(snap);
+   if(cabin){let list=group.cabins.get(cabin);if(!list){list=[];group.cabins.set(cabin,list);}list.push(snap);}
+   if(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.z)){
+    const key=cell(pos.x,pos.z);let list=group.cells.get(key);
+    if(!list){list=[];group.cells.set(key,list);}list.push(snap);
+   }
+  }catch{}
+ }
+}
+function engineListenerCandidates(group,source,carId){
+ if(!group)return [];
+ hydrateEngineListenerGroup(group);
+ if(group.rows.length<=8)return group.rows;
+ const cx=Math.floor(source.x/ENGINE_RADIUS),cz=Math.floor(source.z/ENGINE_RADIUS);
+ const rows=new Set(group.cabins.get(carId)??[]);
+ // Closed 16-block-radius query fits the source cell and its eight XZ neighbours.
+ for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)
+  for(const snap of group.cells.get((cx+dx)+":"+(cz+dz))??[])rows.add(snap);
+ return rows;
+}
+function indexedEngineGain(snap,carId,pos){
+ if(snap.cabin===carId)return 1;
+ const p=snap.pos;if(!p)return 0;
+ const dist=Math.hypot(p.x-pos.x,p.y-pos.y,p.z-pos.z);
+ return dist>=ENGINE_RADIUS?0:clamp((ENGINE_RADIUS-dist)/4,0,1)/(1+(Math.max(0,dist-.25)/4)**2);
+}
 function soundTick(){
- const now=system.currentTick,players=world.getPlayers();
+ const now=system.currentTick;let listeners;
  for(const [id,row] of sound){
   const rec=cars.get(id);
   if(!rec||!engineLoopReady(rec.s,now)||rec.s.startedAt!==row.startedAt||rec.e.dimension.id!==row.dimension){
@@ -5698,8 +6516,11 @@ function soundTick(){
    if(rec&&rec.s.phase==="off"&&rec.e.dimension.id===row.dimension&&age>=0&&age<3){
     // Three 50ms ticks: the tail's fade-in meets the falling idle rather than
     // resetting to silence. Clip-based fallback voices finish naturally.
-    for(const v of row.listeners.values())if(!v.fallback){
-     try{v.handle?.setVolume?.((v.lastVolume??.88)*[.87,.5,.12][age]);}catch{}
+    for(const v of row.listeners.values())if(!v.fallback||(rec.e.typeId==="xiyi_jetta:gli_2025"&&typeof v.handle?.setVolume==="function")){
+     try{
+      const initial=v.fallback?(v.shutdownInitialVolume??v.lastVolume??.88):(v.lastVolume??.88);
+      v.handle?.setVolume?.(initial*[.87,.5,.12][age]);
+     }catch{}
     }
     continue;
    }
@@ -5712,14 +6533,22 @@ function soundTick(){
   if(!row){row={startedAt:s.startedAt,dimension:e.dimension.id,pitch:1,listeners:new Map()};sound.set(id,row);}
   const throttle=clamp(s.throttle??0,0,1),target=clamp(1+clamp(((s.rpm??700)-700)/5800,0,1)*.43+throttle*.17,1,1.6);
   row.pitch=responsiveEnginePitch(row.pitch,target);
+  // Build lazily, after syncRiders(), only when a running engine needs listeners.
+  listeners??=engineListenerIndex(world.getPlayers());
+  const group=listeners.get(row.dimension);
+  if(!group){for(const v of row.listeners.values())stopEngineVoice(v);row.listeners.clear();continue;}
   const source=chassisPoint(e,s,[0,.70,profileFor(e).front*.58]),heard=new Set();
-  for(const p of players){
-   const gain=engineGain(p,e,source);if(gain<=0)continue;
+  for(const snap of engineListenerCandidates(group,source,id)){
+   const p=snap.p,gain=indexedEngineGain(snap,id,source);if(!(gain>0)||p.isValid===false)continue;
+   const audioSession=engineAudioSession(p.id,now);
+   // Do not start against the transient seat while rejoining. Confirmed
+   // restore refreshes this listener once; normal startup uses the same clip.
+   if(now<audioSession.readyAt||seatRestore.has(p.id)&&now-audioSession.spawnAt<60)continue;
    heard.add(p.id);
    let voice=row.listeners.get(p.id);
-   if(!voice){voice={};row.listeners.set(p.id,voice);}
+   if(!voice){voice=makeEngineListener(s,audioSession);row.listeners.set(p.id,voice);}
    const volume=clamp(gain*(.88+.52*throttle+.18*(row.pitch-1)),0,1.55);
-   try{tickEngineListener(voice,p,row.pitch,volume,now);}
+   try{tickEngineListener(voice,p,row.pitch,volume,now,e.typeId==="xiyi_jetta:gli_2025"?NS+"gli_engine":CLIP);}
    catch(err){if(!s.soundErr){console.warn("[Santana moving engine] "+err);s.soundErr=true;}}
   }
   for(const [pid,v] of row.listeners)if(!heard.has(pid)){stopEngineVoice(v);row.listeners.delete(pid);}
@@ -5739,37 +6568,91 @@ system.beforeEvents?.startup?.subscribe(({blockComponentRegistry})=>{
   if(roadMarker(block)&&!roadLights.has(roadKey(block.dimension,block.location)))block.setType("minecraft:air");
  }catch{}}});
 });
+// Shared same-pass cell reads and bounded distant/static tracing cache.
+ // World modifications not delivered as events (e.g. /fill) are caught by
+ // mandatory periodic re-tracing and per-pass live target validation.
+const roadTraceCache=new Map(),roadTraceEpoch=new Map();let roadTraceGlobalEpoch=0;
+function invalidateRoadTrace(ev){
+ if(!roadTraceCache.size)return;
+ try{
+  const dim=ev.dimension?.id??ev.block?.dimension?.id;
+  if(dim){roadTraceEpoch.set(dim,(roadTraceEpoch.get(dim)??0)+1);return;}
+ }catch{}
+ roadTraceGlobalEpoch++;
+}
+for(const event of ["playerPlaceBlock","playerBreakBlock","explosion","pistonActivate"]){
+ try{world.afterEvents?.[event]?.subscribe(invalidateRoadTrace);}catch{}
+}
+function roadLightObserverIndex(){
+ const dims=new Map();
+ try{
+  for(const p of world.getPlayers()){
+   const dim=p.dimension.id,at=p.location;
+   let rows=dims.get(dim);if(!rows){rows=[];dims.set(dim,rows);}rows.push(at);
+  }
+  return dims;
+ }catch{return undefined;} // fail open: trace now
+}
+function roadLightObserverNear(observers,dim,o){
+ return !observers||(observers.get(dim)??[]).some(p=>Math.hypot(p.x-o.x,p.y-o.y,p.z-o.z)<=48);
+}
 function roadLightTick(){
- const desired=new Map();
- for(const {e,s} of cars.values()){
+ const desired=new Map(),read=new Map(),active=new Set(),now=system.currentTick;
+ let observers,observerIndexReady=false;
+ function blockAt(dim,pos,key){
+  if(read.has(key))return read.get(key);
+  const block=dim.getBlock(pos);read.set(key,block);return block;
+ }
+ for(const [id,{e,s}] of cars){
   if(!s.ready||isWreck(s))continue;
   try{
-   const mode=effectiveHeadlight(s,lightSwitch(e,s));
+   const mode=vehicleHeadlight(e,s,lightSwitch(e,s));
    if(!hasRoadBeam(mode))continue;
-   const a=aim(e).forward, o=e.location, dim=e.dimension;
+   active.add(id);
+   const a=aim(e).forward,o=e.location,dim=e.dimension;
    // Both beams share the same cell in the front half of the body.
    const inside={x:o.x+a.x*1.5,y:o.y+.83,z:o.z+a.z*1.5};
    const nose={x:o.x+a.x*2.35,y:inside.y,z:o.z+a.z*2.35};
-   const pos={x:Math.floor(inside.x),y:Math.floor(inside.y),z:Math.floor(inside.z)};
-   const hit=dim.getBlockFromRay(nose,{x:a.x,y:0,z:a.z},{
-    maxDistance:1.5,includeLiquidBlocks:true,includePassableBlocks:false});
-   const base=dim.getBlock(pos);
-   if(!base)continue;
-   if((hit&&!roadMarker(hit.block))||(!base.isAir&&!roadMarker(base)))pos.y+=1;
+   const basePos={x:Math.floor(inside.x),y:Math.floor(inside.y),z:Math.floor(inside.z)};
+   const baseKey=roadKey(dim,basePos),base=blockAt(dim,basePos,baseKey);
+   if(!base){roadTraceCache.delete(id);continue;}
+   const baseBlocked=!base.isAir&&!roadMarker(base);
+   const epoch=roadTraceEpoch.get(dim.id)??0;
+   // Do not quantize: even a sub-block translation or yaw change retraces.
+   const signature=[dim.id,nose.x,nose.y,nose.z,a.x,a.z,mode,baseKey,baseBlocked].join("|");
+   const cached=roadTraceCache.get(id);
+   let reuse=cached&&cached.signature===signature&&cached.epoch===epoch&&cached.global===roadTraceGlobalEpoch&&now-cached.at<20;
+   if(reuse&&roadTraceCache.size<4)reuse=false; // single/few lamps: avoid observer-query overhead
+   if(reuse){
+    if(!observerIndexReady){observers=roadLightObserverIndex();observerIndexReady=true;}
+    if(roadLightObserverNear(observers,dim.id,o))reuse=false;
+   }
+   let blocked;
+   if(reuse)blocked=cached.blocked;
+   else{
+    const hit=dim.getBlockFromRay(nose,{x:a.x,y:0,z:a.z},{
+     maxDistance:1.5,includeLiquidBlocks:true,includePassableBlocks:false});
+    blocked=!!(hit&&!roadMarker(hit.block))||baseBlocked;
+    roadTraceCache.set(id,{signature,epoch,global:roadTraceGlobalEpoch,at:now,blocked});
+   }
+   const pos={...basePos,y:basePos.y+(blocked?1:0)};
    const key=roadKey(dim,pos),want=hasHighBeam(mode)?ROAD_FAR:ROAD_NEAR;
    if(desired.get(key)?.want!==ROAD_FAR)desired.set(key,{dim,pos,want});
-  }catch{}
+  }catch{roadTraceCache.delete(id);}
  }
+ for(const id of roadTraceCache.keys())if(!active.has(id))roadTraceCache.delete(id);
+ // Cached Block handles only occur within this synchronous invocation; no block
+ // snapshots survive the tick. Validate every removal/write against real type.
  for(const [key,old] of roadLights)if(!desired.has(key)){
   try{
-   const b=old.dim.getBlock(old.pos);
+   const b=blockAt(old.dim,old.pos,key);
    if(roadMarker(b))b.setType("minecraft:air");
   }catch{}
   roadLights.delete(key);
  }
  for(const [key,row] of desired){
   try{
-   const b=row.dim.getBlock(row.pos);
+   const b=blockAt(row.dim,row.pos,key);
    if(!b||(!b.isAir&&!roadMarker(b))){roadLights.delete(key);continue;}
    if(b.typeId!==row.want)b.setType(row.want);
    roadLights.set(key,row);
@@ -5777,18 +6660,89 @@ function roadLightTick(){
  }
 }
 
+// Native lifecycle signals keep the registry current; initial and periodic
+// reconciliation cope with startup/reload or a missed event. Never delete a
+// whole dimension registry when the engine query itself fails.
+const liveVehicles=new Map(),registryScanAt=new Map();
+let registryEvents=false;
+function registerLiveVehicle(e){
+ try{if(!e?.isValid||!isVehicle(e))return;liveVehicles.set(e.id,e);}catch{}
+}
+try{
+ const ev=world.afterEvents;
+ if(ev.entitySpawn&&ev.entityLoad&&ev.entityRemove){
+  ev.entitySpawn.subscribe(({entity})=>{registerLiveVehicle(entity);clearBumperCells();});
+  ev.entityLoad.subscribe(({entity})=>{registerLiveVehicle(entity);clearBumperCells();});
+  ev.entityRemove.subscribe(({removedEntityId})=>{liveVehicles.delete(removedEntityId);clearBumperCells();});
+  registryEvents=true;
+ }
+}catch{}
+function vehicleRowsForUpdate(){
+ const now=system.currentTick,byDim=new Map();
+ for(const dim of allDims){
+  const d=world.getDimension(dim);
+  if(!registryEvents||!registryScanAt.has(d.id)||now>=registryScanAt.get(d.id)){
+   try{
+    const found=d.getEntities({families:["xiyi_vehicle"]}).filter(isVehicle),ids=new Set(found.map(e=>e.id));
+    for(const [id,e] of liveVehicles)try{if(!e.isValid||(e.dimension.id===d.id&&!ids.has(id)))liveVehicles.delete(id);}catch{liveVehicles.delete(id);}
+    for(const e of found)registerLiveVehicle(e);
+    registryScanAt.set(d.id,now+40);
+   }catch{registryScanAt.delete(d.id);}
+  }
+  byDim.set(d.id,[]);
+ }
+ for(const [id,e] of liveVehicles)try{
+  if(!e.isValid){liveVehicles.delete(id);continue;}
+  const a=byDim.get(e.dimension.id);if(a)a.push(e);
+ }catch{liveVehicles.delete(id);}
+ return byDim;
+}
+function parkedRuntimeSleep(e,s,players,now){
+ // Only unattended, wholly settled off vehicles. Keep fire, health and
+ // native seat reconciliation outside this sleep gate. Any pending physics,
+ // damage/repair, light transition or invalid support forces normal cadence.
+ let quiet=false;
+ try{
+  if(s.phase!=="off"||!s.conditionLoaded||s.failure||s.durability<=20||!s.ready||!s.paintMigrationDone||
+     s.ignitionVoices||s.engineStopSoundAt!==undefined||s.engineStopVoices||s.fuelDoorOpen||s.exitGuard||
+     s.landingAudioFlight||s.suspensionSettling||s.landingBounce||s.stepArticulation||s.handBrake||s.wiperSweepStart!==undefined||s.wiperStopAt!==undefined||
+     s.unlockFlashPending||s.unlockFlashStart!==undefined||s.hazardAudible||s.shutdownLampUntil||
+     s.hazard_filament||s.brake_filament||s.tail_filament||s.reverse_filament||beamFlash(s,now)||
+     lightSwitch(e,s)!==0||e.getProperty(NS+"hazard_on")||e.getProperty(NS+"headlights")||
+     !nativeSeats.enabled(e)||e.getComponent(RIDE)?.getRiders().some(r=>r.typeId==="minecraft:player"||r.typeId===NATIVE_FILL)||
+     !s.nativeParts||IDS.some(id=>!s.nativeParts.get(id)?.isValid)||
+     Object.values(s.followers??{}).some(p=>typeof p==="object"&&!p?.isValid)||
+     [...Object.values(SEAT_IDS),"trunk"].some(k=>e.getProperty(NS+k))||
+     Object.values(SEAT_IDS).some(k=>Math.abs(s.handlePose?.[k]??0)>.001)||
+     e.isOnGround!==true||!quietParked(e,s))throw 0;
+  const v=e.getVelocity(),o=e.location,yaw=e.getRotation().y,prev=s.runtimeSleepPose;
+  if(Math.hypot(v.x,v.y,v.z)>.0005||Math.abs(s.diveNow??0)>.012||
+     players.some(p=>p.dim===e.dimension.id&&Math.hypot(p.x-o.x,p.y-o.y,p.z-o.z)<8)||
+     (prev&&(Math.hypot(o.x-prev.x,o.y-prev.y,o.z-prev.z)>.002||Math.abs(angle(yaw-prev.yaw))>.1)))throw 0;
+  s.runtimeSleepPose={...o,yaw};
+  s.runtimeQuietSince??=now;quiet=now-s.runtimeQuietSince>=20;
+ }catch{s.runtimeQuietSince=undefined;s.runtimeSleepPose=undefined;return false;}
+ // Stagger by vehicle id, but force the original ignition-key retry tick.
+ const offset=String(e.id).split("").reduce((a,c)=>a+c.charCodeAt(0),0)%10;
+ return quiet&&now%20!==0&&(now+offset)%10!==0;
+}
 function update(){
  if(system.currentTick%100===0)for(const [id,t] of seatRestoreHold)if(t<=system.currentTick)seatRestoreHold.delete(id);
  fuelSessionTick();
  processKeyPlacements();
- const seen=new Set();
+ const seen=new Set(),vehicleRegistry=vehicleRowsForUpdate();
+ const playerPositions=[];for(const p of world.getAllPlayers())try{if(p.isValid)playerPositions.push({...p.location,dim:p.dimension.id});}catch{}
+ // Register all dimensions before simulating any motion or collision.
+ for(const rows of vehicleRegistry.values())for(const e of rows){const rec=cars.get(e.id)??{e,s:{}};rec.e=e;cars.set(e.id,rec);}
  for(const dim of allDims){
   const d=world.getDimension(dim);
-  for(const e of d.getEntities({families:["xiyi_vehicle"]}).filter(isVehicle)){
+  const vehicleRows=vehicleRegistry.get(d.id)??[];
+  for(const e of vehicleRows){const rec=cars.get(e.id)??{e,s:{}};rec.e=e;cars.set(e.id,rec);}
+  for(const e of vehicleRows){
    seen.add(e.id);
    const rec=cars.get(e.id)??{e,s:{}};
    rec.e=e;cars.set(e.id,rec);
-   try{ensureHealth20(e,rec.s);const destroyed=tickVehicleFailure(e,rec.s);if(destroyed&&rec.s.failure.salvage){continueSalvage(e,rec.s);continue;}smokeWreck(e,rec.s);if(ensure(e,rec.s,true)){if(!destroyed){nativeSeats.tick(e);reconcileSeatPose(e,rec.s);drive(e,rec.s);syncMovingStalkTargets(e,rec.s);syncGliGearLever(e,rec.s);debugGliWheelTargets(e,rec.s);}else if(nativeSeats.enabled(e)){setParkedCollision(e,rec.s,true);}if(parkedProxyRefresh(e,rec.s)){const parts=vehicleParts(e);articulateSeats(e,rec.s,parts);followInteractionTargets(e,rec.s,parts);syncExteriorPrompts(e,rec.s,parts);}}}catch(err){if(!rec.s.err){console.warn("[Santana runtime] "+err);rec.s.err=true;}}
+   try{ensureHealth20(e,rec.s);const destroyed=tickVehicleFailure(e,rec.s);if(destroyed&&rec.s.failure.salvage){continueSalvage(e,rec.s);continue;}smokeWreck(e,rec.s);if(!destroyed&&parkedRuntimeSleep(e,rec.s,playerPositions,system.currentTick)){nativeSeats.tick(e);continue;}const beforeMove=e.location;if(ensure(e,rec.s,true)){if(!destroyed){nativeSeats.tick(e);reconcileSeatPose(e,rec.s);drive(e,rec.s);syncMovingStalkTargets(e,rec.s);syncGliGearLever(e,rec.s);debugGliWheelTargets(e,rec.s);}else if(nativeSeats.enabled(e)){setParkedCollision(e,rec.s,true);}if(parkedProxyRefresh(e,rec.s)){const parts=vehicleParts(e);articulateSeats(e,rec.s,parts);followInteractionTargets(e,rec.s,parts);syncExteriorPrompts(e,rec.s,parts);}}const afterMove=e.location;if(Math.hypot(afterMove.x-beforeMove.x,afterMove.y-beforeMove.y,afterMove.z-beforeMove.z)>2)clearBumperCells();}catch(err){if(!rec.s.err){console.warn("[Santana runtime] "+err);rec.s.err=true;}}
   }
   if((system.currentTick+allDims.indexOf(dim)*13)%40===0){const uniqueFollowers=new Map();for(const family of ["xiyi_santana_support","xiyi_santana_interaction","xiyi_santana_native_seat_fill"])for(const part of d.getEntities({families:[family]})){
    if(!IDS.includes(part.typeId)&&!FOLLOW_TARGETS[part.typeId]&&part.typeId!==NATIVE_FILL)continue;
@@ -5829,7 +6783,8 @@ function update(){
  applyVehicleHits();
  applyCrashDamage();
  if(system.currentTick%5===0)roadLightTick();
- try{syncRiders();soundTick();}catch(e){if(!sound.err){console.warn("[Santana rider] "+e);sound.err=true;}}
+ try{syncRiders();}catch(e){if(!sound.riderErr){console.warn("[Santana rider] "+e);sound.riderErr=true;}}
+ try{soundTick();}catch(e){if(!sound.err){console.warn("[Santana engine tick] "+e);sound.err=true;}}
  if(system.currentTick%100===0){for(const [k,t] of click)if(system.currentTick-t>100)click.delete(k);for(const [k,t] of pumpBlasts)if(system.currentTick-t>120)pumpBlasts.delete(k);for(const [k,t] of livingHitCooldown)if(system.currentTick-t>120)livingHitCooldown.delete(k);}
 }
 system.runInterval(update,1);

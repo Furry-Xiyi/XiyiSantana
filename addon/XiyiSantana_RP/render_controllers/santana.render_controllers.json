@@ -33,6 +33,36 @@
       "part_visibility": [
         {
           "fuel_nozzle": "q.skin_id == 1"
+        },
+        {
+          "clutch": "q.distance_from_camera < 32 || (q.skin_id == 2 || v.rollover_active || math.abs(v.body_roll)>30 || math.abs(v.body_pitch)>30 || v.door_front_l>0.005 || q.property('xiyi_santana:door_front_l')>0 || v.door_front_r>0.005 || q.property('xiyi_santana:door_front_r')>0 || v.door_rear_l>0.005 || q.property('xiyi_santana:door_rear_l')>0 || v.door_rear_r>0.005 || q.property('xiyi_santana:door_rear_r')>0 || v.trunk>0.005 || q.property('xiyi_santana:trunk')>0 || math.mod(math.floor(q.property('xiyi_santana:paint_style')/7),256)>0)"
+        },
+        {
+          "brake": "q.distance_from_camera < 32 || (q.skin_id == 2 || v.rollover_active || math.abs(v.body_roll)>30 || math.abs(v.body_pitch)>30 || v.door_front_l>0.005 || q.property('xiyi_santana:door_front_l')>0 || v.door_front_r>0.005 || q.property('xiyi_santana:door_front_r')>0 || v.door_rear_l>0.005 || q.property('xiyi_santana:door_rear_l')>0 || v.door_rear_r>0.005 || q.property('xiyi_santana:door_rear_r')>0 || v.trunk>0.005 || q.property('xiyi_santana:trunk')>0 || math.mod(math.floor(q.property('xiyi_santana:paint_style')/7),256)>0)"
+        },
+        {
+          "accelerator": "q.distance_from_camera < 32 || (q.skin_id == 2 || v.rollover_active || math.abs(v.body_roll)>30 || math.abs(v.body_pitch)>30 || v.door_front_l>0.005 || q.property('xiyi_santana:door_front_l')>0 || v.door_front_r>0.005 || q.property('xiyi_santana:door_front_r')>0 || v.door_rear_l>0.005 || q.property('xiyi_santana:door_rear_l')>0 || v.door_rear_r>0.005 || q.property('xiyi_santana:door_rear_r')>0 || v.trunk>0.005 || q.property('xiyi_santana:trunk')>0 || math.mod(math.floor(q.property('xiyi_santana:paint_style')/7),256)>0)"
+        },
+        {
+          "speedometer": "q.distance_from_camera < 32 || (q.skin_id == 2 || v.rollover_active || math.abs(v.body_roll)>30 || math.abs(v.body_pitch)>30 || v.door_front_l>0.005 || q.property('xiyi_santana:door_front_l')>0 || v.door_front_r>0.005 || q.property('xiyi_santana:door_front_r')>0 || v.door_rear_l>0.005 || q.property('xiyi_santana:door_rear_l')>0 || v.door_rear_r>0.005 || q.property('xiyi_santana:door_rear_r')>0 || v.trunk>0.005 || q.property('xiyi_santana:trunk')>0 || math.mod(math.floor(q.property('xiyi_santana:paint_style')/7),256)>0)"
+        },
+        {
+          "tachometer": "q.distance_from_camera < 32 || (q.skin_id == 2 || v.rollover_active || math.abs(v.body_roll)>30 || math.abs(v.body_pitch)>30 || v.door_front_l>0.005 || q.property('xiyi_santana:door_front_l')>0 || v.door_front_r>0.005 || q.property('xiyi_santana:door_front_r')>0 || v.door_rear_l>0.005 || q.property('xiyi_santana:door_rear_l')>0 || v.door_rear_r>0.005 || q.property('xiyi_santana:door_rear_r')>0 || v.trunk>0.005 || q.property('xiyi_santana:trunk')>0 || math.mod(math.floor(q.property('xiyi_santana:paint_style')/7),256)>0)"
+        },
+        {
+          "fuel_gauge": "q.distance_from_camera < 32 || (q.skin_id == 2 || v.rollover_active || math.abs(v.body_roll)>30 || math.abs(v.body_pitch)>30 || v.door_front_l>0.005 || q.property('xiyi_santana:door_front_l')>0 || v.door_front_r>0.005 || q.property('xiyi_santana:door_front_r')>0 || v.door_rear_l>0.005 || q.property('xiyi_santana:door_rear_l')>0 || v.door_rear_r>0.005 || q.property('xiyi_santana:door_rear_r')>0 || v.trunk>0.005 || q.property('xiyi_santana:trunk')>0 || math.mod(math.floor(q.property('xiyi_santana:paint_style')/7),256)>0)"
+        },
+        {
+          "gear_lever": "q.distance_from_camera < 48 || (q.skin_id == 2 || v.rollover_active || math.abs(v.body_roll)>30 || math.abs(v.body_pitch)>30 || v.door_front_l>0.005 || q.property('xiyi_santana:door_front_l')>0 || v.door_front_r>0.005 || q.property('xiyi_santana:door_front_r')>0 || v.door_rear_l>0.005 || q.property('xiyi_santana:door_rear_l')>0 || v.door_rear_r>0.005 || q.property('xiyi_santana:door_rear_r')>0 || v.trunk>0.005 || q.property('xiyi_santana:trunk')>0 || math.mod(math.floor(q.property('xiyi_santana:paint_style')/7),256)>0)"
+        },
+        {
+          "parking_brake": "q.distance_from_camera < 48 || (q.skin_id == 2 || v.rollover_active || math.abs(v.body_roll)>30 || math.abs(v.body_pitch)>30 || v.door_front_l>0.005 || q.property('xiyi_santana:door_front_l')>0 || v.door_front_r>0.005 || q.property('xiyi_santana:door_front_r')>0 || v.door_rear_l>0.005 || q.property('xiyi_santana:door_rear_l')>0 || v.door_rear_r>0.005 || q.property('xiyi_santana:door_rear_r')>0 || v.trunk>0.005 || q.property('xiyi_santana:trunk')>0 || math.mod(math.floor(q.property('xiyi_santana:paint_style')/7),256)>0)"
+        },
+        {
+          "indicator_stalk": "q.distance_from_camera < 48 || (q.skin_id == 2 || v.rollover_active || math.abs(v.body_roll)>30 || math.abs(v.body_pitch)>30 || v.door_front_l>0.005 || q.property('xiyi_santana:door_front_l')>0 || v.door_front_r>0.005 || q.property('xiyi_santana:door_front_r')>0 || v.door_rear_l>0.005 || q.property('xiyi_santana:door_rear_l')>0 || v.door_rear_r>0.005 || q.property('xiyi_santana:door_rear_r')>0 || v.trunk>0.005 || q.property('xiyi_santana:trunk')>0 || math.mod(math.floor(q.property('xiyi_santana:paint_style')/7),256)>0)"
+        },
+        {
+          "manual_wiper_stalk": "q.distance_from_camera < 48 || (q.skin_id == 2 || v.rollover_active || math.abs(v.body_roll)>30 || math.abs(v.body_pitch)>30 || v.door_front_l>0.005 || q.property('xiyi_santana:door_front_l')>0 || v.door_front_r>0.005 || q.property('xiyi_santana:door_front_r')>0 || v.door_rear_l>0.005 || q.property('xiyi_santana:door_rear_l')>0 || v.door_rear_r>0.005 || q.property('xiyi_santana:door_rear_r')>0 || v.trunk>0.005 || q.property('xiyi_santana:trunk')>0 || math.mod(math.floor(q.property('xiyi_santana:paint_style')/7),256)>0)"
         }
       ]
     },

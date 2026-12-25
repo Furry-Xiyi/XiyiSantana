@@ -46,12 +46,14 @@
     "orientation": "vertical",
     "factory": {
       "name": "buttons",
-      "control_name": "server_form.santana_qa_button"
+      "control_ids": {
+        "button": "server_form.santana_qa_button"
+      }
     },
     "collection_name": "form_buttons",
     "bindings": [
       {
-        "binding_name": "#form_button_length",
+        "binding_name": "#form_button_contents",
         "binding_name_override": "#collection_length"
       }
     ]
@@ -167,21 +169,852 @@
       }
     ]
   },
+  "santana_car_grid": {
+    "type": "grid",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "grid_dimensions": [
+      10,
+      5
+    ],
+    "grid_item_template": "server_form.santana_car_cell",
+    "collection_name": "form_buttons",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "santana_car_cell": {
+    "type": "panel",
+    "size": [
+      "10%",
+      "20%"
+    ],
+    "controls": [
+      {
+        "action_s18a50@common_buttons.light_text_button": {
+          "size": [
+            18,
+            18
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY18_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.365,
+          "$default_hover_alpha": 0.45,
+          "$default_pressed_alpha": 0.45,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s18a50": {
+          "type": "image",
+          "size": [
+            14,
+            14
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY18_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.5,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s18a75@common_buttons.light_text_button": {
+          "size": [
+            18,
+            18
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY18_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.5475,
+          "$default_hover_alpha": 0.675,
+          "$default_pressed_alpha": 0.675,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s18a75": {
+          "type": "image",
+          "size": [
+            14,
+            14
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY18_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.75,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s18a100@common_buttons.light_text_button": {
+          "size": [
+            18,
+            18
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY18_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.9,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s18a100": {
+          "type": "image",
+          "size": [
+            14,
+            14
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY18_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s22a50@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY22_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.365,
+          "$default_hover_alpha": 0.45,
+          "$default_pressed_alpha": 0.45,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s22a50": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY22_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.5,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s22a75@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY22_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.5475,
+          "$default_hover_alpha": 0.675,
+          "$default_pressed_alpha": 0.675,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s22a75": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY22_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.75,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s22a100@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY22_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.9,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s22a100": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY22_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s26a50@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY26_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.365,
+          "$default_hover_alpha": 0.45,
+          "$default_pressed_alpha": 0.45,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s26a50": {
+          "type": "image",
+          "size": [
+            18,
+            18
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY26_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.5,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s26a75@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY26_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.5475,
+          "$default_hover_alpha": 0.675,
+          "$default_pressed_alpha": 0.675,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s26a75": {
+          "type": "image",
+          "size": [
+            18,
+            18
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY26_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.75,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s26a100@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY26_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.9,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s26a100": {
+          "type": "image",
+          "size": [
+            18,
+            18
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XY26_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false
+        }
+      }
+    ]
+  },
   "xiyi_santana_overlay": {
     "type": "panel",
     "anchor_from": "top_left",
     "anchor_to": "top_left",
-    "offset": [
-      12,
-      22
-    ],
     "size": [
-      184,
-      120
+      "100%",
+      "100% - 50px"
     ],
     "controls": [
       {
-        "buttons_grid@server_form.santana_car_grid": {}
+        "left_cluster@server_form.xiyi_cluster_grid_L": {}
+      },
+      {
+        "right_cluster@server_form.xiyi_cluster_grid_R": {}
+      },
+      {
+        "native_top@server_form.xiyi_native_top_grid": {}
+      }
+    ]
+  },
+  "xiyi_santana_collapsed": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [
+      "100%",
+      "100% - 50px"
+    ],
+    "controls": [
+      {
+        "left_cluster@server_form.xiyi_cluster_grid_L": {}
+      },
+      {
+        "right_cluster@server_form.xiyi_cluster_grid_R": {}
+      },
+      {
+        "native_top@server_form.xiyi_native_top_grid": {}
+      }
+    ]
+  },
+  "xiyi_santana_passenger_exit": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "size": [
+      "100%",
+      "100% - 50px"
+    ],
+    "controls": [
+      {
+        "left_cluster@server_form.xiyi_cluster_grid_L": {}
+      },
+      {
+        "right_cluster@server_form.xiyi_cluster_grid_R": {}
+      },
+      {
+        "native_top@server_form.xiyi_native_top_grid": {}
       }
     ]
   },
@@ -308,178 +1141,2350 @@
       }
     ]
   },
-  "xiyi_santana_collapsed": {
+  "xiyi_square_touch_state": {
     "type": "panel",
-    "anchor_from": "top_left",
-    "anchor_to": "top_left",
-    "offset": [
-      12,
+    "size": [
+      22,
       22
     ],
-    "size": [
-      88,
-      50
-    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "$new_ui_button_texture|default": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+    "$button_alpha|default": 1,
     "controls": [
       {
-        "buttons@server_form.santana_qa_buttons": {}
+        "square_bg": {
+          "type": "image",
+          "size": [
+            22,
+            22
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "texture": "$new_ui_button_texture",
+          "alpha": "$button_alpha",
+          "layer": 1,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            22,
+            22
+          ],
+          "allow_debug_missing_texture": false,
+          "bilinear": false
+        }
       }
     ]
   },
-  "santana_car_grid": {
+  "santana_collapsed_grid": {
     "type": "grid",
     "size": [
-      184,
-      120
+      72,
+      24
     ],
     "grid_dimensions": [
-      2,
-      6
+      3,
+      1
     ],
     "grid_item_template": "server_form.santana_car_cell",
     "collection_name": "form_buttons",
     "anchor_from": "top_left",
-    "anchor_to": "top_left",
-    "bindings": [
+    "anchor_to": "top_left"
+  },
+  "santana_passenger_grid": {
+    "type": "grid",
+    "size": [
+      48,
+      24
+    ],
+    "grid_dimensions": [
+      2,
+      1
+    ],
+    "grid_item_template": "server_form.santana_car_cell",
+    "collection_name": "form_buttons",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left"
+  },
+  "xiyi_square_touch_state_18": {
+    "type": "panel",
+    "size": [
+      18,
+      18
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "$new_ui_button_texture|default": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+    "$button_alpha|default": 1,
+    "controls": [
       {
-        "binding_name": "#form_button_length",
-        "binding_name_override": "#collection_length"
+        "square_bg": {
+          "type": "image",
+          "size": [
+            18,
+            18
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "texture": "$new_ui_button_texture",
+          "alpha": "$button_alpha",
+          "layer": 1,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            22,
+            22
+          ],
+          "allow_debug_missing_texture": false,
+          "bilinear": false
+        }
       }
     ]
   },
-  "santana_car_cell": {
+  "xiyi_square_touch_state_22": {
     "type": "panel",
     "size": [
-      92,
-      20
+      22,
+      22
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "$new_ui_button_texture|default": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+    "$button_alpha|default": 1,
+    "controls": [
+      {
+        "square_bg": {
+          "type": "image",
+          "size": [
+            22,
+            22
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "texture": "$new_ui_button_texture",
+          "alpha": "$button_alpha",
+          "layer": 1,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            22,
+            22
+          ],
+          "allow_debug_missing_texture": false,
+          "bilinear": false
+        }
+      }
+    ]
+  },
+  "xiyi_square_touch_state_26": {
+    "type": "panel",
+    "size": [
+      26,
+      26
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "$new_ui_button_texture|default": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+    "$button_alpha|default": 1,
+    "controls": [
+      {
+        "square_bg": {
+          "type": "image",
+          "size": [
+            26,
+            26
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "texture": "$new_ui_button_texture",
+          "alpha": "$button_alpha",
+          "layer": 1,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            22,
+            22
+          ],
+          "allow_debug_missing_texture": false,
+          "bilinear": false
+        }
+      }
+    ]
+  },
+  "xiyi_native_top_cell": {
+    "type": "panel",
+    "size": [
+      40,
+      40
     ],
     "controls": [
       {
-        "action@common_buttons.light_text_button": {
+        "settings_18_0@common_buttons.light_text_button": {
           "size": [
-            88,
-            19
-          ],
-          "layer": 1,
-          "prevent_touch_input": true,
-          "$pressed_button_name": "button.form_button_click",
-          "$button_text": "#form_button_text",
-          "$button_text_binding_type": "collection",
-          "$button_text_grid_collection_name": "form_buttons",
-          "$button_text_max_size": [
-            "100% - 8px",
-            16
-          ],
-          "bindings": [
-            {
-              "binding_type": "collection_details",
-              "binding_collection_name": "form_buttons"
-            },
-            {
-              "binding_name": "#form_button_texture",
-              "binding_name_override": "#santana_icon",
-              "binding_type": "collection",
-              "binding_collection_name": "form_buttons"
-            },
-            {
-              "binding_name": "#form_button_text",
-              "binding_name_override": "#santana_grid_label",
-              "binding_type": "collection",
-              "binding_collection_name": "form_buttons"
-            },
-            {
-              "binding_type": "view",
-              "source_property_name": "((#santana_icon = '') and (not (#santana_grid_label = '')))",
-              "target_property_name": "#visible"
-            }
-          ],
-          "anchor_from": "top_left",
-          "anchor_to": "top_left"
-        }
-      },
-      {
-        "collapse@common_buttons.light_text_button": {
-          "size": [
-            23,
-            19
+            18,
+            18
           ],
           "layer": 1,
           "prevent_touch_input": true,
           "$pressed_button_name": "button.form_button_click",
           "$button_text": "",
-          "$button_text_max_size": [
-            "100% - 8px",
-            16
-          ],
           "bindings": [
             {
               "binding_type": "collection_details",
               "binding_collection_name": "form_buttons"
             },
             {
-              "binding_name": "#form_button_texture",
-              "binding_name_override": "#santana_icon",
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
               "binding_type": "collection",
               "binding_collection_name": "form_buttons"
             },
             {
               "binding_type": "view",
-              "source_property_name": "(not (#santana_icon = ''))",
+              "source_property_name": "(#xiyi_style = 'XYTOP18_0')",
               "target_property_name": "#visible"
             }
           ],
-          "anchor_from": "top_left",
-          "anchor_to": "top_left"
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false,
+          "offset": [
+            -22,
+            -10
+          ]
         }
       },
       {
-        "collapse_symbol": {
+        "glyph_18_0": {
           "type": "image",
           "size": [
-            11,
-            11
+            16,
+            16
           ],
-          "offset": [
-            6,
-            4
-          ],
-          "layer": 3,
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
           "bindings": [
             {
               "binding_name": "#form_button_texture",
-              "binding_name_override": "#santana_icon",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
               "binding_type": "collection",
               "binding_collection_name": "form_buttons"
             },
             {
               "binding_type": "view",
-              "source_property_name": "(not (#santana_icon = ''))",
+              "source_property_name": "(#xiyi_style = 'XYTOP18_0')",
               "target_property_name": "#visible"
             }
           ],
-          "texture": "textures/ui/dropdown_chevron_up"
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false,
+          "offset": [
+            -22,
+            -10
+          ]
+        }
+      },
+      {
+        "settings_18_1@common_buttons.light_text_button": {
+          "size": [
+            18,
+            18
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYTOP18_1')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false,
+          "offset": [
+            -13,
+            -10
+          ]
+        }
+      },
+      {
+        "glyph_18_1": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYTOP18_1')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false,
+          "offset": [
+            -13,
+            -10
+          ]
+        }
+      },
+      {
+        "settings_22_0@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYTOP22_0')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false,
+          "offset": [
+            -14,
+            -8
+          ]
+        }
+      },
+      {
+        "glyph_22_0": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYTOP22_0')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false,
+          "offset": [
+            -14,
+            -8
+          ]
+        }
+      },
+      {
+        "settings_22_1@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYTOP22_1')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false,
+          "offset": [
+            -3,
+            -8
+          ]
+        }
+      },
+      {
+        "glyph_22_1": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYTOP22_1')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false,
+          "offset": [
+            -3,
+            -8
+          ]
+        }
+      },
+      {
+        "settings_26_0@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYTOP26_0')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false,
+          "offset": [
+            -6,
+            -6
+          ]
+        }
+      },
+      {
+        "glyph_26_0": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYTOP26_0')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false,
+          "offset": [
+            -6,
+            -6
+          ]
+        }
+      },
+      {
+        "settings_26_1@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYTOP26_1')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false,
+          "offset": [
+            7,
+            -6
+          ]
+        }
+      },
+      {
+        "glyph_26_1": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYTOP26_1')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false,
+          "offset": [
+            7,
+            -6
+          ]
         }
       }
     ]
   },
-  "xiyi_santana_passenger_exit": {
+  "xiyi_native_top_grid": {
+    "type": "grid",
+    "size": [
+      400,
+      200
+    ],
+    "grid_dimensions": [
+      10,
+      5
+    ],
+    "grid_item_template": "server_form.xiyi_native_top_cell",
+    "collection_name": "form_buttons",
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle"
+  },
+  "xiyi_cluster_cell_L": {
     "type": "panel",
+    "size": [
+      28,
+      28
+    ],
+    "controls": [
+      {
+        "action_s18a50@common_buttons.light_text_button": {
+          "size": [
+            18,
+            18
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL18_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.365,
+          "$default_hover_alpha": 0.365,
+          "$default_pressed_alpha": 0.45,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s18a50": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL18_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.5,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s18a75@common_buttons.light_text_button": {
+          "size": [
+            18,
+            18
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL18_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.5475,
+          "$default_hover_alpha": 0.5475,
+          "$default_pressed_alpha": 0.675,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s18a75": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL18_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.75,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s18a100@common_buttons.light_text_button": {
+          "size": [
+            18,
+            18
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL18_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s18a100": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL18_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s22a50@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL22_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.365,
+          "$default_hover_alpha": 0.365,
+          "$default_pressed_alpha": 0.45,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s22a50": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL22_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.5,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s22a75@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL22_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.5475,
+          "$default_hover_alpha": 0.5475,
+          "$default_pressed_alpha": 0.675,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s22a75": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL22_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.75,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s22a100@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL22_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s22a100": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL22_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s26a50@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL26_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.365,
+          "$default_hover_alpha": 0.365,
+          "$default_pressed_alpha": 0.45,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s26a50": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL26_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.5,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s26a75@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL26_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.5475,
+          "$default_hover_alpha": 0.5475,
+          "$default_pressed_alpha": 0.675,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s26a75": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL26_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.75,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s26a100@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL26_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s26a100": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYL26_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false
+        }
+      }
+    ]
+  },
+  "xiyi_cluster_grid_L": {
+    "type": "grid",
+    "size": [
+      280,
+      140
+    ],
+    "grid_dimensions": [
+      10,
+      5
+    ],
+    "grid_item_template": "server_form.xiyi_cluster_cell_L",
+    "collection_name": "form_buttons",
     "anchor_from": "top_left",
     "anchor_to": "top_left",
     "offset": [
       12,
-      22
-    ],
+      44
+    ]
+  },
+  "xiyi_cluster_cell_R": {
+    "type": "panel",
     "size": [
-      88,
-      25
+      28,
+      28
     ],
     "controls": [
       {
-        "buttons@server_form.santana_qa_buttons": {}
+        "action_s18a50@common_buttons.light_text_button": {
+          "size": [
+            18,
+            18
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR18_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.365,
+          "$default_hover_alpha": 0.365,
+          "$default_pressed_alpha": 0.45,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s18a50": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR18_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.5,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s18a75@common_buttons.light_text_button": {
+          "size": [
+            18,
+            18
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR18_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.5475,
+          "$default_hover_alpha": 0.5475,
+          "$default_pressed_alpha": 0.675,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s18a75": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR18_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.75,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s18a100@common_buttons.light_text_button": {
+          "size": [
+            18,
+            18
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR18_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_18",
+          "$button_size_override": [
+            18,
+            18
+          ],
+          "$button_image_size": [
+            18,
+            18
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s18a100": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR18_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s22a50@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR22_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.365,
+          "$default_hover_alpha": 0.365,
+          "$default_pressed_alpha": 0.45,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s22a50": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR22_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.5,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s22a75@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR22_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.5475,
+          "$default_hover_alpha": 0.5475,
+          "$default_pressed_alpha": 0.675,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s22a75": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR22_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.75,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s22a100@common_buttons.light_text_button": {
+          "size": [
+            22,
+            22
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR22_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_22",
+          "$button_size_override": [
+            22,
+            22
+          ],
+          "$button_image_size": [
+            22,
+            22
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s22a100": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR22_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s26a50@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR26_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.365,
+          "$default_hover_alpha": 0.365,
+          "$default_pressed_alpha": 0.45,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s26a50": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR26_50')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.5,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s26a75@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR26_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.5475,
+          "$default_hover_alpha": 0.5475,
+          "$default_pressed_alpha": 0.675,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s26a75": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR26_75')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 0.75,
+          "bilinear": false
+        }
+      },
+      {
+        "action_s26a100@common_buttons.light_text_button": {
+          "size": [
+            26,
+            26
+          ],
+          "layer": 1,
+          "prevent_touch_input": true,
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR26_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "$default_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$hover_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$pressed_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button_pressed",
+          "$locked_button_texture": "textures/ui/xiyi_vehicle/touch/square_touch_button",
+          "$default_button_alpha": 0.73,
+          "$default_hover_alpha": 0.73,
+          "$default_pressed_alpha": 0.9,
+          "$button_state_panel": "server_form.xiyi_square_touch_state_26",
+          "$button_size_override": [
+            26,
+            26
+          ],
+          "$button_image_size": [
+            26,
+            26
+          ],
+          "$border_visible": false,
+          "visible": false
+        }
+      },
+      {
+        "symbol_s26a100": {
+          "type": "image",
+          "size": [
+            16,
+            16
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 8,
+          "texture": "#texture",
+          "allow_debug_missing_texture": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#xiyi_style",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#xiyi_style = 'XYR26_100')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "visible": false,
+          "alpha": 1,
+          "bilinear": false
+        }
       }
+    ]
+  },
+  "xiyi_cluster_grid_R": {
+    "type": "grid",
+    "size": [
+      280,
+      140
+    ],
+    "grid_dimensions": [
+      10,
+      5
+    ],
+    "grid_item_template": "server_form.xiyi_cluster_cell_R",
+    "collection_name": "form_buttons",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [
+      -64,
+      65
     ]
   }
 }

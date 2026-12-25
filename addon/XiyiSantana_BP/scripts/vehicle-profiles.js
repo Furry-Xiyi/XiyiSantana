@@ -386,6 +386,21 @@ gli.turnLower=gli.wheelControls['xiyi_santana:turn_stalk_lower'].point;
 gli.turnCancel=gli.wheelControls['xiyi_santana:beam_stalk'].point;
 gli.wiper=gli.wheelControls['xiyi_santana:wiper_stalk'].point;
 gli.ignitionLock=gli.wheelControls['xiyi_santana:ignition_lock'].point;
+// Two adjoining half-plaques: physical top keeps the original right-turn mapping,
+// physical bottom keeps the original left-turn mapping. No middle cancel target.
+function twoTurnBands(profile){
+ const face=profile.wheelPlaques.left, h=face.height/2, tilt=face.tilt*Math.PI/180;
+ for(const [suffix,sign] of [["lower",1],["upper",-1]]){
+  const row=profile.wheelControls["xiyi_santana:turn_stalk_"+suffix],d=face.height/4*sign;
+  row.point=[face.face[0]-Math.sin(tilt)*d,face.face[1]+Math.cos(tilt)*d-h/2,face.face[2]];
+  row.height=h;
+ }
+ profile.turnUpper=profile.wheelControls["xiyi_santana:turn_stalk_upper"].point;
+ profile.turnLower=profile.wheelControls["xiyi_santana:turn_stalk_lower"].point;
+ delete profile.wheelControls["xiyi_santana:beam_stalk"];
+ delete profile.turnCancel;
+}
+twoTurnBands(base);twoTurnBands(gli);
 gli.hornSize={width:.108,height:.108};
 gli.ignition=[0.4615625,1.184632315,0.604577784];
 gli.shifter=[0,14.92/16-.0425,9.17/16];
@@ -400,13 +415,13 @@ gli.seats=[[.45,.677804,.299014],[-.45,.677804,.299014],[.4375,.695202,-.949038]
 gli.latches=[[18.793087/16,18.074915/16-.20,.65/16],[-18.793087/16,18.074915/16-.20,.65/16],[18.588807/16,18.403396/16-.20,-18.27/16],[-18.588807/16,18.403396/16-.20,-18.27/16],[0,18.91/16-.14,-47.33/16]];
 gli.innerDoorPoints=[[15.53/16,17.81/16,-12.83/16],[-15.53/16,17.81/16,-12.83/16],[15.53/16,17.81/16,8.42/16],[-15.53/16,17.81/16,8.42/16]];
 gli.hazardSize={"width":0.074375,"height":0.073875};
-gli.hazard=[0,0.97356689,0.81481865];
-gli.hazardFace={"point":[0,1.01050439,0.81481865],"width":0.054375,"height":0.051875,"tilt":-15};
+gli.hazard=[0.0159537,0.97356689,0.81676276];
+gli.hazardFace={"point":[0.0159537,1.01050439,0.81676276],"width":0.054375,"height":0.051875,"tilt":-15,"yaw":13.89558};
 gli.headSize={"width":0.145,"height":0.084};
 gli.headPoint=[0.818125,0.98675,0.84375];
 gli.head=[-gli.headPoint[0],gli.headPoint[1],gli.headPoint[2]];
 gli.headFaces=[{"point":[0.835625,1.02875,0.825],"width":0.078125,"height":0.07625},{"point":[0.7753125,1.028125,0.8675],"width":0.045625,"height":0.02625}];
-gli.hazardPress=[0,-0.046587428/16,0.173866649/16];
+gli.hazardPress=[-0.00260966,-0.00291171,0.01054865];
 gli.fuelDoor=[-17/16,18/16,-34.3/16];
 gli.exhaust={right:-11/16,up:7.45/16,back:47.5/16};
 // Tail outlet centers reconstructed from both 11-segment rims using actual BB ZYX rotation.

@@ -217,3 +217,103 @@ xiyi_jetta.paint.6=纪念碑灰
 xiyi.vehicle.hud.durability=耐久
 xiyi_santana.paint.choose=选择车漆
 xiyi_santana.paint.apply=应用车漆
+
+xiyi.vehicle.hud.custom.title=车辆 HUD 自定义
+xiyi.vehicle.hud.custom.choose=选择按钮
+xiyi.vehicle.hud.custom.edit=调整选中的按钮
+xiyi.vehicle.hud.custom.quick=原版快速视角切换按钮
+xiyi.vehicle.hud.custom.top_scale=原版顶部按钮大小
+xiyi.vehicle.hud.custom.small=小
+xiyi.vehicle.hud.custom.medium=中
+xiyi.vehicle.hud.custom.big=大
+xiyi.vehicle.hud.custom.nudge=设置按钮左右微调
+xiyi.vehicle.hud.custom.apply_top=保存顶部按钮定位
+xiyi.vehicle.hud.custom.reset_all=恢复全部默认
+xiyi.vehicle.hud.custom.x=横向位置（%）
+xiyi.vehicle.hud.custom.y=纵向位置（%）
+xiyi.vehicle.hud.custom.size=按钮边长（HUD 像素）
+xiyi.vehicle.hud.custom.opacity=不透明度（%）
+xiyi.vehicle.hud.custom.apply=保存此按钮
+xiyi.vehicle.hud.custom.reset_one=恢复此按钮默认
+xiyi.vehicle.hud.custom.back=返回
+xiyi.vehicle.hud.custom.button.collapse=收起 / 展开
+xiyi.vehicle.hud.custom.button.left=左转灯
+xiyi.vehicle.hud.custom.button.right=右转灯
+xiyi.vehicle.hud.custom.button.hazard=双闪
+xiyi.vehicle.hud.custom.button.light=灯光
+xiyi.vehicle.hud.custom.button.flash=闪远光
+xiyi.vehicle.hud.custom.button.wiper=雨刮
+xiyi.vehicle.hud.custom.button.gear=换挡
+xiyi.vehicle.hud.custom.button.ignition=启动 / 熄火
+xiyi.vehicle.hud.custom.button.horn=喇叭
+xiyi.vehicle.hud.custom.button.camera=切换视角
+xiyi.vehicle.hud.custom.button.exit=开门下车
+
+action.interact.xiyi_santana.key_close_doors_first=请先关闭全部车门和后备箱，再上锁
+
+action.interact.xiyi_santana.door_exit_blocked=车门外没有安全落脚位置，请换个地方停车
+
+action.interact.xiyi_santana.rollover_rescue=车辆翻倒：反复按 Shift 或车门按钮拉门脱困；也可使用 /xiyi_santana:rescue_exit
+
+action.interact.xiyi_santana.hud_inventory_released=已释放HUD输入，点击物品栏右侧按钮打开背包；重新点车内控制恢复表单。
+
+action.interact.xiyi_santana.hotbar_release=切换物品（暂时关闭浮层）
+
+action.interact.xiyi_santana.hotbar_release_hint=浮层已关闭，点物品栏选择物品后自动恢复。
+
+xiyi.vehicle.hud.custom.button.settings=HUD 设置
+xiyi.vehicle.hud.custom.position=屏幕位置（与占用位置交换）
+
+xiyi.vehicle.hud.custom.slot.6=暂停键右侧
+xiyi.vehicle.hud.custom.slot.13=左侧上方
+xiyi.vehicle.hud.custom.slot.16=右侧上方
+xiyi.vehicle.hud.custom.slot.33=左侧中部
+xiyi.vehicle.hud.custom.slot.43=左侧下方
+
+xiyi.vehicle.hud.custom.quick_perspective=原生快速视角按钮
+
+xiyi.vehicle.hud.custom.off=关闭
+
+xiyi.vehicle.hud.custom.on=开启
+
+xiyi.vehicle.hud.custom.native_top_size=原生顶部按钮大小
+
+xiyi.vehicle.hud.custom.native_size.0=小
+
+xiyi.vehicle.hud.custom.native_size.1=中
+
+xiyi.vehicle.hud.custom.native_size.2=大
+
+
+
+
+xiyi.vehicle.hud.custom.slot.20=左中上 1
+
+xiyi.vehicle.hud.custom.slot.21=左中上 2
+
+xiyi.vehicle.hud.custom.slot.22=左中上 3
+
+xiyi.vehicle.hud.custom.slot.23=左中上 4
+
+xiyi.vehicle.hud.custom.slot.26=右中上 1
+
+
+xiyi.vehicle.hud.custom.slot.36=右中 1
+
+xiyi.vehicle.hud.custom.slot.37=右中 2
+
+xiyi.vehicle.hud.custom.slot.46=右下 1
+
+xiyi.vehicle.hud.custom.slot.47=右下 2
+xiyi.vehicle.hud.custom.slot.0=左组上排左
+xiyi.vehicle.hud.custom.slot.1=左组上排中
+xiyi.vehicle.hud.custom.slot.2=左组上排右
+xiyi.vehicle.hud.custom.slot.10=左组下排左
+xiyi.vehicle.hud.custom.slot.11=左组下排中
+xiyi.vehicle.hud.custom.slot.12=左组下排右
+xiyi.vehicle.hud.custom.slot.7=右组上排左
+xiyi.vehicle.hud.custom.slot.8=右组上排右
+xiyi.vehicle.hud.custom.slot.17=右组中排左
+xiyi.vehicle.hud.custom.slot.18=右组中排右
+xiyi.vehicle.hud.custom.slot.27=右组下排左
+xiyi.vehicle.hud.custom.slot.28=右组下排右

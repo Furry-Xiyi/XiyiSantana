@@ -21,29 +21,30 @@
         },
         "leftarm": {
           "position": [
-            "0.0000 + (2.623366 * (math.cos(((v.xiyi_santana_hand_steer ?? 0.0) * (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8))) - math.sin(((v.xiyi_santana_hand_steer ?? 0.0) * (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8))) - 1.0))",
-            "0.0000 + ((2.623366 * (math.sin(((v.xiyi_santana_hand_steer ?? 0.0) * (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8))) + math.cos(((v.xiyi_santana_hand_steer ?? 0.0) * (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8))) - 1.0)) * math.cos(24))",
-            "1.7500 + ((2.623366 * (math.sin(((v.xiyi_santana_hand_steer ?? 0.0) * (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8))) + math.cos(((v.xiyi_santana_hand_steer ?? 0.0) * (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8))) - 1.0)) * math.sin(24))"
+            "(v.xiyi_world_grip_radius * (math.cos(v.xiyi_world_grip_la) - math.sin(v.xiyi_world_grip_la) - 1.0))",
+            "(v.xiyi_world_grip_radius * (math.sin(v.xiyi_world_grip_la) + math.cos(v.xiyi_world_grip_la) - 1.0)) * math.cos(v.xiyi_world_grip_tilt)",
+            "1.75 + (v.xiyi_world_grip_radius * (math.sin(v.xiyi_world_grip_la) + math.cos(v.xiyi_world_grip_la) - 1.0)) * math.sin(v.xiyi_world_grip_tilt) + v.xiyi_world_grip_ll"
           ],
           "rotation": [
             "-73 - this",
             "12 - this",
-            "-16 - this"
+            "-16 + math.clamp(v.xiyi_world_grip_la / 8.0, -22.5, 22.5) - this"
           ]
         },
         "rightarm": {
           "position": [
-            0,
-            0.4,
-            0.45
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 0.37 : 0) - (v.xiyi_world_grip_radius * (math.cos(v.xiyi_world_grip_ra) + math.sin(v.xiyi_world_grip_ra) - 1.0))",
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 0 : 0.4) + (v.xiyi_world_grip_radius * (-math.sin(v.xiyi_world_grip_ra) + math.cos(v.xiyi_world_grip_ra) - 1.0)) * math.cos(v.xiyi_world_grip_tilt)",
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 1.75 : 0.45) + (v.xiyi_world_grip_radius * (-math.sin(v.xiyi_world_grip_ra) + math.cos(v.xiyi_world_grip_ra) - 1.0)) * math.sin(v.xiyi_world_grip_tilt) + v.xiyi_world_grip_rl"
           ],
           "rotation": [
-            "-34 - this",
-            "-16 - this",
-            "17 - this"
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? -73 : -34) - this",
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? -12 : -16) - this",
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 16 : 17) + math.clamp(v.xiyi_world_grip_ra / 8.0, -22.5, 22.5) - this"
           ]
         }
-      }
+      },
+      "anim_time_update": "v.xiyi_world_grip_radius=(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 2.486308 : 2.623366); v.xiyi_world_grip_tilt=(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 24.03 : 24); v.xiyi_world_grip_lp=math.min_angle(((v.xiyi_santana_hand_steer ?? 0.0) * (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378 : 559.8)) + (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 60 : 0)); v.xiyi_world_grip_rp=math.min_angle(((v.xiyi_santana_hand_steer ?? 0.0) * (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378 : 559.8)) + (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? -60 : 180)); v.xiyi_world_grip_la=((math.abs(v.xiyi_world_grip_lp) <= 120.0) ? v.xiyi_world_grip_lp : ((v.xiyi_world_grip_lp >= 0.0 ? 1.0 : -1.0) * (180.0 - math.abs(v.xiyi_world_grip_lp)) * 2.0)) - (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 60 : 0); v.xiyi_world_grip_ra=((math.abs(v.xiyi_world_grip_rp) <= 120.0) ? v.xiyi_world_grip_rp : ((v.xiyi_world_grip_rp >= 0.0 ? 1.0 : -1.0) * (180.0 - math.abs(v.xiyi_world_grip_rp)) * 2.0)) + (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 60 : 0); v.xiyi_world_grip_ll=(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 3.2 * math.sin(90.0 * math.max(0.0, math.abs(v.xiyi_world_grip_lp) - 120.0) / 60.0) : 0); v.xiyi_world_grip_rl=(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 3.2 * math.sin(90.0 * math.max(0.0, math.abs(v.xiyi_world_grip_rp) - 120.0) / 60.0) : 0); return q.anim_time + q.delta_time;"
     },
     "animation.xiyi_santana.passenger_body": {
       "loop": true,
@@ -77,34 +78,41 @@
     "animation.xiyi_santana.native_driver_hands": {
       "loop": true,
       "override_previous_animation": true,
-      "blend_weight": "(v.is_first_person && (query.is_riding_any_entity_of_type('xiyi_santana:seat_front_l','xiyi_santana:santana','xiyi_jetta:gli_2025') && query.get_equipped_item_name('main_hand') == '' && query.get_equipped_item_name('off_hand') == '' && !query.is_in_ui)) ? 1.0 : 0.0",
+      "blend_weight": 0,
       "bones": {
         "leftarm": {
           "position": [
-            "-12.2500 - (2.623366 * (math.cos(((v.xiyi_santana_hand_steer ?? 0.0) * (-(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8)))) - math.sin(((v.xiyi_santana_hand_steer ?? 0.0) * (-(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8)))) - 1.0))",
-            "0.2500 + ((2.623366 * (math.sin(((v.xiyi_santana_hand_steer ?? 0.0) * (-(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8)))) + math.cos(((v.xiyi_santana_hand_steer ?? 0.0) * (-(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8)))) - 1.0)) * math.cos(24))",
-            "8.5000 - ((2.623366 * (math.sin(((v.xiyi_santana_hand_steer ?? 0.0) * (-(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8)))) + math.cos(((v.xiyi_santana_hand_steer ?? 0.0) * (-(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378.0 : 559.8)))) - 1.0)) * math.sin(24))"
+            "-12.25 - (v.xiyi_native_grip_radius * (math.cos(v.xiyi_native_grip_la) - math.sin(v.xiyi_native_grip_la) - 1.0))",
+            "0.25 + (v.xiyi_native_grip_radius * (math.sin(v.xiyi_native_grip_la) + math.cos(v.xiyi_native_grip_la) - 1.0)) * math.cos(v.xiyi_native_grip_tilt)",
+            "8.5 - (v.xiyi_native_grip_radius * (math.sin(v.xiyi_native_grip_la) + math.cos(v.xiyi_native_grip_la) - 1.0)) * math.sin(v.xiyi_native_grip_tilt) - v.xiyi_native_grip_ll"
           ],
           "rotation": [
             46,
             -18,
-            -155
+            "-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5)"
           ]
         },
         "rightarm": {
           "position": [
-            15,
-            -4.5,
-            5.5
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 11.88 : 15) + (v.xiyi_native_grip_radius * (math.cos(v.xiyi_native_grip_ra) + math.sin(v.xiyi_native_grip_ra) - 1.0))",
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 0.25 : -4.5) + (v.xiyi_native_grip_radius * (-math.sin(v.xiyi_native_grip_ra) + math.cos(v.xiyi_native_grip_ra) - 1.0)) * math.cos(v.xiyi_native_grip_tilt)",
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 8.5 : 5.5) - (v.xiyi_native_grip_radius * (-math.sin(v.xiyi_native_grip_ra) + math.cos(v.xiyi_native_grip_ra) - 1.0)) * math.sin(v.xiyi_native_grip_tilt) - v.xiyi_native_grip_rl"
           ],
           "rotation": [
-            77.5,
-            13.5,
-            164
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 46 : 77.5)",
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 18 : 13.5)",
+            "(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 155 : 164) + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5)"
+          ]
+        },
+        "body": {
+          "rotation": [
+            "q.target_x_rotation - math.clamp((v.player_x_rotation ?? q.camera_rotation(0)), -90, 90)",
+            "q.target_y_rotation - math.clamp((v.xiyi_native_view_yaw ?? 0.0), -90, 90)",
+            0
           ]
         }
       },
-      "anim_time_update": "v.xiyi_santana_native_driver=1.0; return q.anim_time + q.delta_time;"
+      "anim_time_update": "v.xiyi_native_grip_radius=(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 2.486308 : 2.623366); v.xiyi_native_grip_tilt=(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 24.03 : 24); v.xiyi_native_grip_lp=math.min_angle((-1.0 * ((v.xiyi_santana_hand_steer ?? 0.0) * (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378 : 559.8))) + (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 60 : 0)); v.xiyi_native_grip_rp=math.min_angle((-1.0 * ((v.xiyi_santana_hand_steer ?? 0.0) * (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 378 : 559.8))) + (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? -60 : 180)); v.xiyi_native_grip_la=((math.abs(v.xiyi_native_grip_lp) <= 120.0) ? v.xiyi_native_grip_lp : ((v.xiyi_native_grip_lp >= 0.0 ? 1.0 : -1.0) * (180.0 - math.abs(v.xiyi_native_grip_lp)) * 2.0)) - (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 60 : 0); v.xiyi_native_grip_ra=((math.abs(v.xiyi_native_grip_rp) <= 120.0) ? v.xiyi_native_grip_rp : ((v.xiyi_native_grip_rp >= 0.0 ? 1.0 : -1.0) * (180.0 - math.abs(v.xiyi_native_grip_rp)) * 2.0)) + (query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 60 : 0); v.xiyi_native_grip_ll=(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 3.2 * math.sin(90.0 * math.max(0.0, math.abs(v.xiyi_native_grip_lp) - 120.0) / 60.0) : 0); v.xiyi_native_grip_rl=(query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') ? 3.2 * math.sin(90.0 * math.max(0.0, math.abs(v.xiyi_native_grip_rp) - 120.0) / 60.0) : 0); return q.anim_time + q.delta_time;"
     },
     "animation.xiyi_santana.hand_steer_0": {
       "loop": true,
@@ -39607,7 +39615,7 @@
           ]
         }
       },
-      "anim_time_update": "v.xiyi_santana_native_driver=0.0; return q.anim_time + q.delta_time;"
+      "anim_time_update": "v.xiyi_santana_native_driver=0.0; v.xiyi_santana_native_empty=0.0; v.xiyi_native_view_yaw=0.0; return q.anim_time + q.delta_time;"
     },
     "animation.xiyi_santana.hand_steer_41": {
       "loop": true,
@@ -41848,6 +41856,1064 @@
           ]
         }
       }
+    },
+    "animation.xiyi_santana.native_hand_role_empty": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; v.xiyi_native_view_yaw=0.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_hand_role_item": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 0.0; v.xiyi_native_view_yaw=0.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_hand_role_off": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_santana_native_driver = 0.0; v.xiyi_santana_native_empty = 0.0; v.xiyi_native_view_yaw=0.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_0": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -90.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_1": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -87.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_2": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -84.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_3": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -81.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_4": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -78.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_5": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -75.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_6": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -72.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_7": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -69.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_8": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -66.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_9": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -63.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_10": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -60.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_11": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -57.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_12": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -54.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_13": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -51.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_14": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -48.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_15": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -45.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_16": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -42.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_17": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -39.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_18": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -36.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_19": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -33.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_20": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -30.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_21": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -27.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_22": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -24.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_23": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -21.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_24": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -18.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_25": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -15.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_26": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -12.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_27": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -9.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_28": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -6.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_29": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = -3.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_30": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 0.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_31": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 3.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_32": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 6.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_33": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 9.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_34": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 12.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_35": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 15.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_36": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 18.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_37": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 21.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_38": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 24.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_39": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 27.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_40": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 30.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_41": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 33.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_42": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 36.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_43": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 39.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_44": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 42.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_45": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 45.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_46": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 48.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_47": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 51.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_48": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 54.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_49": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 57.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_50": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 60.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_51": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 63.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_52": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 66.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_53": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 69.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_54": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 72.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_55": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 75.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_56": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 78.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_57": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 81.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_58": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 84.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_59": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 87.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_view_60": {
+      "loop": true,
+      "animation_length": 1,
+      "blend_weight": 1,
+      "anim_time_update": "v.xiyi_native_view_yaw = 90.0; v.xiyi_santana_native_driver = 1.0; v.xiyi_santana_native_empty = 1.0; return q.anim_time + q.delta_time;",
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.xiyi_santana.native_driver_hands_santana": {
+      "loop": true,
+      "override_previous_animation": true,
+      "blend_weight": "(v.is_first_person && query.is_local_player && ((v.xiyi_santana_native_driver ?? 0.0) > 0.5 && (v.xiyi_santana_native_empty ?? 0.0) > 0.5 && query.is_riding_any_entity_of_type('xiyi_santana:seat_front_l','xiyi_santana:santana') && q.is_item_name_any('slot.weapon.mainhand', ''))) ? 1.0 : 0.0",
+      "bones": {
+        "leftarm": {
+          "position": [
+            "((-12.25 - (v.xiyi_native_grip_radius * (math.cos(v.xiyi_native_grip_la) - math.sin(v.xiyi_native_grip_la) - 1.0))) + (1.037642 * math.cos(-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5)) - -5.749695 * math.sin(-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5))) + -0.2) + 2.2",
+            "(-9.25 + (v.xiyi_native_grip_radius * (math.sin(v.xiyi_native_grip_la) + math.cos(v.xiyi_native_grip_la) - 1.0)) * math.cos(v.xiyi_native_grip_tilt)) + (1.037642 * math.sin(-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5)) + -5.749695 * math.cos(-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5))) + -0.65",
+            "((8.5 - (v.xiyi_native_grip_radius * (math.sin(v.xiyi_native_grip_la) + math.cos(v.xiyi_native_grip_la) - 1.0)) * math.sin(v.xiyi_native_grip_tilt) - v.xiyi_native_grip_ll) + 1.592097 + -2.5) + 4"
+          ],
+          "rotation": [
+            82,
+            -8,
+            "-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5)"
+          ],
+          "scale": [
+            0.86,
+            0.86,
+            0.86
+          ]
+        },
+        "rightarm": {
+          "position": [
+            "((15 + (v.xiyi_native_grip_radius * (math.cos(v.xiyi_native_grip_ra) + math.sin(v.xiyi_native_grip_ra) - 1.0))) + (-1.086784 * math.cos(164 + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5)) - -1.414857 * math.sin(164 + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5))) + 0.2) - 1.4",
+            "(-4.5 + (v.xiyi_native_grip_radius * (-math.sin(v.xiyi_native_grip_ra) + math.cos(v.xiyi_native_grip_ra) - 1.0)) * math.cos(v.xiyi_native_grip_tilt)) + (-1.086784 * math.sin(164 + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5)) + -1.414857 * math.cos(164 + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5))) + -0.5",
+            "((5.5 - (v.xiyi_native_grip_radius * (-math.sin(v.xiyi_native_grip_ra) + math.cos(v.xiyi_native_grip_ra) - 1.0)) * math.sin(v.xiyi_native_grip_tilt) - v.xiyi_native_grip_rl) + -1.00931 + -2) + 3.5"
+          ],
+          "rotation": [
+            85,
+            8,
+            "164 + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5)"
+          ],
+          "scale": [
+            0.86,
+            0.86,
+            0.86
+          ]
+        },
+        "body": {
+          "rotation": [
+            "q.target_x_rotation + math.clamp((v.player_x_rotation ?? q.camera_rotation(0)), -90, 90)",
+            "q.target_y_rotation - math.clamp((v.xiyi_native_view_yaw ?? 0.0), -90, 90)",
+            0
+          ]
+        }
+      },
+      "anim_time_update": "v.xiyi_native_grip_radius=2.623366; v.xiyi_native_grip_tilt=24; v.xiyi_native_grip_lp=math.min_angle(((v.xiyi_santana_hand_steer ?? 0.0) * 559.8) + 0); v.xiyi_native_grip_rp=math.min_angle(((v.xiyi_santana_hand_steer ?? 0.0) * 559.8) + 180); v.xiyi_native_grip_la=((math.abs(v.xiyi_native_grip_lp) <= 120.0) ? v.xiyi_native_grip_lp : ((v.xiyi_native_grip_lp >= 0.0 ? 1.0 : -1.0) * (180.0 - math.abs(v.xiyi_native_grip_lp)) * 2.0)) - 0; v.xiyi_native_grip_ra=((math.abs(v.xiyi_native_grip_rp) <= 120.0) ? v.xiyi_native_grip_rp : ((v.xiyi_native_grip_rp >= 0.0 ? 1.0 : -1.0) * (180.0 - math.abs(v.xiyi_native_grip_rp)) * 2.0)) + 0; v.xiyi_native_grip_ll=0; v.xiyi_native_grip_rl=0; return q.anim_time + q.delta_time;"
+    },
+    "animation.xiyi_santana.native_driver_hands_gli": {
+      "loop": true,
+      "override_previous_animation": true,
+      "blend_weight": "(v.is_first_person && query.is_local_player && ((v.xiyi_santana_native_driver ?? 0.0) > 0.5 && (v.xiyi_santana_native_empty ?? 0.0) > 0.5 && query.is_riding_any_entity_of_type('xiyi_jetta:gli_2025') && q.is_item_name_any('slot.weapon.mainhand', ''))) ? 1.0 : 0.0",
+      "bones": {
+        "leftarm": {
+          "position": [
+            "((-12.25 - (v.xiyi_native_grip_radius * (math.cos(v.xiyi_native_grip_la) - math.sin(v.xiyi_native_grip_la) - 1.0))) + (1.084443 * math.cos(-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5)) - -6.374581 * math.sin(-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5))) + -0.35) + 2.8",
+            "(-9.75 + (v.xiyi_native_grip_radius * (math.sin(v.xiyi_native_grip_la) + math.cos(v.xiyi_native_grip_la) - 1.0)) * math.cos(v.xiyi_native_grip_tilt)) + (1.084443 * math.sin(-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5)) + -6.374581 * math.cos(-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5))) + -1.25",
+            "((8.5 - (v.xiyi_native_grip_radius * (math.sin(v.xiyi_native_grip_la) + math.cos(v.xiyi_native_grip_la) - 1.0)) * math.sin(v.xiyi_native_grip_tilt) - v.xiyi_native_grip_ll) + 1.25909 + -4) + 6.2"
+          ],
+          "rotation": [
+            86,
+            -8,
+            "-155 + math.clamp(v.xiyi_native_grip_la / 8.0, -22.5, 22.5)"
+          ],
+          "scale": [
+            0.82,
+            0.82,
+            0.82
+          ]
+        },
+        "rightarm": {
+          "position": [
+            "((11.88 + (v.xiyi_native_grip_radius * (math.cos(v.xiyi_native_grip_ra) + math.sin(v.xiyi_native_grip_ra) - 1.0))) + (-1.084443 * math.cos(155 + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5)) - -6.374581 * math.sin(155 + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5))) + 0.35) - 2.8",
+            "(-9.75 + (v.xiyi_native_grip_radius * (-math.sin(v.xiyi_native_grip_ra) + math.cos(v.xiyi_native_grip_ra) - 1.0)) * math.cos(v.xiyi_native_grip_tilt)) + (-1.084443 * math.sin(155 + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5)) + -6.374581 * math.cos(155 + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5))) + -1.25",
+            "((8.5 - (v.xiyi_native_grip_radius * (-math.sin(v.xiyi_native_grip_ra) + math.cos(v.xiyi_native_grip_ra) - 1.0)) * math.sin(v.xiyi_native_grip_tilt) - v.xiyi_native_grip_rl) + 1.25909 + -4) + 6.2"
+          ],
+          "rotation": [
+            86,
+            8,
+            "155 + math.clamp(v.xiyi_native_grip_ra / 8.0, -22.5, 22.5)"
+          ],
+          "scale": [
+            0.82,
+            0.82,
+            0.82
+          ]
+        },
+        "body": {
+          "rotation": [
+            "q.target_x_rotation + math.clamp((v.player_x_rotation ?? q.camera_rotation(0)), -90, 90)",
+            "q.target_y_rotation - math.clamp((v.xiyi_native_view_yaw ?? 0.0), -90, 90)",
+            0
+          ]
+        }
+      },
+      "anim_time_update": "v.xiyi_native_grip_radius=2.486308; v.xiyi_native_grip_tilt=24.03; v.xiyi_native_grip_lp=math.min_angle(((v.xiyi_santana_hand_steer ?? 0.0) * 378) + 60); v.xiyi_native_grip_rp=math.min_angle(((v.xiyi_santana_hand_steer ?? 0.0) * 378) + -60); v.xiyi_native_grip_la=((math.abs(v.xiyi_native_grip_lp) <= 120.0) ? v.xiyi_native_grip_lp : ((v.xiyi_native_grip_lp >= 0.0 ? 1.0 : -1.0) * (180.0 - math.abs(v.xiyi_native_grip_lp)) * 2.0)) - 60; v.xiyi_native_grip_ra=((math.abs(v.xiyi_native_grip_rp) <= 120.0) ? v.xiyi_native_grip_rp : ((v.xiyi_native_grip_rp >= 0.0 ? 1.0 : -1.0) * (180.0 - math.abs(v.xiyi_native_grip_rp)) * 2.0)) + 60; v.xiyi_native_grip_ll=3.2 * math.sin(90.0 * math.max(0.0, math.abs(v.xiyi_native_grip_lp) - 120.0) / 60.0); v.xiyi_native_grip_rl=3.2 * math.sin(90.0 * math.max(0.0, math.abs(v.xiyi_native_grip_rp) - 120.0) / 60.0); return q.anim_time + q.delta_time;"
     }
   }
 }
